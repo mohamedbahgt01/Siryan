@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #f6faf9;
+  --color-brand-primary: #006565;
+  --color-brand-active: #008080;
+  --color-brand-text: #181c1c;
+  --color-brand-muted: #5f6f72;
+  --color-brand-card: rgba(255, 255, 255, 0.72);
+  --color-brand-surface: #ebefee;
+  --color-brand-soft-green: #d9e6da;
+  --color-brand-brown: #8b4823;
+  --color-brand-error: #ba1a1a;
+  --color-brand-error-container: #ffdad6;
+  --color-brand-outline: #bdc9c8;
+}
+
+:root {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+}
