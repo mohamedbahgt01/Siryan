@@ -1,21 +1,117 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-bg: #f6faf9;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --color-brand-bg: #f0f7f7;
   --color-brand-primary: #006565;
+  --color-brand-primary-light: #008080;
+  --color-brand-primary-lighter: #e0f2f1;
   --color-brand-active: #008080;
   --color-brand-text: #181c1c;
   --color-brand-muted: #5f6f72;
   --color-brand-card: rgba(255, 255, 255, 0.72);
+  --color-brand-card-solid: #ffffff;
   --color-brand-surface: #ebefee;
   --color-brand-soft-green: #d9e6da;
   --color-brand-brown: #8b4823;
   --color-brand-error: #ba1a1a;
   --color-brand-error-container: #ffdad6;
   --color-brand-outline: #bdc9c8;
+  --color-brand-sidebar: rgba(255, 255, 255, 0.65);
+
+  --color-status-confirmed: #059669;
+  --color-status-confirmed-bg: #d1fae5;
+  --color-status-pending: #d97706;
+  --color-status-pending-bg: #fef3c7;
+  --color-status-cancelled: #dc2626;
+  --color-status-cancelled-bg: #fee2e2;
+  --color-status-completed: #2563eb;
+  --color-status-completed-bg: #dbeafe;
+  --color-status-noshow: #6b7280;
+  --color-status-noshow-bg: #f3f4f6;
+  --color-status-available: #059669;
+  --color-status-available-bg: #d1fae5;
+  --color-status-busy: #d97706;
+  --color-status-busy-bg: #fef3c7;
+  --color-status-surgery: #dc2626;
+  --color-status-surgery-bg: #fee2e2;
+  --color-status-leave: #6b7280;
+  --color-status-leave-bg: #f3f4f6;
+  --color-status-rounds: #7c3aed;
+  --color-status-rounds-bg: #ede9fe;
+
+  --radius-card: 1rem;
+  --radius-card-lg: 1.5rem;
 }
 
 :root {
-  background-color: var(--color-brand-bg);
+  background: linear-gradient(135deg, #e8f5f5 0%, #f0f7f7 25%, #f5faf9 50%, #eef6f3 75%, #e8f0f5 100%);
+  background-attachment: fixed;
   color: var(--color-brand-text);
 }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-outline);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-muted);
+}
+
+/* Glass card utility */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-card-lg);
+}
+
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(189, 201, 200, 0.3);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-stagger > * {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+.animate-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.animate-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.animate-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.animate-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.animate-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.animate-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.animate-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.animate-stagger > *:nth-child(8) { animation-delay: 0.4s; }

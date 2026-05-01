@@ -1,10 +1,11 @@
 import React from "react";
+import { cn } from "@/lib/utils";
 
 export const Avatar = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className = "", ...props }, ref) => (
+  ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={`relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full ${className}`}
+      className={cn("relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full", className)}
       {...props}
     />
   )
@@ -12,21 +13,20 @@ export const Avatar = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTML
 Avatar.displayName = "Avatar";
 
 export const AvatarImage = React.forwardRef<HTMLImageElement, React.ImgHTMLAttributes<HTMLImageElement>>(
-  ({ className = "", ...props }, ref) => (
-    <img
-      ref={ref}
-      className={`aspect-square h-full w-full object-cover ${className}`}
-      {...props}
-    />
+  ({ className, alt, ...props }, ref) => (
+    <img ref={ref} alt={alt || ""} className={cn("aspect-square h-full w-full object-cover", className)} {...props} />
   )
 );
 AvatarImage.displayName = "AvatarImage";
 
 export const AvatarFallback = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className = "", ...props }, ref) => (
+  ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={`flex h-full w-full items-center justify-center rounded-full bg-[#d9e6da] text-[#006565] ${className}`}
+      className={cn(
+        "flex h-full w-full items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary text-sm font-semibold",
+        className
+      )}
       {...props}
     />
   )

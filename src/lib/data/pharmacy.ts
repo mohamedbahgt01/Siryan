@@ -1,0 +1,81 @@
+import type { PharmacyProduct } from "../types";
+
+export const pharmacyProducts: PharmacyProduct[] = [
+  {
+    id: "MED-001", name: "Amoxicillin", genericName: "Amoxicillin Trihydrate", category: "Antibiotics",
+    manufacturer: "Pfizer Inc.", ndcCode: "0069-0150-01", unitPrice: 12.99, stock: 450, restockThreshold: 100,
+    dosageForm: "Capsule", strength: "500mg", prescriptionRequired: true,
+    description: "Broad-spectrum penicillin antibiotic used to treat bacterial infections including pneumonia, bronchitis, and infections of the ear, nose, throat, skin, and urinary tract.",
+    storageRequirements: "Store at 20°C to 25°C (68°F to 77°F). Keep container tightly closed.",
+    therapeuticAlternatives: ["Augmentin", "Cephalexin", "Azithromycin"],
+    expiryDate: "2027-06-15", batchNumber: "BN-2026-0451",
+  },
+  {
+    id: "MED-002", name: "Lisinopril", genericName: "Lisinopril", category: "Cardiovascular",
+    manufacturer: "Merck & Co.", ndcCode: "0006-0207-31", unitPrice: 8.50, stock: 320, restockThreshold: 80,
+    dosageForm: "Tablet", strength: "10mg", prescriptionRequired: true,
+    description: "ACE inhibitor used to treat high blood pressure, heart failure, and to improve survival after a heart attack.",
+    storageRequirements: "Store at 20°C to 25°C. Protect from moisture and light.",
+    therapeuticAlternatives: ["Enalapril", "Ramipril", "Losartan"],
+    expiryDate: "2027-09-20", batchNumber: "BN-2026-0322",
+  },
+  {
+    id: "MED-003", name: "Metformin HCl", genericName: "Metformin Hydrochloride", category: "Antidiabetic",
+    manufacturer: "Bristol-Myers Squibb", ndcCode: "0087-6060-05", unitPrice: 6.75, stock: 580, restockThreshold: 150,
+    dosageForm: "Tablet", strength: "500mg", prescriptionRequired: true,
+    description: "First-line medication for the treatment of type 2 diabetes. Improves insulin sensitivity and reduces hepatic glucose production.",
+    storageRequirements: "Store at 20°C to 25°C (68°F to 77°F).",
+    therapeuticAlternatives: ["Glipizide", "Sitagliptin", "Pioglitazone"],
+    expiryDate: "2027-03-10", batchNumber: "BN-2026-0583",
+  },
+  {
+    id: "MED-004", name: "Ibuprofen", genericName: "Ibuprofen", category: "Pain Relief",
+    manufacturer: "Johnson & Johnson", ndcCode: "0045-0480-30", unitPrice: 4.99, stock: 890, restockThreshold: 200,
+    dosageForm: "Tablet", strength: "200mg", prescriptionRequired: false,
+    description: "Nonsteroidal anti-inflammatory drug (NSAID) used for treating pain, fever, and inflammation.",
+    storageRequirements: "Store at 20°C to 25°C. Keep in a dry place.",
+    therapeuticAlternatives: ["Acetaminophen", "Naproxen", "Aspirin"],
+    expiryDate: "2027-12-01", batchNumber: "BN-2026-0891",
+  },
+  {
+    id: "MED-005", name: "Omeprazole", genericName: "Omeprazole Magnesium", category: "Gastrointestinal",
+    manufacturer: "AstraZeneca", ndcCode: "0186-0742-31", unitPrice: 15.25, stock: 210, restockThreshold: 60,
+    dosageForm: "Capsule", strength: "20mg", prescriptionRequired: false,
+    description: "Proton pump inhibitor used to treat gastroesophageal reflux disease (GERD), stomach ulcers, and Zollinger-Ellison syndrome.",
+    storageRequirements: "Store at 15°C to 30°C. Protect from light and moisture.",
+    therapeuticAlternatives: ["Lansoprazole", "Pantoprazole", "Esomeprazole"],
+    expiryDate: "2027-08-25", batchNumber: "BN-2026-0214",
+  },
+  {
+    id: "MED-006", name: "Atorvastatin", genericName: "Atorvastatin Calcium", category: "Cardiovascular",
+    manufacturer: "Pfizer Inc.", ndcCode: "0071-0155-23", unitPrice: 11.50, stock: 45, restockThreshold: 80,
+    dosageForm: "Tablet", strength: "20mg", prescriptionRequired: true,
+    description: "Statin medication used to prevent cardiovascular disease and treat abnormal lipid levels. Lowers LDL cholesterol and triglycerides.",
+    storageRequirements: "Store at 20°C to 25°C (68°F to 77°F).",
+    therapeuticAlternatives: ["Rosuvastatin", "Simvastatin", "Pravastatin"],
+    expiryDate: "2027-05-30", batchNumber: "BN-2026-0048",
+  },
+  {
+    id: "MED-007", name: "Albuterol Inhaler", genericName: "Albuterol Sulfate", category: "Respiratory",
+    manufacturer: "GlaxoSmithKline", ndcCode: "0173-0682-20", unitPrice: 28.99, stock: 165, restockThreshold: 40,
+    dosageForm: "Inhaler", strength: "90mcg/actuation", prescriptionRequired: true,
+    description: "Short-acting bronchodilator used for the treatment and prevention of bronchospasm in patients with reversible obstructive airway disease.",
+    storageRequirements: "Store at 15°C to 25°C. Do not puncture or incinerate.",
+    therapeuticAlternatives: ["Levalbuterol", "Ipratropium", "Formoterol"],
+    expiryDate: "2027-04-18", batchNumber: "BN-2026-0167",
+  },
+  {
+    id: "MED-008", name: "Cetirizine", genericName: "Cetirizine Hydrochloride", category: "Allergy",
+    manufacturer: "McNeil Consumer", ndcCode: "0573-0165-30", unitPrice: 7.99, stock: 720, restockThreshold: 150,
+    dosageForm: "Tablet", strength: "10mg", prescriptionRequired: false,
+    description: "Second-generation antihistamine used to relieve allergy symptoms such as watery eyes, runny nose, itching, and sneezing.",
+    storageRequirements: "Store at 20°C to 25°C.",
+    therapeuticAlternatives: ["Loratadine", "Fexofenadine", "Desloratadine"],
+    expiryDate: "2028-01-15", batchNumber: "BN-2026-0723",
+  },
+];
+
+export const pharmacyCategories = [
+  "All", "Antibiotics", "Cardiovascular", "Antidiabetic", "Pain Relief",
+  "Gastrointestinal", "Respiratory", "Allergy", "Dermatology",
+];

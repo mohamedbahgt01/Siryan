@@ -8,8 +8,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "MedPulse Portal",
-  description: "Clinical Serenity Healthcare Dashboard",
+  title: "MedCore OS — Hospital Management System",
+  description: "Clinical Serenity Healthcare Dashboard — Manage patients, appointments, staff, and pharmacy in one unified platform.",
 };
 
 export default function RootLayout({
@@ -18,13 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} h-full antialiased font-sans`}
-    >
-      <body className="min-h-full flex flex-col font-sans">
-        {children}
-      </body>
+    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+      <body className="min-h-full font-[var(--font-manrope)]">{children}</body>
     </html>
   );
 }

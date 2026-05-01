@@ -97,7 +97,7 @@ const AlertItem = ({
       </div>
     </div>
     {urgent && (
-      <Button variant="danger" className="text-xs py-1.5 px-3 h-auto">
+      <Button variant="destructive" className="text-xs py-1.5 px-3 h-auto">
         Review Results
       </Button>
     )}

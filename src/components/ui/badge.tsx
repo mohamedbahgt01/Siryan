@@ -1,20 +1,25 @@
 import React from "react";
+import { cn } from "@/lib/utils";
 
-interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: "default" | "secondary" | "destructive" | "outline";
+interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  variant?: "default" | "secondary" | "outline" | "destructive";
 }
 
-export function Badge({ className = "", variant = "default", ...props }: BadgeProps) {
-  const baseStyles = "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2";
-  
+export function Badge({ className, variant = "default", ...props }: BadgeProps) {
   const variants = {
-    default: "bg-[#006565] text-white hover:bg-[#008080]",
-    secondary: "bg-[#d9e6da] text-[#006565] hover:bg-[#d9e6da]/80",
-    destructive: "bg-[#ffdad6] text-[#ba1a1a] hover:bg-[#ffdad6]/80",
-    outline: "text-[#181c1c] border border-[#bdc9c8]",
+    default: "bg-brand-primary/10 text-brand-primary border-brand-primary/20",
+    secondary: "bg-brand-surface text-brand-muted border-brand-outline/30",
+    outline: "bg-transparent text-brand-text border-brand-outline",
+    destructive: "bg-red-100 text-red-700 border-red-200",
   };
 
   return (
-    <div className={`${baseStyles} ${variants[variant]} ${className}`} {...props} />
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors",
+        variants[variant], className
+      )}
+      {...props}
+    />
   );
 }
