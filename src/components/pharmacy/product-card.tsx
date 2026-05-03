@@ -39,26 +39,39 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
       </div>
 
       {/* Content */}
-      <Link href={`/pharmacy/${product.id}`} className="flex-1">
-        <h4 className="text-sm font-semibold text-brand-text group-hover:text-brand-primary transition-colors">{product.name}</h4>
+      <Link href={`/Pharmacy_Storefront/${product.id}`} className="flex-1">
+        <h4 className="text-sm font-semibold text-brand-text group-hover:text-brand-primary transition-colors">
+          {product.name}
+        </h4>
         <p className="text-xs text-brand-muted mt-0.5">{product.genericName}</p>
         <div className="flex items-center gap-2 mt-2">
           <Badge variant="secondary">{product.category}</Badge>
-          <span className="text-xs text-brand-muted">{product.dosageForm} · {product.strength}</span>
+          <span className="text-xs text-brand-muted">
+            {product.dosageForm} · {product.strength}
+          </span>
         </div>
-        <p className="text-xs text-brand-muted mt-2 line-clamp-2">{product.description}</p>
+        <p className="text-xs text-brand-muted mt-2 line-clamp-2">
+          {product.description}
+        </p>
       </Link>
 
       {/* Footer */}
       <div className="flex items-center justify-between mt-4 pt-3 border-t border-brand-outline/20">
         <div>
-          <p className="text-lg font-bold text-brand-text">${product.unitPrice.toFixed(2)}</p>
-          <p className="text-[10px] text-brand-muted">{product.stock} in stock</p>
+          <p className="text-lg font-bold text-brand-text">
+            ${product.unitPrice.toFixed(2)}
+          </p>
+          <p className="text-[10px] text-brand-muted">
+            {product.stock} in stock
+          </p>
         </div>
         <Button
           variant="primary"
           size="sm"
-          onClick={(e) => { e.preventDefault(); onAddToCart?.(product); }}
+          onClick={(e) => {
+            e.preventDefault();
+            onAddToCart?.(product);
+          }}
           className="gap-1.5"
         >
           <ShoppingCart className="h-3.5 w-3.5" />

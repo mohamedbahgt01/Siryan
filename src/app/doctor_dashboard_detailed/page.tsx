@@ -1,6 +1,6 @@
 import React from "react";
-import { Sidebar } from "@/layout/Sidebar";
-import { Navbar } from "@/layout/Navbar";
+import { Sidebar } from "@/components/layout/sidebar";
+import { Topbar } from "@/components/layout/topbar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -109,8 +109,7 @@ export default function DoctorDashboardDetailed() {
     <div className="flex h-screen overflow-hidden bg-[#f6faf9] font-sans text-[#181c1c]">
       <Sidebar />
       <div className="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
-        <Navbar />
-
+        <Topbar />
         <main className="flex-1 overflow-y-auto p-8">
           <div className="max-w-6xl mx-auto space-y-8">
             <div className="flex items-center justify-between">

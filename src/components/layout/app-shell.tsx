@@ -23,14 +23,14 @@ export function AppShell({ children, title }: AppShellProps) {
         onMobileClose={() => setMobileOpen(false)}
       />
 
-      <div className={cn(
-        "transition-all duration-300",
-        sidebarCollapsed ? "lg:ml-[72px]" : "lg:ml-64"
-      )}>
+      <div 
+        className={cn(
+          "transition-all duration-300",
+          sidebarCollapsed ? "lg:ml-[72px]" : "lg:ml-64",
+        )}
+      >
         <Topbar title={title} onMenuClick={() => setMobileOpen(true)} />
-        <main className="p-4 sm:p-6 lg:p-8">
-          {children}
-        </main>
+        <main className="p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   );

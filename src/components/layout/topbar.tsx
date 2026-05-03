@@ -21,7 +21,11 @@ export function Topbar({ title, onMenuClick }: TopbarProps) {
         >
           <Menu className="h-5 w-5" />
         </button>
-        {title && <h1 className="text-lg font-semibold text-brand-text hidden sm:block">{title}</h1>}
+        {title && (
+          <h1 className="text-lg font-semibold text-brand-text hidden sm:block">
+            {title}
+          </h1>
+        )}
       </div>
 
       <div className="flex-1 max-w-md mx-4 hidden md:block">
@@ -36,14 +40,23 @@ export function Topbar({ title, onMenuClick }: TopbarProps) {
 
       <div className="flex items-center gap-2 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-2">
-          <button className="relative p-2 rounded-xl hover:bg-brand-surface text-brand-muted transition-colors" aria-label="Notifications">
+          <button
+            className="relative p-2 rounded-xl hover:bg-brand-surface text-brand-muted transition-colors"
+            aria-label="Notifications"
+          >
             <Bell className="h-5 w-5" />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-brand-error rounded-full" />
           </button>
-          <button className="p-2 rounded-xl hover:bg-brand-surface text-brand-muted transition-colors hidden sm:flex" aria-label="Messages">
+          <button
+            className="p-2 rounded-xl hover:bg-brand-surface text-brand-muted transition-colors hidden sm:flex"
+            aria-label="Messages"
+          >
             <Mail className="h-5 w-5" />
           </button>
-          <button className="p-2 rounded-xl hover:bg-brand-surface text-brand-muted transition-colors hidden sm:flex" aria-label="Help">
+          <button
+            className="p-2 rounded-xl hover:bg-brand-surface text-brand-muted transition-colors hidden sm:flex"
+            aria-label="Help"
+          >
             <HelpCircle className="h-5 w-5" />
           </button>
         </div>
@@ -55,7 +68,9 @@ export function Topbar({ title, onMenuClick }: TopbarProps) {
             <AvatarFallback className="text-xs">PA</AvatarFallback>
           </Avatar>
           <div className="hidden md:block">
-            <p className="text-sm font-semibold text-brand-text leading-tight">Patricia Moore</p>
+            <p className="text-sm font-semibold text-brand-text leading-tight">
+              Patricia Moore
+            </p>
             <p className="text-[11px] text-brand-muted">Administrator</p>
           </div>
         </div>
