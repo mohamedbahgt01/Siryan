@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HiOutlineEnvelope } from "react-icons/hi2";
 import type { LoginFormData, LoginFormErrors } from "../types/login";
-import { validateLoginForm, simulateLogin } from "../utils/login-validation";
+import { validateLoginForm, simulateLogin, getDashboardForRole } from "../utils/login-validation";
 import { FormInput } from "./FormInput";
 import { PasswordInput } from "./PasswordInput";
 import { RoleHints } from "./RoleHints";
@@ -58,10 +58,11 @@ export function LoginForm() {
     setFeedback(null);
 
     try {
-      await simulateLogin(formData);
+      const result = await simulateLogin(formData);
       setFeedback({ type: "success", message: "Login successful! Redirecting…" });
-      // Redirect after short delay
-      setTimeout(() => router.push("/Admin/Dashboard"), 800);
+      // Redirect based on role
+      const dashboard = getDashboardForRole(result.role);
+      setTimeout(() => router.push(dashboard), 800);
     } catch (err) {
       setFeedback({
         type: "error",
