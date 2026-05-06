@@ -5,15 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HiOutlineEnvelope } from "react-icons/hi2";
 import type { LoginFormData, LoginFormErrors } from "../types/login";
-import { validateLoginForm, simulateLogin, getDashboardForRole } from "../utils/login-validation";
+import {
+  validateLoginForm,
+  simulateLogin,
+  getDashboardForRole,
+} from "../utils/login-validation";
 import { FormInput } from "./FormInput";
 import { PasswordInput } from "./PasswordInput";
 import { RoleHints } from "./RoleHints";
 
-/**
- * Login form with validation, loading state, password toggle,
- * remember-me, and simulated authentication.
- */
 export function LoginForm() {
   const router = useRouter();
 
@@ -35,18 +35,17 @@ export function LoginForm() {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
-    // Clear field-level error on change
+
     if (errors[name as keyof LoginFormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
-    // Clear general feedback
+
     if (feedback) setFeedback(null);
   }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
 
-    // Validate
     const validationErrors = validateLoginForm(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -59,8 +58,7 @@ export function LoginForm() {
 
     try {
       const result = await simulateLogin(formData);
-      setFeedback({ type: "success", message: "Login successful! Redirecting…" });
-      // Redirect based on role
+      setFeedback({ type: "success", message: "Login successful! Redirecting..." });
       const dashboard = getDashboardForRole(result.role);
       setTimeout(() => router.push(dashboard), 800);
     } catch (err) {
@@ -77,23 +75,20 @@ export function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-[440px] relative z-10">
-      {/* Glassmorphic Container */}
-      <div className="bg-white/80 backdrop-blur-xl border border-white/40 rounded-xl p-8 sm:p-10 shadow-[0_8px_32px_rgba(0,64,64,0.05)]">
-        {/* Header */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-semibold text-brand-text mb-2">
+    <div className="w-full">
+      <div>
+        <div className="mb-10 text-center">
+          <h1 className="mb-2 text-4xl font-black leading-tight text-[#17283A] sm:text-[2.65rem]">
             Welcome Back
-          </h2>
-          <p className="text-base text-brand-muted">
-            Please enter your credentials to access your portal.
+          </h1>
+          <p className="text-lg font-medium text-[#64748B]">
+            Please log in to your account.
           </p>
         </div>
 
-        {/* Feedback Banner */}
         {feedback && (
           <div
-            className={`mb-6 px-4 py-3 rounded-lg text-sm font-medium ${
+            className={`mb-6 rounded-lg px-4 py-3 text-sm font-medium ${
               feedback.type === "success"
                 ? "bg-brand-soft-green text-brand-primary"
                 : "bg-brand-error-container text-brand-error"
@@ -104,28 +99,26 @@ export function LoginForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-          {/* Email */}
+        <form onSubmit={handleSubmit} className="space-y-[18px]" noValidate>
           <FormInput
             id="email"
             name="email"
-            label="Email Address"
-            icon={<HiOutlineEnvelope className="w-5 h-5" />}
-            type="email"
-            placeholder="dr.smith@hospital.org"
+            label="Email or phone"
+            icon={<HiOutlineEnvelope className="h-5 w-5" />}
+            type="text"
+            placeholder="Email/Phone"
             value={formData.email}
             onChange={handleChange}
             error={errors.email}
-            autoComplete="email"
+            autoComplete="username"
             required
           />
 
-          {/* Password */}
           <PasswordInput
             id="password"
             name="password"
             label="Password"
-            placeholder="••••••••"
+            placeholder="Password"
             value={formData.password}
             onChange={handleChange}
             error={errors.password}
@@ -133,42 +126,40 @@ export function LoginForm() {
             required
           />
 
-          {/* Remember Me & Forgot Password */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
+          <div className="flex items-center justify-end">
+            <div className="hidden items-center">
               <input
                 id="rememberMe"
                 name="rememberMe"
                 type="checkbox"
                 checked={formData.rememberMe}
                 onChange={handleChange}
-                className="h-4 w-4 text-brand-primary focus:ring-brand-primary border-brand-outline rounded bg-brand-surface cursor-pointer"
+                className="h-4 w-4 cursor-pointer rounded border-brand-outline bg-brand-surface text-brand-primary focus:ring-brand-primary"
               />
               <label
                 htmlFor="rememberMe"
-                className="ml-2 block text-sm text-brand-muted cursor-pointer"
+                className="ml-2 block cursor-pointer text-sm text-brand-muted"
               >
                 Remember me
               </label>
             </div>
             <Link
               href="/forgot-password"
-              className="text-sm font-semibold tracking-[0.02em] text-brand-primary hover:text-brand-primary-light transition-colors"
+              className="text-sm font-bold text-[#D4145A] transition-colors hover:text-[#A9154D]"
             >
               Forgot Password?
             </Link>
           </div>
 
-          {/* Sign In Button */}
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full flex justify-center items-center py-3 px-4 rounded-lg shadow-sm font-semibold text-sm text-white bg-brand-primary hover:bg-brand-primary-light focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="flex h-[56px] w-full cursor-pointer items-center justify-center rounded-2xl bg-[#D4145A] px-4 text-base font-extrabold text-white shadow-[0_20px_45px_rgba(212,20,90,0.24)] transition-colors hover:bg-[#A9154D] focus:outline-none focus:ring-2 focus:ring-[#D4145A] focus:ring-offset-2 focus:ring-offset-[#FFFDF7] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? (
               <span className="flex items-center gap-2">
                 <svg
-                  className="animate-spin h-4 w-4"
+                  className="h-4 w-4 animate-spin"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
@@ -187,27 +178,25 @@ export function LoginForm() {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                   />
                 </svg>
-                Signing in…
+                Signing in...
               </span>
             ) : (
-              "Sign In"
+              "Login"
             )}
           </button>
         </form>
 
-        {/* Role Hints */}
         <RoleHints />
       </div>
 
-      {/* Registration Link */}
-      <div className="mt-8 text-center">
-        <p className="text-base text-brand-muted">
+      <div className="mt-7 text-center">
+        <p className="text-base font-medium text-[#64748B]">
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
-            className="font-semibold tracking-[0.02em] text-brand-primary hover:text-brand-primary-light transition-colors ml-1"
+            className="font-black text-[#17283A] transition-colors hover:text-[#D4145A]"
           >
-            Register
+            Register.
           </Link>
         </p>
       </div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 import { HiOutlineEye, HiOutlineEyeSlash, HiOutlineLockClosed } from "react-icons/hi2";
+import { cn } from "@/lib/utils";
 
 interface PasswordInputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
@@ -11,9 +11,6 @@ interface PasswordInputProps
   error?: string;
 }
 
-/**
- * Password input with show/hide toggle and error display.
- */
 export function PasswordInput({
   id,
   label,
@@ -25,16 +22,12 @@ export function PasswordInput({
 
   return (
     <div>
-      <label
-        htmlFor={id}
-        className="block text-sm font-semibold tracking-[0.02em] text-brand-muted mb-2"
-      >
+      <label htmlFor={id} className="sr-only">
         {label}
       </label>
       <div className="relative">
-        {/* Lock icon */}
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-brand-muted">
-          <HiOutlineLockClosed className="w-5 h-5" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5 text-[#64748B]">
+          <HiOutlineLockClosed className="h-5 w-5" />
         </div>
 
         <input
@@ -42,10 +35,8 @@ export function PasswordInput({
           name={id}
           type={visible ? "text" : "password"}
           className={cn(
-            "block w-full pl-10 pr-10 py-3 bg-brand-surface border rounded-lg text-base text-brand-text placeholder-brand-outline transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary",
-            error
-              ? "border-brand-error"
-              : "border-brand-outline",
+            "block h-[54px] w-full rounded-2xl border bg-white/80 pl-14 pr-14 text-base text-[#17283A] shadow-sm placeholder:text-[#64748B] transition-colors focus:border-[#D4145A] focus:outline-none focus:ring-4 focus:ring-[#D4145A]/10",
+            error ? "border-brand-error" : "border-[#E8E2D8]",
             className
           )}
           aria-invalid={!!error}
@@ -53,24 +44,23 @@ export function PasswordInput({
           {...rest}
         />
 
-        {/* Visibility toggle */}
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          className="absolute inset-y-0 right-0 pr-3 flex items-center text-brand-muted hover:text-brand-primary transition-colors cursor-pointer"
+          className="absolute inset-y-0 right-0 flex cursor-pointer items-center pr-5 text-[#64748B] transition-colors hover:text-[#D4145A]"
           aria-label={visible ? "Hide password" : "Show password"}
         >
           {visible ? (
-            <HiOutlineEyeSlash className="w-5 h-5" />
+            <HiOutlineEyeSlash className="h-5 w-5" />
           ) : (
-            <HiOutlineEye className="w-5 h-5" />
+            <HiOutlineEye className="h-5 w-5" />
           )}
         </button>
       </div>
       {error && (
         <p
           id={`${id}-error`}
-          className="mt-1.5 text-xs text-brand-error font-medium"
+          className="mt-1.5 text-xs font-medium text-brand-error"
           role="alert"
         >
           {error}
