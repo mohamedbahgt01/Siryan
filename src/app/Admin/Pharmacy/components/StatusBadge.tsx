@@ -11,34 +11,34 @@ export function StatusBadge({ status }: StatusBadgeProps) {
 
   switch (status) {
     case "In Transit":
-      bgColor = "bg-[#f5e6e1]";
-      textColor = "text-[#8c5a4d]";
-      dotColor = "bg-[#d17a60]";
+      bgColor = "bg-amber-100";
+      textColor = "text-amber-700";
+      dotColor = "bg-amber-500";
       break;
     case "Processing":
-      bgColor = "bg-gray-200/60";
-      textColor = "text-gray-700";
-      dotColor = "bg-gray-500";
+      bgColor = "bg-slate-100";
+      textColor = "text-slate-700";
+      dotColor = "bg-slate-500";
       break;
     case "Ready for Pickup":
-      bgColor = "bg-[#e8f1e9]";
-      textColor = "text-[#4a7251]";
-      dotColor = "bg-[#60a86d]";
+      bgColor = "bg-[#00A6A6]/10";
+      textColor = "text-[#008B8B]";
+      dotColor = "bg-[#00A6A6]";
       break;
     case "Normal":
-      bgColor = "bg-[#e8f1e9]";
-      textColor = "text-[#4a7251]";
+      bgColor = "bg-[#00A6A6]/10";
+      textColor = "text-[#008B8B]";
       dotColor = "hidden";
       break;
     case "Action Needed":
-      bgColor = "bg-[#ffe4e1]";
-      textColor = "text-[#b24d4d]";
+      bgColor = "bg-[#D4145A]/10";
+      textColor = "text-[#D4145A]";
       dotColor = "hidden";
       break;
   }
 
   return (
-    <span className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wide ${bgColor} ${textColor}`}>
+    <span className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-black tracking-wide ${bgColor} ${textColor}`}>
       {dotColor !== "hidden" && (
         <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${dotColor}`}></span>
       )}

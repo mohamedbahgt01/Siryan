@@ -18,13 +18,13 @@ export function ActionRequiredCard({ items, onActionClick }: ActionRequiredCardP
   const displayedItems = showAll ? pendingItems : pendingItems.slice(0, 4);
 
   return (
-    <Card className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col h-full">
+    <Card className="flex h-full flex-col p-6">
       <div className="flex justify-between items-center mb-6">
-        <h3 className="text-xl font-semibold text-gray-900">Action Required</h3>
+        <h3 className="text-xl font-black text-[#17283A]">Action Required</h3>
         {pendingItems.length > 4 && (
           <button 
             onClick={() => setShowAll(!showAll)}
-            className="text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors"
+            className="text-sm font-black text-[#D4145A] transition-colors hover:underline"
           >
             {showAll ? "View Less" : "View All"}
           </button>

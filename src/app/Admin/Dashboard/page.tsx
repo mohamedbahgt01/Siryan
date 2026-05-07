@@ -18,29 +18,37 @@ import {
 export default function DashboardPage() {
   return (
     <AppShell title="Dashboard">
-      {/* Welcome */}
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-brand-text">Good Morning, Patricia 👋</h2>
-        <p className="text-sm text-brand-muted mt-1">Here&apos;s your hospital overview for today</p>
+      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+            Today&apos;s Overview
+          </p>
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">
+            Good morning, Patricia
+          </h2>
+          <p className="mt-1 text-sm font-medium text-[#64748B]">
+            Here&apos;s your hospital overview for today.
+          </p>
+        </div>
+        <div className="rounded-full border border-[#E8E2D8] bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#64748B] shadow-sm">
+          Live Operations
+        </div>
       </div>
 
-      {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 animate-stagger">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 animate-stagger">
         {dashboardMetrics.map((metric, idx) => (
           <StatCard key={metric.id} metric={metric} index={idx} />
         ))}
       </div>
 
-      {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+      <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <RevenueChart data={patientVolumeData} />
         </div>
         <DepartmentLoadCard departments={departmentLoads} />
       </div>
 
-      {/* Activity + Alerts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ActivityFeed activities={recentActivity} />
         <AlertsPanel alerts={criticalAlerts} />
       </div>

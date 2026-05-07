@@ -12,11 +12,11 @@ export function InventoryProgressItem({ name, unitsLeft, totalUnits }: Inventory
   return (
     <div className="mb-6 last:mb-0">
       <div className="flex justify-between items-center mb-2.5">
-        <span className="text-[15px] font-semibold text-gray-800">{name}</span>
-        <span className="text-[13px] font-bold text-[#b24d4d]">{unitsLeft} units left</span>
+        <span className="text-[15px] font-black text-[#17283A]">{name}</span>
+        <span className="text-[13px] font-black text-[#D4145A]">{unitsLeft} units left</span>
       </div>
-      <div className="w-full bg-gray-200/70 rounded-full h-2 overflow-hidden">
-        <div className="bg-[#b24d4d] h-2 rounded-full" style={{ width: `${percentage}%` }}></div>
+      <div className="h-2 w-full overflow-hidden rounded-full bg-[#FAF7EF]">
+        <div className="h-2 rounded-full bg-[#D4145A]" style={{ width: `${percentage}%` }}></div>
       </div>
     </div>
   );

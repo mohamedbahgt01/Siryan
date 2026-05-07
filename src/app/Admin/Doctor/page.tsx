@@ -43,10 +43,17 @@ export default function DoctorsPage() {
   return (
     <AppShell title="Doctors">
       <div className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-2xl font-bold text-brand-text">Doctor Management</h2>
-            <p className="text-sm text-brand-muted mt-1">Monitor physician availability and workload</p>
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+              Staff Operations
+            </p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">
+              Doctor Management
+            </h2>
+            <p className="mt-1 text-sm font-medium text-[#64748B]">
+              Monitor physician availability and workload.
+            </p>
           </div>
           <Button variant="primary" className="gap-2 w-full sm:w-auto">
             <UserPlus className="h-4 w-4" /> Add Doctor
@@ -56,9 +63,9 @@ export default function DoctorsPage() {
 
       {/* Filters */}
       <GlassCard padding="sm" className="mb-6">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted/50 h-4 w-4" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <Input
               placeholder="Search by name, specialty, or department..."
               value={search}
@@ -73,8 +80,8 @@ export default function DoctorsPage() {
                 onClick={() => setActiveStatus(s.value)}
                 className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeStatus === s.value
-                    ? "bg-brand-primary text-white shadow-sm"
-                    : "text-brand-muted hover:bg-brand-surface"
+                    ? "bg-[#D4145A] text-white shadow-[0_10px_24px_rgba(212,20,90,0.20)]"
+                    : "text-[#64748B] hover:bg-[#FAF7EF] hover:text-[#17283A]"
                 }`}
               >
                 {s.label} ({counts[s.value] || 0})
@@ -87,9 +94,9 @@ export default function DoctorsPage() {
       {/* Results */}
       {filtered.length === 0 ? (
         <GlassCard className="text-center py-12">
-          <Stethoscope className="h-12 w-12 text-brand-muted/30 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-brand-text mb-1">No Doctors Found</h3>
-          <p className="text-sm text-brand-muted">Try adjusting your search or filter criteria</p>
+          <Stethoscope className="mx-auto mb-4 h-12 w-12 text-[#D4145A]/30" />
+          <h3 className="mb-1 text-lg font-black text-[#17283A]">No Doctors Found</h3>
+          <p className="text-sm text-[#64748B]">Try adjusting your search or filter criteria</p>
         </GlassCard>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 animate-stagger">

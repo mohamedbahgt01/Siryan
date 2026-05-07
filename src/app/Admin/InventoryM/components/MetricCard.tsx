@@ -13,14 +13,14 @@ interface MetricCardProps {
 
 export function MetricCard({ title, value, subtext, icon, trend, alert }: MetricCardProps) {
   return (
-    <Card className="p-6 flex flex-col justify-between bg-white rounded-2xl shadow-sm border border-gray-100">
+    <Card className="flex flex-col justify-between p-6">
       <div className="flex justify-between items-start mb-4">
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider w-24 leading-relaxed">
+        <h3 className="w-28 text-xs font-black uppercase leading-relaxed tracking-[0.16em] text-[#64748B]">
           {title}
         </h3>
         <div className={cn(
           "p-2 rounded-lg",
-          alert ? "bg-rose-50 text-rose-500" : "bg-teal-50 text-teal-600"
+          alert ? "bg-[#D4145A]/10 text-[#D4145A]" : "bg-[#00A6A6]/10 text-[#008B8B]"
         )}>
           {icon}
         </div>
@@ -28,13 +28,13 @@ export function MetricCard({ title, value, subtext, icon, trend, alert }: Metric
       <div>
         <div className={cn(
           "text-3xl font-bold mb-1",
-          alert ? "text-rose-600" : "text-gray-900"
+          alert ? "text-[#D4145A]" : "text-[#17283A]"
         )}>
           {value}
         </div>
-        <p className="text-sm text-gray-500 flex items-center">
+        <p className="flex items-center text-sm font-medium text-[#64748B]">
           {trend === "up" && (
-            <span className="text-teal-600 font-medium mr-1 flex items-center">
+            <span className="mr-1 flex items-center font-bold text-[#008B8B]">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
                 <path d="M1.5 8.5L4.5 5.5L6.5 7.5L10.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 <path d="M7.5 3.5H10.5V6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

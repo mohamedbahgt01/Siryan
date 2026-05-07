@@ -8,15 +8,15 @@ interface StatusBadgeProps {
 
 export function StatusBadge({ statusLabel, variant = "default" }: StatusBadgeProps) {
   const variants = {
-    "overdue": "bg-rose-100 text-rose-800",
+    "overdue": "bg-[#D4145A]/10 text-[#D4145A]",
     "due-soon": "bg-amber-100 text-amber-800",
-    "default": "bg-gray-100 text-gray-800",
+    "default": "bg-slate-100 text-slate-700",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold",
+        "inline-flex items-center rounded-full px-3 py-1 text-xs font-bold",
         variants[variant]
       )}
     >

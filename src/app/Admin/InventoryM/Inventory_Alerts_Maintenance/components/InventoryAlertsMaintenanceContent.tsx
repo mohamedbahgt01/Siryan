@@ -26,6 +26,9 @@ import { EquipmentMaintenanceSection } from "./EquipmentMaintenanceSection";
 import { OrderRestockDialog } from "./OrderRestockDialog";
 import { DisposeMedicationDialog } from "./DisposeMedicationDialog";
 import { ScheduleServiceDialog } from "./ScheduleServiceDialog";
+import type { OrderRestockFormData } from "./OrderRestockDialog";
+import type { DisposeMedicationFormData } from "./DisposeMedicationDialog";
+import type { ScheduleServiceFormData } from "./ScheduleServiceDialog";
 
 export function InventoryAlertsMaintenanceContent() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -80,7 +83,8 @@ export function InventoryAlertsMaintenanceContent() {
   }, [lowStockItems, maintenanceItems]);
 
   // Handlers
-  const handleOrderRestock = (id: string, data: any) => {
+  const handleOrderRestock = (id: string, _data: OrderRestockFormData) => {
+    void _data;
     setLowStockItems(prev => prev.map(item => 
       item.id === id ? { ...item, status: "ordered" } : item
     ));
@@ -88,7 +92,8 @@ export function InventoryAlertsMaintenanceContent() {
     showToast("Restock order placed successfully.");
   };
 
-  const handleDisposeMedication = (id: string, data: any) => {
+  const handleDisposeMedication = (id: string, _data: DisposeMedicationFormData) => {
+    void _data;
     setExpiredMeds(prev => prev.map(item => 
       item.id === id ? { ...item, status: "disposed" } : item
     ));
@@ -96,7 +101,8 @@ export function InventoryAlertsMaintenanceContent() {
     showToast("Medication marked for disposal.");
   };
 
-  const handleScheduleService = (id: string, data: any) => {
+  const handleScheduleService = (id: string, _data: ScheduleServiceFormData) => {
+    void _data;
     setMaintenanceItems(prev => prev.map(item => 
       item.id === id ? { ...item, status: "scheduled", statusLabel: "Scheduled" } : item
     ));
@@ -114,23 +120,26 @@ export function InventoryAlertsMaintenanceContent() {
   };
 
   return (
-    <div className="space-y-6 max-w-[1600px] mx-auto pb-10">
+    <div className="mx-auto max-w-[1600px] space-y-6 pb-10">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-4 right-4 z-50 bg-teal-700 text-white px-4 py-3 rounded-xl shadow-lg font-medium text-sm animate-in fade-in slide-in-from-top-4">
+        <div className="fixed right-4 top-4 z-50 rounded-2xl bg-[#00A6A6] px-4 py-3 text-sm font-bold text-white shadow-[0_18px_50px_rgba(23,40,58,0.18)] animate-in fade-in slide-in-from-top-4">
           {toastMessage}
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Inventory Alerts & Maintenance</h1>
-          <p className="text-gray-500 mt-1">Requires immediate attention across {affectedDepartmentsCount} departments.</p>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+            Risk Control
+          </p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">Inventory Alerts & Maintenance</h1>
+          <p className="mt-1 text-sm font-medium text-[#64748B]">Requires immediate attention across {affectedDepartmentsCount} departments.</p>
         </div>
         <button 
           onClick={handleExportReport}
-          className="inline-flex items-center justify-center px-4 py-2 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-lg transition-colors shadow-sm gap-2 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-[#E8E2D8] bg-white px-4 py-2 text-sm font-black text-[#17283A] shadow-sm transition-colors hover:border-[#00A6A6]/50 hover:bg-[#FAF7EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
         >
           <Download className="h-4 w-4" />
           Export Report
@@ -139,13 +148,13 @@ export function InventoryAlertsMaintenanceContent() {
 
       {/* Search */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
         <input 
           type="text"
           placeholder="Search items, medications, equipment..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none transition-all text-sm bg-white shadow-sm"
+          className="w-full rounded-2xl border border-[#E8E2D8] bg-white py-2.5 pl-10 pr-4 text-sm font-medium text-[#17283A] shadow-sm outline-none transition-all placeholder:text-[#94A3B8] focus:border-[#D4145A] focus:ring-4 focus:ring-[#D4145A]/10"
         />
       </div>
 

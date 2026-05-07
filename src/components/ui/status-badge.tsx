@@ -15,18 +15,18 @@ interface StatusBadgeProps {
 }
 
 const statusConfig: Record<StatusVariant, { bg: string; text: string; label: string }> = {
-  confirmed: { bg: "bg-emerald-100", text: "text-emerald-700", label: "Confirmed" },
+  confirmed: { bg: "bg-[#00A6A6]/10", text: "text-[#008B8B]", label: "Confirmed" },
   pending: { bg: "bg-amber-100", text: "text-amber-700", label: "Pending" },
   cancelled: { bg: "bg-red-100", text: "text-red-700", label: "Cancelled" },
   completed: { bg: "bg-blue-100", text: "text-blue-700", label: "Completed" },
-  "no-show": { bg: "bg-gray-100", text: "text-gray-600", label: "No Show" },
-  available: { bg: "bg-emerald-100", text: "text-emerald-700", label: "Available" },
-  "in-surgery": { bg: "bg-red-100", text: "text-red-700", label: "In Surgery" },
+  "no-show": { bg: "bg-slate-100", text: "text-slate-600", label: "No Show" },
+  available: { bg: "bg-[#00A6A6]/10", text: "text-[#008B8B]", label: "Available" },
+  "in-surgery": { bg: "bg-[#D4145A]/10", text: "text-[#D4145A]", label: "In Surgery" },
   "on-rounds": { bg: "bg-violet-100", text: "text-violet-700", label: "On Rounds" },
-  "on-leave": { bg: "bg-gray-100", text: "text-gray-600", label: "On Leave" },
+  "on-leave": { bg: "bg-slate-100", text: "text-slate-600", label: "On Leave" },
   busy: { bg: "bg-amber-100", text: "text-amber-700", label: "Busy" },
-  active: { bg: "bg-emerald-100", text: "text-emerald-700", label: "Active" },
-  inactive: { bg: "bg-gray-100", text: "text-gray-600", label: "Inactive" },
+  active: { bg: "bg-[#00A6A6]/10", text: "text-[#008B8B]", label: "Active" },
+  inactive: { bg: "bg-slate-100", text: "text-slate-600", label: "Inactive" },
   blocked: { bg: "bg-red-100", text: "text-red-700", label: "Blocked" },
   critical: { bg: "bg-red-100", text: "text-red-700", label: "Critical" },
   warning: { bg: "bg-amber-100", text: "text-amber-700", label: "Warning" },
@@ -40,7 +40,7 @@ export function StatusBadge({ status, label, className, dot = false }: StatusBad
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
         config.bg, config.text, className
       )}
     >

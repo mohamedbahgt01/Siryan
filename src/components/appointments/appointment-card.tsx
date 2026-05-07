@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { cn } from "@/lib/utils";
 import { GlassCard } from "@/components/ui/glass-card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -16,59 +15,76 @@ interface AppointmentCardProps {
 
 export function AppointmentCard({ appointment }: AppointmentCardProps) {
   return (
-    <GlassCard className="hover:shadow-md transition-all duration-200 group">
-      <div className="flex items-start justify-between mb-3">
+    <GlassCard className="group hover:-translate-y-0.5 hover:shadow-[0_24px_70px_rgba(23,40,58,0.12)]">
+      <div className="mb-4 flex items-start justify-between">
         <div className="flex items-center gap-3">
-          <Avatar className="h-10 w-10">
-            <AvatarFallback className="text-xs">{getInitials(appointment.patientName)}</AvatarFallback>
+          <Avatar className="h-11 w-11">
+            <AvatarFallback className="bg-[#D4145A]/10 text-xs text-[#D4145A]">
+              {getInitials(appointment.patientName)}
+            </AvatarFallback>
           </Avatar>
           <div>
-            <h4 className="text-sm font-semibold text-brand-text">{appointment.patientName}</h4>
-            <p className="text-xs text-brand-muted">{appointment.patientAge}y · {appointment.patientGender}</p>
+            <h4 className="text-sm font-black text-[#17283A] dark:text-white">
+              {appointment.patientName}
+            </h4>
+            <p className="text-xs font-medium text-[#64748B]">
+              {appointment.patientAge}y / {appointment.patientGender}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <StatusBadge status={appointment.status} dot />
-          <button className="p-1 rounded-lg hover:bg-brand-surface text-brand-muted opacity-0 group-hover:opacity-100 transition-opacity" aria-label="More options">
+          <button
+            className="rounded-xl p-1.5 text-[#64748B] opacity-0 transition-all hover:bg-[#FAF7EF] hover:text-[#17283A] group-hover:opacity-100"
+            aria-label="More options"
+          >
             <MoreVertical className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      <div className="space-y-2 mb-4">
-        <div className="flex items-center gap-2 text-xs text-brand-muted">
+      <div className="mb-4 space-y-2">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#64748B]">
           <CalendarIcon className="h-3.5 w-3.5" />
           <span>{appointment.date}</span>
-          <span>·</span>
+          <span>/</span>
           <Clock className="h-3.5 w-3.5" />
           <span>{appointment.time}</span>
-          <span className="text-brand-primary font-medium">({appointment.duration})</span>
+          <span className="font-bold text-[#D4145A]">({appointment.duration})</span>
         </div>
-        <div className="flex items-center gap-2 text-xs text-brand-muted">
+        <div className="flex items-center gap-2 text-xs font-medium text-[#64748B]">
           <MapPin className="h-3.5 w-3.5" />
           <span>{appointment.department}</span>
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-3 border-t border-brand-outline/20">
-        <div className="text-xs">
-          <span className="text-brand-muted">Dr. </span>
-          <span className="font-medium text-brand-text">{appointment.doctorName.replace("Dr. ", "")}</span>
-          <span className="text-brand-muted ml-1">· {appointment.doctorSpecialty}</span>
+      <div className="flex items-center justify-between gap-3 border-t border-[#E8E2D8] pt-4">
+        <div className="min-w-0 text-xs">
+          <span className="text-[#64748B]">Dr. </span>
+          <span className="font-black text-[#17283A] dark:text-white">
+            {appointment.doctorName.replace("Dr. ", "")}
+          </span>
+          <span className="ml-1 text-[#64748B]">/ {appointment.doctorSpecialty}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {appointment.status === "pending" && (
-            <Button variant="primary" size="sm">Confirm</Button>
+            <Button variant="primary" size="sm">
+              Confirm
+            </Button>
           )}
           {(appointment.status === "confirmed" || appointment.status === "pending") && (
-            <Button variant="ghost" size="sm">Reschedule</Button>
+            <Button variant="ghost" size="sm">
+              Reschedule
+            </Button>
           )}
         </div>
       </div>
 
       {appointment.notes && (
-        <div className="mt-3 p-2 rounded-lg bg-brand-primary/5 border border-brand-primary/10">
-          <p className="text-[11px] text-brand-muted italic">{appointment.notes}</p>
+        <div className="mt-4 rounded-2xl border border-[#00A6A6]/15 bg-[#00A6A6]/8 p-3">
+          <p className="text-[11px] font-medium italic text-[#64748B]">
+            {appointment.notes}
+          </p>
         </div>
       )}
     </GlassCard>

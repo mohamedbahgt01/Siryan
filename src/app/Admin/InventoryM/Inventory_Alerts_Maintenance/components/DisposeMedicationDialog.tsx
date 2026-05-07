@@ -2,11 +2,17 @@ import React, { useState } from "react";
 import { X } from "lucide-react";
 import { ExpiredMedication } from "../types/inventory-alerts-maintenance";
 
+export interface DisposeMedicationFormData {
+  method: string;
+  disposedBy: string;
+  notes: string;
+}
+
 interface DisposeMedicationDialogProps {
   isOpen: boolean;
   item: ExpiredMedication | null;
   onClose: () => void;
-  onSubmit: (id: string, data: any) => void;
+  onSubmit: (id: string, data: DisposeMedicationFormData) => void;
 }
 
 export function DisposeMedicationDialog({ isOpen, item, onClose, onSubmit }: DisposeMedicationDialogProps) {

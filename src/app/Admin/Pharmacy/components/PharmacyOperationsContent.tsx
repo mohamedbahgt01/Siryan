@@ -7,49 +7,52 @@ import { MdAssignment, MdWarning, MdLocalShipping, MdPrint, MdAdd } from "react-
 
 export function PharmacyOperationsContent() {
   return (
-    <div className="max-w-[1400px] mx-auto flex flex-col gap-8">
+    <div className="mx-auto flex max-w-[1400px] flex-col gap-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2 mb-2">
+      <div className="mb-2 mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-[34px] font-bold text-gray-900 tracking-tight">Pharmacy Operations</h2>
-          <p className="text-gray-500 text-[16px] mt-1.5 font-medium">Overview of inventory, pending distributions, and alerts.</p>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+            Medication Flow
+          </p>
+          <h2 className="mt-2 text-[34px] font-black tracking-tight text-[#17283A] dark:text-white">Pharmacy Operations</h2>
+          <p className="mt-1.5 text-[16px] font-medium text-[#64748B]">Overview of inventory, pending distributions, and alerts.</p>
         </div>
-        <div className="flex gap-4">
-          <Button variant="outline" className="rounded-xl border-gray-200 text-[#147a73] font-bold bg-white hover:bg-[#e8f1e9] hover:text-[#147a73] hover:border-[#147a73]/20 gap-2 h-[46px] px-6 text-[15px] shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button variant="outline" className="h-[46px] gap-2 rounded-2xl px-6 text-[15px]">
             <MdPrint size={18} /> Export Report
           </Button>
-          <Button className="rounded-xl bg-[#0e6e65] hover:bg-[#0b5c54] text-white font-bold gap-2 h-[46px] px-6 text-[15px] shadow-sm">
+          <Button className="h-[46px] gap-2 rounded-2xl px-6 text-[15px]">
             <MdAdd size={20} /> New Order
           </Button>
         </div>
       </div>
 
       {/* KPI Cards & Critical Inventory */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
-        <div className="xl:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 items-stretch gap-6 xl:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 xl:col-span-8">
           <StatCard
             icon={<MdAssignment size={28} />}
             value={34}
             label="Pending Orders"
             badgeStatus="Normal"
-            iconBgColor="bg-[#e8f1e9]"
-            iconColor="text-[#147a73]"
+            iconBgColor="bg-[#00A6A6]/10"
+            iconColor="text-[#008B8B]"
           />
           <StatCard
             icon={<MdWarning size={28} />}
             value={12}
             label="Low Stock Alerts"
             badgeStatus="Action Needed"
-            iconBgColor="bg-[#ffe4e1]"
-            iconColor="text-[#b24d4d]"
+            iconBgColor="bg-[#D4145A]/10"
+            iconColor="text-[#D4145A]"
             hasWarningBg={true}
           />
           <StatCard
             icon={<MdLocalShipping size={28} />}
             value={128}
             label="Items Received Today"
-            iconBgColor="bg-gray-100"
-            iconColor="text-gray-600"
+            iconBgColor="bg-[#FAF7EF]"
+            iconColor="text-[#64748B]"
           />
         </div>
         <div className="xl:col-span-4">

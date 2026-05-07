@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -14,13 +14,10 @@ import {
   Settings,
   LogOut,
   AlertTriangle,
-  Heart,
-  Menu,
   X,
   ChevronLeft,
 } from "lucide-react";
 import { MdInventory } from "react-icons/md";
-import logo from "@/assets/Heart.svg";
 
 const navItems = [
   {
@@ -55,38 +52,54 @@ export function Sidebar({
   const pathname = usePathname();
 
   const sidebarContent = (
-    <div className="flex flex-col h-full">
+    <div className="relative flex h-full flex-col overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_8%,rgba(212,20,90,0.24),transparent_28%),radial-gradient(circle_at_82%_26%,rgba(0,166,166,0.14),transparent_32%),linear-gradient(180deg,#17283A_0%,#101F30_100%)]" />
+      <div className="pointer-events-none absolute inset-x-3 top-3 h-32 rounded-[2rem] border border-white/10 bg-white/[0.03]" />
+
       {/* Logo */}
       <div
         className={cn(
-          "p-6 border-b border-brand-outline/20",
+          "relative z-10 p-4",
           collapsed && "px-4",
         )}
       >
-        <div className="flex items-center justify-center">
+        <div
+          className={cn(
+            "flex items-center justify-center rounded-3xl border border-white/10 bg-white/[0.06] p-3 shadow-[0_20px_50px_rgba(7,17,31,0.20)]",
+            collapsed && "rounded-2xl p-2.5",
+          )}
+        >
           {collapsed ? (
             <Link href="/">
               <Image
                 src="/images/siryan-icon.svg"
                 alt="Siryan"
-                width={28}
-                height={28}
+                width={30}
+                height={30}
+                priority
               />
             </Link>
           ) : (
             <Link
               href="/"
-              className="text-2xl font-bold text-brand-primary tracking-tight flex items-center gap-2.5"
+              className="flex w-full items-center gap-3 text-2xl font-black tracking-tight text-white"
             >
-              <Image
-                src="/images/siryan-icon.svg"
-                alt="Siryan"
-                width={30}
-                height={30}
-                className="shrink-0"
-                priority
-              />
-              Siryan
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-white/20">
+                <Image
+                  src="/images/siryan-icon.svg"
+                  alt="Siryan"
+                  width={28}
+                  height={28}
+                  className="shrink-0"
+                  priority
+                />
+              </span>
+              <span className="min-w-0">
+                Siryan
+                <span className="block text-[10px] font-black uppercase tracking-[0.22em] text-cyan-200">
+                  Admin
+                </span>
+              </span>
             </Link>
           )}
         </div>
@@ -95,13 +108,13 @@ export function Sidebar({
       {/* Navigation */}
       <nav
         className={cn(
-          "flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-1",
+          "relative z-10 flex flex-1 flex-col gap-2 overflow-y-auto px-3 pb-5 pt-2",
           collapsed && "px-2",
         )}
       >
         <span
           className={cn(
-            "text-[10px] font-semibold text-brand-muted/70 uppercase tracking-wider px-3 mb-2",
+            "mb-1 px-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400",
             collapsed && "sr-only",
           )}
         >
@@ -114,27 +127,34 @@ export function Sidebar({
               key={item.href}
               href={item.href}
               onClick={onMobileClose}
+              aria-label={collapsed ? item.label : undefined}
+              title={collapsed ? item.label : undefined}
               className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative",
+                "group relative flex min-h-12 items-center gap-3 overflow-hidden rounded-2xl border border-transparent px-3 py-3 text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]",
                 collapsed && "justify-center px-2",
                 isActive
-                  ? "bg-brand-primary text-white shadow-sm shadow-brand-primary/20"
-                  : "text-brand-muted hover:bg-brand-primary/5 hover:text-brand-primary",
+                  ? "border-white/50 bg-white text-[#17283A] shadow-[0_18px_42px_rgba(7,17,31,0.24)]"
+                  : "text-slate-300 hover:border-white/10 hover:bg-white/[0.07] hover:text-white",
               )}
             >
               {isActive && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-white rounded-r-full -ml-3" />
+                <>
+                  <div className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-[#D4145A]" />
+                  <div className="absolute right-3 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-[#D4145A]/10" />
+                </>
               )}
-              <item.icon
+              <span
                 className={cn(
-                  "h-5 w-5 shrink-0",
+                  "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors",
                   isActive
-                    ? "text-white"
-                    : "text-brand-muted group-hover:text-brand-primary",
+                    ? "bg-[#D4145A]/10 text-[#D4145A]"
+                    : "bg-white/[0.06] text-slate-400 group-hover:bg-white/10 group-hover:text-cyan-200",
                 )}
-              />
+              >
+                <item.icon className="h-4.5 w-4.5 shrink-0" />
+              </span>
               {!collapsed && (
-                <span className="text-sm font-medium">{item.label}</span>
+                <span className="relative z-10 truncate">{item.label}</span>
               )}
             </Link>
           );
@@ -144,36 +164,47 @@ export function Sidebar({
       {/* Bottom */}
       <div
         className={cn(
-          "p-3 border-t border-brand-outline/20 flex flex-col gap-1",
+          "relative z-10 m-3 mt-0 flex flex-col gap-2 rounded-3xl border border-white/10 bg-white/[0.04] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]",
           collapsed && "px-2",
         )}
       >
         <button
           className={cn(
-            "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors w-full text-left",
-            "bg-brand-error-container/60 text-brand-error hover:bg-brand-error-container",
+            "flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300",
+            "bg-[#D4145A]/15 text-rose-100 hover:bg-[#D4145A]/25",
             collapsed && "justify-center px-2",
           )}
+          aria-label="Emergency"
+          title={collapsed ? "Emergency" : undefined}
         >
           <AlertTriangle className="h-4 w-4 shrink-0" />
           {!collapsed && (
             <span className="text-xs font-semibold">Emergency</span>
           )}
         </button>
-        <button
+        <Link
+          href="/Admin/Settings"
+          onClick={onMobileClose}
+          aria-label={collapsed ? "Settings" : undefined}
+          title={collapsed ? "Settings" : undefined}
           className={cn(
-            "flex items-center gap-3 px-3 py-2 rounded-xl text-brand-muted hover:bg-brand-surface transition-colors w-full text-left text-sm",
+            "flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]",
+            pathname.startsWith("/Admin/Settings")
+              ? "bg-white text-[#17283A]"
+              : "text-slate-300 hover:bg-white/[0.07] hover:text-white",
             collapsed && "justify-center px-2",
           )}
         >
           <Settings className="h-4 w-4 shrink-0" />
           {!collapsed && <span>Settings</span>}
-        </button>
+        </Link>
         <button
           className={cn(
-            "flex items-center gap-3 px-3 py-2 rounded-xl text-brand-muted hover:bg-brand-surface transition-colors w-full text-left text-sm",
+            "flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm font-bold text-slate-300 transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]",
             collapsed && "justify-center px-2",
           )}
+          aria-label="Logout"
+          title={collapsed ? "Logout" : undefined}
         >
           <LogOut className="h-4 w-4 shrink-0" />
           {!collapsed && <span>Logout</span>}
@@ -187,7 +218,7 @@ export function Sidebar({
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#07111F]/60 backdrop-blur-sm lg:hidden"
           onClick={onMobileClose}
         />
       )}
@@ -195,13 +226,13 @@ export function Sidebar({
       {/* Mobile sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-72 glass-sidebar transition-transform duration-300 lg:hidden",
+          "fixed inset-y-0 left-0 z-50 w-72 border-r border-white/10 bg-[#17283A] shadow-[0_30px_100px_rgba(7,17,31,0.35)] transition-transform duration-300 lg:hidden",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <button
           onClick={onMobileClose}
-          className="absolute top-4 right-4 p-2 rounded-lg hover:bg-brand-surface text-brand-muted"
+          className="absolute right-4 top-4 rounded-xl p-2 text-slate-300 hover:bg-white/10 hover:text-white"
           aria-label="Close menu"
         >
           <X className="h-5 w-5" />
@@ -212,19 +243,19 @@ export function Sidebar({
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 glass-sidebar transition-all duration-300 z-30",
+          "z-30 hidden border-r border-white/10 bg-[#17283A] shadow-[0_30px_100px_rgba(7,17,31,0.18)] transition-all duration-300 lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:flex-col",
           collapsed ? "lg:w-[72px]" : "lg:w-64",
         )}
       >
         {onToggle && (
           <button
             onClick={onToggle}
-            className="absolute -right-3 top-8 bg-white shadow-md border border-brand-outline/30 rounded-full p-1 hover:bg-brand-surface z-10 hidden lg:flex"
+            className="absolute -right-3 top-8 z-20 hidden h-7 w-7 items-center justify-center rounded-full border border-[#E8E2D8] bg-white shadow-md transition-colors hover:bg-[#FAF7EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A] lg:flex"
             aria-label="Toggle sidebar"
           >
             <ChevronLeft
               className={cn(
-                "h-3.5 w-3.5 text-brand-muted transition-transform",
+                "h-3.5 w-3.5 text-[#64748B] transition-transform",
                 collapsed && "rotate-180",
               )}
             />
