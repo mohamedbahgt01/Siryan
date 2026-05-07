@@ -1,14 +1,31 @@
-import { Navbar, HeroSection, FeaturesSection, Footer } from "@/components/landing";
+import {
+  Navbar,
+  HeroSection,
+  FeaturesSection,
+  HowItWorksSection,
+  DepartmentsSection,
+  TestimonialsSection,
+  FAQSection,
+  Footer,
+  LandingScrollHandler,
+  ScrollToTopButton,
+} from "@/components/landing";
 
 export default function LandingPage() {
   return (
-    <div className="bg-gradient-to-br from-[#f0f8f8] via-[#e6f2f2] to-white min-h-screen flex flex-col selection:bg-brand-primary-light selection:text-white">
+    <div className="min-h-screen overflow-x-hidden bg-[#FFFDF7] text-[#17283A] selection:bg-[#D4145A] selection:text-white dark:bg-[#0B1220] dark:text-white">
+      <LandingScrollHandler />
       <Navbar />
-      <main className="flex-grow pt-[88px]">
+      <main className="pt-[88px]">
         <HeroSection />
         <FeaturesSection />
+        <HowItWorksSection />
+        <DepartmentsSection />
+        <TestimonialsSection />
+        <FAQSection />
       </main>
       <Footer />
+      <ScrollToTopButton />
     </div>
   );
 }

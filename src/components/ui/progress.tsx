@@ -12,7 +12,7 @@ export function Progress({ value, max = 100, indicatorColor, className, ...props
 
   return (
     <div
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-brand-surface", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-[#FAF7EF]", className)}
       role="progressbar"
       aria-valuenow={value}
       aria-valuemin={0}
@@ -21,7 +21,7 @@ export function Progress({ value, max = 100, indicatorColor, className, ...props
     >
       <div
         className="h-full rounded-full transition-all duration-500 ease-out"
-        style={{ width: `${pct}%`, backgroundColor: indicatorColor || "var(--color-brand-primary)" }}
+        style={{ width: `${pct}%`, backgroundColor: indicatorColor || "#D4145A" }}
       />
     </div>
   );

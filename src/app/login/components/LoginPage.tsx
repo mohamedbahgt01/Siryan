@@ -2,32 +2,18 @@
 
 import { LoginVisualPanel } from "./LoginVisualPanel";
 import { LoginForm } from "./LoginForm";
-import { AuthBrand } from "./AuthBrand";
 
-/**
- * Full-page login layout — split-screen on desktop,
- * single-column with mobile brand header on small screens.
- */
 export function LoginPage() {
   return (
-    <div className="h-screen flex overflow-hidden bg-brand-surface text-brand-text">
-      {/* Left: Visual Panel (lg+) */}
+    <main className="min-h-screen overflow-y-auto bg-[#FFFDF7] text-[#17283A] selection:bg-[#D4145A] selection:text-white lg:grid lg:h-screen lg:grid-cols-2 lg:overflow-hidden">
       <LoginVisualPanel />
 
-      {/* Right: Form Canvas */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-white relative">
-        {/* Subtle left-edge gradient */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-l from-transparent to-brand-surface/30" />
-
-        <div className="w-full max-w-[440px] relative z-10">
-          {/* Mobile Brand Header */}
-          <div className="flex lg:hidden items-center justify-center mb-10">
-            <AuthBrand size="lg" />
-          </div>
-
+      <section className="relative flex min-h-[58vh] items-center justify-center overflow-hidden bg-[#FFFDF7] px-6 py-10 sm:px-10 lg:min-h-screen lg:px-16">
+        <div className="absolute left-1/2 top-0 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,20,90,0.12),rgba(0,166,166,0.08)_42%,transparent_70%)] blur-3xl" />
+        <div className="relative z-10 w-full max-w-[384px]">
           <LoginForm />
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

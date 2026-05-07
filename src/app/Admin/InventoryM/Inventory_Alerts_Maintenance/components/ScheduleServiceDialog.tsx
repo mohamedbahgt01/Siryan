@@ -2,11 +2,19 @@ import React, { useState } from "react";
 import { X } from "lucide-react";
 import { MaintenanceItem } from "../types/inventory-alerts-maintenance";
 
+export interface ScheduleServiceFormData {
+  assignedTechnician: string;
+  serviceDate: string;
+  serviceType: string;
+  priority: string;
+  notes: string;
+}
+
 interface ScheduleServiceDialogProps {
   isOpen: boolean;
   item: MaintenanceItem | null;
   onClose: () => void;
-  onSubmit: (id: string, data: any) => void;
+  onSubmit: (id: string, data: ScheduleServiceFormData) => void;
 }
 
 export function ScheduleServiceDialog({ isOpen, item, onClose, onSubmit }: ScheduleServiceDialogProps) {

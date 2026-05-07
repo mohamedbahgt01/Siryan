@@ -1,4 +1,12 @@
 export { Navbar } from "./Navbar";
 export { HeroSection } from "./HeroSection";
 export { FeaturesSection } from "./FeaturesSection";
+export { HowItWorksSection } from "./HowItWorksSection";
+export { DepartmentsSection } from "./DepartmentsSection";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { FAQSection } from "./FAQSection";
+export { LandingScrollHandler } from "./LandingScrollHandler";
+export { LandingSectionLink } from "./LandingSectionLink";
+export { FooterModal } from "./FooterModal";
+export { ScrollToTopButton } from "./ScrollToTopButton";
 export { Footer } from "./Footer";

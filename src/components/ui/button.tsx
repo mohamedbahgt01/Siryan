@@ -12,11 +12,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     const variants = {
-      primary: "bg-brand-primary text-white hover:bg-brand-primary-light shadow-sm",
-      secondary: "bg-brand-surface text-brand-text hover:bg-brand-outline/50",
-      outline: "border border-brand-outline bg-transparent text-brand-text hover:bg-brand-surface",
-      ghost: "text-brand-muted hover:bg-brand-surface hover:text-brand-text",
-      destructive: "bg-brand-error text-white hover:bg-red-700",
+      primary:
+        "bg-[#D4145A] text-white hover:bg-[#A9154D] shadow-[0_16px_36px_rgba(212,20,90,0.25)]",
+      secondary: "bg-[#00A6A6]/10 text-[#008B8B] hover:bg-[#00A6A6]/15",
+      outline:
+        "border border-[#E8E2D8] bg-white text-[#17283A] hover:border-[#00A6A6]/50 hover:bg-[#FAF7EF]",
+      ghost: "text-[#64748B] hover:bg-[#FAF7EF] hover:text-[#17283A]",
+      destructive: "bg-[#BA1A1A] text-white hover:bg-red-700",
     };
     const sizes = {
       sm: "h-8 px-3 text-xs rounded-lg",
@@ -29,7 +31,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <Comp
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/30 disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
+          "inline-flex cursor-pointer items-center justify-center gap-2 font-black transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF7] disabled:pointer-events-none disabled:opacity-50",
           variants[variant], sizes[size], className
         )}
         {...props}

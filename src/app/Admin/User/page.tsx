@@ -47,10 +47,17 @@ export default function UsersPage() {
   return (
     <AppShell title="Users">
       <div className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-2xl font-bold text-brand-text">User Management</h2>
-            <p className="text-sm text-brand-muted mt-1">Manage clinical and administrative users</p>
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+              Access Control
+            </p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">
+              User Management
+            </h2>
+            <p className="mt-1 text-sm font-medium text-[#64748B]">
+              Manage clinical and administrative users.
+            </p>
           </div>
           <Button variant="primary" className="gap-2 w-full sm:w-auto">
             <UserPlus className="h-4 w-4" /> Add User
@@ -60,9 +67,9 @@ export default function UsersPage() {
 
       {/* Filters */}
       <GlassCard padding="sm" className="mb-6">
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+        <div className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted/50 h-4 w-4" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <Input
               placeholder="Search by name, email, or department..."
               value={search}
@@ -77,8 +84,8 @@ export default function UsersPage() {
                 onClick={() => setRoleFilter(r.value)}
                 className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   roleFilter === r.value
-                    ? "bg-brand-primary text-white shadow-sm"
-                    : "text-brand-muted hover:bg-brand-surface"
+                    ? "bg-[#D4145A] text-white shadow-[0_10px_24px_rgba(212,20,90,0.20)]"
+                    : "text-[#64748B] hover:bg-[#FAF7EF] hover:text-[#17283A]"
                 }`}
               >
                 {r.label}
@@ -92,8 +99,8 @@ export default function UsersPage() {
                 onClick={() => setStatusFilter(s.value)}
                 className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   statusFilter === s.value
-                    ? "bg-brand-primary text-white shadow-sm"
-                    : "text-brand-muted hover:bg-brand-surface"
+                    ? "bg-[#D4145A] text-white shadow-[0_10px_24px_rgba(212,20,90,0.20)]"
+                    : "text-[#64748B] hover:bg-[#FAF7EF] hover:text-[#17283A]"
                 }`}
               >
                 {s.label}
@@ -106,15 +113,15 @@ export default function UsersPage() {
       {/* Results */}
       {filtered.length === 0 ? (
         <GlassCard className="text-center py-12">
-          <UsersIcon className="h-12 w-12 text-brand-muted/30 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-brand-text mb-1">No Users Found</h3>
-          <p className="text-sm text-brand-muted">Try adjusting your search or filter criteria</p>
+          <UsersIcon className="mx-auto mb-4 h-12 w-12 text-[#D4145A]/30" />
+          <h3 className="mb-1 text-lg font-black text-[#17283A]">No Users Found</h3>
+          <p className="text-sm text-[#64748B]">Try adjusting your search or filter criteria</p>
         </GlassCard>
       ) : (
         <>
           <UserTable users={filtered} />
           <div className="flex items-center justify-between mt-6">
-            <p className="text-sm text-brand-muted">Showing {filtered.length} of {users.length} users</p>
+            <p className="text-sm font-medium text-[#64748B]">Showing {filtered.length} of {users.length} users</p>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" disabled>Previous</Button>
               <Button variant="outline" size="sm">Next</Button>

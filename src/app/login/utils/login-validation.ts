@@ -8,12 +8,15 @@ import type { UserRoleType } from "@/lib/patient-types";
 export function validateLoginForm(data: LoginFormData): LoginFormErrors {
   const errors: LoginFormErrors = {};
 
-  // Email
-  const emailTrimmed = data.email.trim();
-  if (!emailTrimmed) {
-    errors.email = "Email is required.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
-    errors.email = "Please enter a valid email address.";
+  const identifier = data.email.trim();
+  const phoneDigits = identifier.replace(/[\s()+-]/g, "");
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+  const isPhone = /^\d{7,15}$/.test(phoneDigits);
+
+  if (!identifier) {
+    errors.email = "Email or phone is required.";
+  } else if (!isEmail && !isPhone) {
+    errors.email = "Please enter a valid email or phone number.";
   }
 
   // Password

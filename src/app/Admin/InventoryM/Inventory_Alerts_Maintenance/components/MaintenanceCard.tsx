@@ -13,10 +13,10 @@ export function MaintenanceCard({ item, onScheduleService }: MaintenanceCardProp
   const isScheduled = item.status === "scheduled";
 
   const getBorderColor = () => {
-    if (isOverdue) return "border-r-rose-600";
+    if (isOverdue) return "border-r-[#D4145A]";
     if (item.status === "due-soon") return "border-r-amber-700";
-    if (isScheduled) return "border-r-teal-600";
-    return "border-r-gray-300";
+    if (isScheduled) return "border-r-[#00A6A6]";
+    return "border-r-[#E8E2D8]";
   };
 
   const getIcon = () => {
@@ -27,9 +27,9 @@ export function MaintenanceCard({ item, onScheduleService }: MaintenanceCardProp
   };
 
   return (
-    <div className={`bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col h-full border-r-4 ${getBorderColor()}`}>
+    <div className={`flex h-full flex-col rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm border-r-4 ${getBorderColor()}`}>
       <div className="flex justify-between items-start mb-4">
-        <div className="bg-gray-100 text-gray-600 p-2.5 rounded-lg">
+        <div className="rounded-2xl bg-[#FAF7EF] p-2.5 text-[#64748B]">
           {getIcon()}
         </div>
         <StatusBadge 
@@ -39,14 +39,14 @@ export function MaintenanceCard({ item, onScheduleService }: MaintenanceCardProp
       </div>
 
       <div className="mb-4 flex-1">
-        <h4 className="text-base font-semibold text-gray-900 leading-tight mb-1">{item.equipmentName}</h4>
-        <p className="text-sm text-gray-500">{item.location}</p>
+        <h4 className="mb-1 text-base font-black leading-tight text-[#17283A]">{item.equipmentName}</h4>
+        <p className="text-sm font-medium text-[#64748B]">{item.location}</p>
       </div>
 
       <div className={`flex items-start gap-2 p-3 rounded-lg mb-5 text-sm ${
-        isOverdue ? "bg-rose-50 text-rose-800" : "bg-amber-50 text-amber-800"
+        isOverdue ? "bg-[#D4145A]/10 text-[#D4145A]" : "bg-amber-50 text-amber-800"
       }`}>
-        <Info className={`h-4 w-4 shrink-0 mt-0.5 ${isOverdue ? "text-rose-600" : "text-amber-700"}`} />
+        <Info className={`h-4 w-4 shrink-0 mt-0.5 ${isOverdue ? "text-[#D4145A]" : "text-amber-700"}`} />
         <p className="leading-snug">{item.message}</p>
       </div>
 
@@ -55,8 +55,8 @@ export function MaintenanceCard({ item, onScheduleService }: MaintenanceCardProp
         disabled={isScheduled}
         className={`w-full py-2.5 text-sm font-medium rounded-full transition-colors border ${
           isScheduled 
-            ? "bg-gray-50 border-gray-200 text-gray-500 cursor-not-allowed" 
-            : "bg-white border-teal-700 text-teal-700 hover:bg-teal-50"
+            ? "bg-slate-50 border-slate-200 text-slate-500 cursor-not-allowed" 
+            : "bg-white border-[#00A6A6] text-[#008B8B] hover:bg-[#00A6A6]/10"
         }`}
       >
         {isScheduled ? "Scheduled" : "Schedule Service"}

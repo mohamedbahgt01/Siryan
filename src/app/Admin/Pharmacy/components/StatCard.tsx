@@ -21,21 +21,21 @@ export function StatCard({
   hasWarningBg = false 
 }: StatCardProps) {
   return (
-    <div className={`bg-white rounded-3xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] border border-gray-100/50 flex flex-col h-[220px] relative overflow-hidden`}>
+    <div className="relative flex h-[220px] flex-col overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white p-6 shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
       {hasWarningBg && (
-        <div className="absolute top-0 right-0 w-32 h-32 bg-[#ffe4e1]/60 rounded-full -mr-10 -mt-10 blur-xl z-0 pointer-events-none" />
+        <div className="pointer-events-none absolute right-0 top-0 z-0 -mr-10 -mt-10 h-32 w-32 rounded-full bg-[#D4145A]/10 blur-xl" />
       )}
       
       <div className="flex justify-between items-start z-10">
-        <div className={`p-3 rounded-2xl ${iconBgColor} ${iconColor}`}>
+        <div className={`rounded-2xl p-3 ${iconBgColor} ${iconColor}`}>
           {icon}
         </div>
         {badgeStatus && <StatusBadge status={badgeStatus} />}
       </div>
       
       <div className="mt-auto z-10">
-        <h3 className="text-[44px] leading-none font-bold text-gray-900 mb-2">{value}</h3>
-        <p className="text-[15px] font-semibold text-gray-500">{label}</p>
+        <h3 className="mb-2 text-[44px] font-black leading-none text-[#17283A]">{value}</h3>
+        <p className="text-[15px] font-bold text-[#64748B]">{label}</p>
       </div>
     </div>
   );

@@ -2,11 +2,19 @@ import React, { useState } from "react";
 import { X } from "lucide-react";
 import { LowStockItem } from "../types/inventory-alerts-maintenance";
 
+export interface OrderRestockFormData {
+  requestedQuantity: number;
+  supplier: string;
+  priority: string;
+  expectedDeliveryDate: string;
+  notes: string;
+}
+
 interface OrderRestockDialogProps {
   isOpen: boolean;
   item: LowStockItem | null;
   onClose: () => void;
-  onSubmit: (id: string, data: any) => void;
+  onSubmit: (id: string, data: OrderRestockFormData) => void;
 }
 
 export function OrderRestockDialog({ isOpen, item, onClose, onSubmit }: OrderRestockDialogProps) {

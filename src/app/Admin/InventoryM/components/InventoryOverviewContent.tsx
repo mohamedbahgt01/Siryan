@@ -10,7 +10,6 @@ import {
   Activity, 
   ClipboardList 
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 import { 
   ActionItemData, 
@@ -22,7 +21,6 @@ import {
   initialActionItems, 
   initialDepartmentAllocations 
 } from "../data/inventory-dashboard-data";
-import { calculateDepartmentStatus } from "../utils/inventory-dashboard-helpers";
 
 import { MetricCard } from "./MetricCard";
 import { StockConsumptionCard } from "./StockConsumptionCard";
@@ -104,6 +102,7 @@ export function InventoryOverviewContent() {
   }, []);
 
   const handleRestockSubmit = (id: string, data: { quantity: number; supplier: string; expectedDeliveryDate: string }) => {
+    void data;
     setActionItems(prev => prev.map(item => 
       item.id === id ? { ...item, status: "resolved" } : item
     ));
@@ -112,6 +111,7 @@ export function InventoryOverviewContent() {
   };
 
   const handleMaintenanceSubmit = (id: string, data: { assignedTechnician: string; scheduledDate: string; notes: string }) => {
+    void data;
     setActionItems(prev => prev.map(item => 
       item.id === id ? { ...item, status: "scheduled" } : item
     ));
@@ -139,31 +139,34 @@ export function InventoryOverviewContent() {
   };
 
   return (
-    <div className="space-y-6 max-w-[1600px] mx-auto pb-10">
+    <div className="mx-auto max-w-[1600px] space-y-6 pb-10">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-4 right-4 z-50 bg-teal-600 text-white px-4 py-3 rounded-xl shadow-lg font-medium text-sm animate-in fade-in slide-in-from-top-4">
+        <div className="fixed right-4 top-4 z-50 rounded-2xl bg-[#00A6A6] px-4 py-3 text-sm font-bold text-white shadow-[0_18px_50px_rgba(23,40,58,0.18)] animate-in fade-in slide-in-from-top-4">
           {toastMessage}
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Inventory Overview</h1>
-          <p className="text-gray-500 mt-1">Real-time tracking of medical supplies and equipment availability.</p>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+            Supply Chain
+          </p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">Inventory Overview</h1>
+          <p className="mt-1 text-sm font-medium text-[#64748B]">Real-time tracking of medical supplies and equipment availability.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link 
             href="/Admin/InventoryM/Inventory_Alerts_Maintenance"
-            className="inline-flex items-center justify-center px-4 py-2 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-lg transition-colors shadow-sm gap-2 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-[#E8E2D8] bg-white px-4 py-2 text-sm font-black text-[#17283A] shadow-sm transition-colors hover:border-[#00A6A6]/50 hover:bg-[#FAF7EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
           >
             <AlertTriangle className="h-4 w-4 text-amber-500" />
             View Alerts & Maintenance
           </Link>
           <button 
             onClick={() => setIsNewRequisitionOpen(true)}
-            className="inline-flex items-center justify-center px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm gap-2 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#D4145A] px-4 py-2 text-sm font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[#A9154D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
           >
             <Plus className="h-4 w-4" />
             New Requisition
@@ -173,13 +176,13 @@ export function InventoryOverviewContent() {
 
       {/* Search Bar - Optional local search if topbar search isn't connected */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
         <input 
           type="text"
           placeholder="Search supplies, equipment..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none transition-all text-sm bg-white shadow-sm"
+          className="w-full rounded-2xl border border-[#E8E2D8] bg-white py-2.5 pl-10 pr-4 text-sm font-medium text-[#17283A] shadow-sm outline-none transition-all placeholder:text-[#94A3B8] focus:border-[#D4145A] focus:ring-4 focus:ring-[#D4145A]/10"
         />
       </div>
 

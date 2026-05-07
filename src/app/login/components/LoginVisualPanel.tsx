@@ -1,70 +1,28 @@
 import Image from "next/image";
-import {
-  HiOutlineShieldCheck,
-  HiOutlineBolt,
-  HiOutlineCloudArrowUp,
-} from "react-icons/hi2";
 import { AuthBrand } from "./AuthBrand";
 
-const FEATURE_CHIPS = [
-  { icon: <HiOutlineShieldCheck className="w-[18px] h-[18px] text-brand-primary" />, label: "HIPAA Compliant" },
-  { icon: <HiOutlineBolt className="w-[18px] h-[18px] text-brand-primary" />, label: "Real-time Sync" },
-  { icon: <HiOutlineCloudArrowUp className="w-[18px] h-[18px] text-brand-primary" />, label: "Secure Cloud" },
-] as const;
-
-/**
- * Left-side visual panel for the login page.
- * Shows abstract gradient blobs, a background image, brand mark,
- * tagline copy, and feature chips.
- */
 export function LoginVisualPanel() {
   return (
-    <div className="hidden lg:flex lg:w-1/2 relative bg-brand-surface flex-col justify-between p-12 overflow-hidden">
-      {/* Abstract background blobs */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-primary-light/10 rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-soft-green/20 rounded-full blur-[80px] -translate-x-1/4 translate-y-1/4" />
-        <Image
-          src="/images/login-bg.png"
-          alt="Medical setting"
-          fill
-          sizes="50vw"
-          className="object-cover mix-blend-overlay opacity-30"
-          priority
-        />
+    <section className="relative flex min-h-[42vh] flex-col items-center overflow-hidden bg-[#17283A] px-6 py-8 text-white sm:min-h-[48vh] lg:min-h-screen lg:px-12 lg:py-16">
+      <Image
+        src="/images/siryan_secure_login1.png"
+        alt="Secure Siryan healthcare illustration"
+        fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        priority
+        className="object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,40,58,0.66),rgba(23,40,58,0.16)_45%,rgba(23,40,58,0.6)),radial-gradient(circle_at_22%_18%,rgba(212,20,90,0.24),transparent_34%),radial-gradient(circle_at_82%_78%,rgba(0,166,166,0.26),transparent_34%)]" />
+
+      <div className="relative z-10 mt-2 lg:mt-7">
+        <AuthBrand size="md" variant="light" />
       </div>
 
-      {/* Brand Anchor */}
-      <div className="relative z-10">
-        <AuthBrand size="md" />
-      </div>
+      <div className="relative z-10 flex-1" />
 
-      {/* Value Proposition */}
-      <div className="relative z-10 max-w-md mt-auto">
-        <h2 className="text-[2.5rem] leading-[1.2] font-bold text-brand-text mb-6">
-          Clinical Serenity in <br />
-          Data Management.
-        </h2>
-        <p className="text-lg leading-relaxed text-brand-muted mb-12">
-          Experience a secure, intuitive platform designed to streamline medical
-          workflows and elevate patient care.
-        </p>
-
-        {/* Feature Chips */}
-        <div className="flex flex-wrap gap-3">
-          {FEATURE_CHIPS.map((chip) => (
-            <div
-              key={chip.label}
-              className="flex items-center gap-2 bg-white/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/20"
-            >
-              {chip.icon}
-              <span className="text-sm font-semibold tracking-[0.02em] text-brand-muted">
-                {chip.label}
-              </span>
-            </div>
-          ))}
-        </div>
+      <div className="relative z-10 pb-3 text-center text-2xl font-bold leading-tight text-white drop-shadow-[0_8px_24px_rgba(23,40,58,0.42)] sm:text-[1.7rem] lg:pb-20">
+        Premium Smart Healthcare OS.
       </div>
-    </div>
+    </section>
   );
 }

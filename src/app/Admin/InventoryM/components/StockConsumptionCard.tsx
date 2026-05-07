@@ -12,15 +12,15 @@ export function StockConsumptionCard() {
   const data = view === "Monthly" ? monthlyChartData : weeklyChartData;
 
   return (
-    <Card className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col h-full">
+    <Card className="flex h-full flex-col p-6">
       <div className="flex justify-between items-center mb-6">
-        <h3 className="text-xl font-semibold text-gray-900">Stock Consumption Trends</h3>
-        <div className="flex items-center space-x-1 bg-gray-50 p-1 rounded-lg border border-gray-100">
+        <h3 className="text-xl font-black text-[#17283A]">Stock Consumption Trends</h3>
+        <div className="flex items-center space-x-1 rounded-2xl border border-[#E8E2D8] bg-[#FAF7EF] p-1">
           <button
             onClick={() => setView("Weekly")}
             className={cn(
               "px-4 py-1.5 text-sm font-medium rounded-md transition-colors",
-              view === "Weekly" ? "bg-white text-gray-900 shadow-sm border border-gray-200" : "text-gray-500 hover:text-gray-700"
+              view === "Weekly" ? "bg-white text-[#17283A] shadow-sm border border-[#E8E2D8]" : "text-[#64748B] hover:text-[#17283A]"
             )}
           >
             Weekly
@@ -29,7 +29,7 @@ export function StockConsumptionCard() {
             onClick={() => setView("Monthly")}
             className={cn(
               "px-4 py-1.5 text-sm font-medium rounded-md transition-colors",
-              view === "Monthly" ? "bg-teal-600 text-white shadow-sm" : "text-gray-500 hover:text-gray-700"
+              view === "Monthly" ? "bg-[#D4145A] text-white shadow-sm" : "text-[#64748B] hover:text-[#17283A]"
             )}
           >
             Monthly
@@ -40,27 +40,27 @@ export function StockConsumptionCard() {
       <div className="flex-1 min-h-[300px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E8E2D8" />
             <XAxis 
               dataKey="name" 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: '#6b7280', fontSize: 12 }} 
+              tick={{ fill: '#64748B', fontSize: 12 }} 
               dy={10}
             />
             <YAxis 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: '#6b7280', fontSize: 12 }}
+              tick={{ fill: '#64748B', fontSize: 12 }}
               tickFormatter={(value) => value >= 1000 ? `${value / 1000}k` : value}
             />
             <Tooltip 
-              cursor={{ fill: '#f3f4f6' }}
-              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+              cursor={{ fill: '#FAF7EF' }}
+              contentStyle={{ borderRadius: '16px', border: '1px solid #E8E2D8', boxShadow: '0 18px 50px rgba(23,40,58,0.12)' }}
             />
             <Bar 
               dataKey="value" 
-              fill="#0d9488" 
+              fill="#D4145A" 
               radius={[4, 4, 0, 0]} 
               barSize={view === 'Monthly' ? 40 : 60}
             />

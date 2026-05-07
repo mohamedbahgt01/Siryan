@@ -6,8 +6,7 @@ import { AppointmentCard } from "@/components/appointments/appointment-card";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { Search, Plus, CalendarDays, Filter } from "lucide-react";
+import { Search, Plus, CalendarDays } from "lucide-react";
 import { appointments } from "@/lib/data/appointments";
 import type { AppointmentStatus } from "@/lib/types";
 
@@ -44,10 +43,17 @@ export default function AppointmentsPage() {
   return (
     <AppShell title="Appointments">
       <div className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-2xl font-bold text-brand-text">Appointment Management</h2>
-            <p className="text-sm text-brand-muted mt-1">Schedule and manage clinical appointments</p>
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+              Clinical Flow
+            </p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">
+              Appointment Management
+            </h2>
+            <p className="mt-1 text-sm font-medium text-[#64748B]">
+              Schedule and manage clinical appointments.
+            </p>
           </div>
           <Button variant="primary" className="gap-2 w-full sm:w-auto">
             <Plus className="h-4 w-4" /> New Appointment
@@ -57,9 +63,9 @@ export default function AppointmentsPage() {
 
       {/* Filters */}
       <GlassCard padding="sm" className="mb-6">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted/50 h-4 w-4" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <Input
               placeholder="Search by patient, doctor, or department..."
               value={search}
@@ -74,8 +80,8 @@ export default function AppointmentsPage() {
                 onClick={() => setActiveStatus(s.value)}
                 className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeStatus === s.value
-                    ? "bg-brand-primary text-white shadow-sm"
-                    : "text-brand-muted hover:bg-brand-surface"
+                    ? "bg-[#D4145A] text-white shadow-[0_10px_24px_rgba(212,20,90,0.20)]"
+                    : "text-[#64748B] hover:bg-[#FAF7EF] hover:text-[#17283A]"
                 }`}
               >
                 {s.label} ({counts[s.value] || 0})
@@ -88,9 +94,9 @@ export default function AppointmentsPage() {
       {/* Results */}
       {filtered.length === 0 ? (
         <GlassCard className="text-center py-12">
-          <CalendarDays className="h-12 w-12 text-brand-muted/30 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-brand-text mb-1">No Appointments Found</h3>
-          <p className="text-sm text-brand-muted">Try adjusting your search or filter criteria</p>
+          <CalendarDays className="mx-auto mb-4 h-12 w-12 text-[#D4145A]/30" />
+          <h3 className="mb-1 text-lg font-black text-[#17283A]">No Appointments Found</h3>
+          <p className="text-sm text-[#64748B]">Try adjusting your search or filter criteria</p>
         </GlassCard>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 animate-stagger">
@@ -102,7 +108,7 @@ export default function AppointmentsPage() {
 
       {/* Pagination hint */}
       <div className="flex items-center justify-between mt-6">
-        <p className="text-sm text-brand-muted">Showing {filtered.length} of {appointments.length} appointments</p>
+        <p className="text-sm font-medium text-[#64748B]">Showing {filtered.length} of {appointments.length} appointments</p>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" disabled>Previous</Button>
           <Button variant="outline" size="sm">Next</Button>

@@ -2,17 +2,13 @@
 
 import { cn } from "@/lib/utils";
 
-interface FormInputProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
+interface FormInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   id: string;
   label: string;
   icon: React.ReactNode;
   error?: string;
 }
 
-/**
- * Styled form input with left icon adornment and error display.
- */
 export function FormInput({
   id,
   label,
@@ -23,24 +19,19 @@ export function FormInput({
 }: FormInputProps) {
   return (
     <div>
-      <label
-        htmlFor={id}
-        className="block text-sm font-semibold tracking-[0.02em] text-brand-muted mb-2"
-      >
+      <label htmlFor={id} className="sr-only">
         {label}
       </label>
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-brand-muted">
+        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5 text-[#64748B]">
           {icon}
         </div>
         <input
           id={id}
           name={id}
           className={cn(
-            "block w-full pl-10 pr-3 py-3 bg-brand-surface border rounded-lg text-base text-brand-text placeholder-brand-outline transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary",
-            error
-              ? "border-brand-error"
-              : "border-brand-outline",
+            "block h-[54px] w-full rounded-2xl border bg-white/80 pl-14 pr-4 text-base text-[#17283A] shadow-sm placeholder:text-[#64748B] transition-colors focus:border-[#D4145A] focus:outline-none focus:ring-4 focus:ring-[#D4145A]/10",
+            error ? "border-brand-error" : "border-[#E8E2D8]",
             className
           )}
           aria-invalid={!!error}
@@ -51,7 +42,7 @@ export function FormInput({
       {error && (
         <p
           id={`${id}-error`}
-          className="mt-1.5 text-xs text-brand-error font-medium"
+          className="mt-1.5 text-xs font-medium text-brand-error"
           role="alert"
         >
           {error}

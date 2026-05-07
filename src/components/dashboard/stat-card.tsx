@@ -23,26 +23,26 @@ export function StatCard({ metric, index = 0 }: StatCardProps) {
 
   return (
     <GlassCard
-      className="hover:shadow-md hover:scale-[1.01] transition-all duration-300 group"
+      className="group hover:-translate-y-0.5 hover:shadow-[0_24px_70px_rgba(23,40,58,0.12)]"
       style={{ animationDelay: `${index * 0.05}s` }}
     >
       <div className="flex items-start justify-between mb-4">
-        <div className="p-2.5 rounded-xl bg-brand-primary/10 text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">
+        <div className="rounded-2xl bg-[#D4145A]/10 p-3 text-[#D4145A] transition-colors duration-300 group-hover:bg-[#D4145A] group-hover:text-white">
           <Icon className="h-5 w-5" />
         </div>
         <div className={cn(
           "flex items-center gap-1 text-xs font-semibold rounded-full px-2 py-0.5",
-          metric.trend === "up" && "text-emerald-600 bg-emerald-50",
-          metric.trend === "down" && "text-red-600 bg-red-50",
-          metric.trend === "neutral" && "text-gray-500 bg-gray-50"
+          metric.trend === "up" && "text-[#008B8B] bg-[#00A6A6]/10",
+          metric.trend === "down" && "text-[#D4145A] bg-[#D4145A]/10",
+          metric.trend === "neutral" && "text-[#64748B] bg-slate-100"
         )}>
           <TrendIcon className="h-3 w-3" />
           {metric.change !== 0 && `${Math.abs(metric.change)}%`}
         </div>
       </div>
-      <p className="text-2xl font-bold text-brand-text mb-1">{metric.value}</p>
-      <p className="text-xs text-brand-muted">{metric.label}</p>
-      <p className="text-[10px] text-brand-muted/60 mt-1">{metric.changeLabel}</p>
+      <p className="mb-1 text-3xl font-black text-[#17283A] dark:text-white">{metric.value}</p>
+      <p className="text-sm font-bold text-[#64748B]">{metric.label}</p>
+      <p className="mt-1 text-xs font-medium text-[#94A3B8]">{metric.changeLabel}</p>
     </GlassCard>
   );
 }

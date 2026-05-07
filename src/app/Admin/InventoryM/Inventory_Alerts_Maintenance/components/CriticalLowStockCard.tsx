@@ -14,19 +14,19 @@ export function CriticalLowStockCard({ items, onOrderRestock }: CriticalLowStock
   const count = pendingItems.length;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
-      <div className="p-6 border-b border-gray-100 flex items-start justify-between">
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
+      <div className="flex items-start justify-between border-b border-[#E8E2D8] p-6">
         <div className="flex items-center gap-4">
-          <div className="bg-rose-50 text-rose-500 p-3 rounded-full shrink-0">
+          <div className="shrink-0 rounded-2xl bg-[#D4145A]/10 p-3 text-[#D4145A]">
             <AlertTriangle className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-xl font-semibold text-gray-900">Critical Low Stock</h3>
-            <p className="text-sm text-gray-500">Pharmacy & Ward Dispensaries</p>
+            <h3 className="text-xl font-black text-[#17283A]">Critical Low Stock</h3>
+            <p className="text-sm font-medium text-[#64748B]">Pharmacy & Ward Dispensaries</p>
           </div>
         </div>
         {count > 0 && (
-          <div className="bg-rose-100 text-rose-800 px-3 py-1 rounded-full text-xs font-semibold shrink-0">
+          <div className="shrink-0 rounded-full bg-[#D4145A]/10 px-3 py-1 text-xs font-black text-[#D4145A]">
             {count} {count === 1 ? 'Item' : 'Items'}
           </div>
         )}

@@ -1,164 +1,83 @@
-import Image from "next/image";
-import Link from "next/link";
-import {
-  HiOutlineCalendarDays,
-  HiOutlineVideoCamera,
-  HiOutlineClock,
-  HiOutlineCpuChip,
-  HiOutlineBeaker,
-  HiOutlineArchiveBox,
-  HiOutlineChartBar,
-} from "react-icons/hi2";
+import { features } from "@/data/landing-data";
+import type { FeatureItem } from "@/data/landing-data";
+import { LandingSectionLink } from "./LandingSectionLink";
+import { SectionHeader } from "./SectionHeader";
 
-interface FeatureCardProps {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-  className?: string;
-  iconColor?: string;
-  iconBg?: string;
-}
+function FeatureCard({ item, index }: { item: FeatureItem; index: number }) {
+  const Icon = item.icon;
 
-function FeatureCard({
-  icon,
-  title,
-  description,
-  className = "",
-  iconColor = "text-brand-primary",
-  iconBg = "bg-brand-primary/10",
-}: FeatureCardProps) {
   return (
-    <div
-      className={`glass-card p-6 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group ${className}`}
-    >
-      <div>
-        <span
-          className={`text-3xl ${iconColor} mb-4 p-3 ${iconBg} rounded-xl inline-flex items-center justify-center group-hover:scale-110 transition-transform`}
-        >
-          {icon}
-        </span>
-        <h3 className="text-lg font-semibold text-brand-text mb-2">{title}</h3>
-        <p className="text-sm leading-relaxed text-brand-muted">{description}</p>
+    <article className="group relative overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white p-6 shadow-[0_18px_50px_rgba(23,40,58,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(23,40,58,0.12)] dark:border-white/10 dark:bg-white/[0.04]">
+      <div
+        className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${item.accentClass}`}
+      />
+      <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#D4145A]/5 blur-2xl transition-opacity group-hover:opacity-100 dark:bg-cyan-400/10" />
+      <div className="relative">
+        <div className="mb-7 flex items-center justify-between">
+          <span
+            className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${item.accentClass} text-white shadow-lg`}
+          >
+            <Icon className="h-7 w-7" aria-hidden="true" />
+          </span>
+          <span className="text-sm font-black text-slate-200 dark:text-white/10">
+            0{index + 1}
+          </span>
+        </div>
+        <h3 className="text-xl font-black text-[#17283A] dark:text-white">
+          {item.title}
+        </h3>
+        <p className="mt-3 text-sm leading-7 text-[#64748B] dark:text-slate-300">
+          {item.description}
+        </p>
       </div>
-    </div>
+    </article>
   );
 }
 
 export function FeaturesSection() {
   return (
-    <section className="py-24 px-6 relative" id="features">
-      {/* Background wash */}
-      <div className="absolute inset-0 bg-white/40 backdrop-blur-3xl z-0 pointer-events-none" />
+    <section
+      className="relative scroll-mt-28 overflow-hidden px-6 py-24"
+      id="features"
+    >
+      <div className="absolute inset-0 bg-[#FAF7EF] dark:bg-[#0F172A]" />
+      <div className="absolute left-0 top-16 h-80 w-80 rounded-full bg-[#D4145A]/8 blur-3xl" />
+      <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#00A6A6]/10 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16 max-w-2xl mx-auto">
-          <h2 className="text-4xl font-bold text-brand-text mb-4 leading-tight">
-            Unified Clinical Oversight
-          </h2>
-          <p className="text-lg text-brand-muted leading-relaxed">
-            A comprehensive suite of tools designed to reduce cognitive load and
-            streamline patient care.
-          </p>
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <SectionHeader
+          eyebrow="Platform modules"
+          title="Powerful Features for Modern Healthcare"
+          subtitle="Everything your hospital needs to manage operations, patients, departments, and resources in one intelligent platform."
+        />
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {features.map((feature, index) => (
+            <FeatureCard key={feature.title} item={feature} index={index} />
+          ))}
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[240px]">
-          {/* Admin Dashboard — Large Card */}
-          <div className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 glass-card p-8 relative overflow-hidden group hover:shadow-xl transition-all duration-300">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary-light/10 rounded-full blur-[60px] group-hover:bg-brand-primary-light/20 transition-all pointer-events-none" />
-            <HiOutlineChartBar className="w-10 h-10 text-brand-primary mb-6" />
-            <h3 className="text-2xl font-bold text-brand-text mb-3">
-              Admin Dashboard
-            </h3>
-            <p className="text-base text-brand-muted mb-6 max-w-md">
-              Comprehensive oversight of hospital operations, staff scheduling,
-              and facility utilization in real-time.
-            </p>
-            <div className="absolute bottom-8 left-8 right-8 h-48 bg-white/50 backdrop-blur-sm rounded-xl overflow-hidden border border-white/60 shadow-sm">
-              <Image
-                src="/images/features-dashboard.png"
-                alt="Hospital analytics dashboard"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover opacity-90"
-              />
-            </div>
-          </div>
-
-          {/* Book Visits */}
-          <FeatureCard
-            icon={<HiOutlineCalendarDays className="w-7 h-7" />}
-            title="Book Visits"
-            description="Seamless appointment scheduling for patients and staff."
-          />
-
-          {/* Telehealth */}
-          <FeatureCard
-            icon={<HiOutlineVideoCamera className="w-7 h-7" />}
-            title="Telehealth"
-            description="Secure, high-definition virtual consultations."
-            iconColor="text-brand-brown"
-            iconBg="bg-brand-brown/10"
-          />
-
-          {/* Unified Medical History — Wide Card */}
-          <div className="col-span-1 md:col-span-2 lg:col-span-2 glass-card p-6 hover:shadow-lg transition-all duration-300 flex items-center gap-6 group">
-            <div className="shrink-0">
-              <span className="text-4xl text-brand-primary p-5 bg-brand-primary/10 rounded-2xl inline-flex items-center justify-center group-hover:scale-110 transition-transform">
-                <HiOutlineClock className="w-9 h-9" />
-              </span>
-            </div>
+        <div className="mt-8 overflow-hidden rounded-3xl bg-[#17283A] p-6 shadow-[0_24px_70px_rgba(23,40,58,0.18)] sm:p-8 dark:bg-white">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-brand-text mb-2">
-                Unified Medical History
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200 dark:text-[#00A6A6]">
+                Operations view
+              </p>
+              <h3 className="mt-3 text-2xl font-black text-white dark:text-[#17283A]">
+                One connected workspace from booking to supply chain.
               </h3>
-              <p className="text-sm leading-relaxed text-brand-muted">
-                Access longitudinal patient records securely. Integrates
-                instantly with existing EMR systems for a complete clinical
-                picture.
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 dark:text-[#64748B]">
+                Siryan brings patient flow, department activity, pharmacy
+                movement, and administrative oversight into a focused daily
+                command center.
               </p>
             </div>
-          </div>
-
-          {/* AI Assistant */}
-          <FeatureCard
-            icon={<HiOutlineCpuChip className="w-7 h-7" />}
-            title="AI Assistant"
-            description="Intelligent triage and documentation support."
-          />
-
-          {/* Pharmacy */}
-          <FeatureCard
-            icon={<HiOutlineBeaker className="w-7 h-7" />}
-            title="Pharmacy"
-            description="Integrated e-prescriptions and medication tracking."
-            iconColor="text-brand-muted"
-            iconBg="bg-brand-muted/10"
-          />
-
-          {/* Inventory — Full Width Banner */}
-          <div className="col-span-1 md:col-span-3 lg:col-span-4 glass-card p-8 hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-6 group">
-            <div className="flex items-center gap-6">
-              <span className="text-4xl text-brand-primary p-4 bg-brand-primary/10 rounded-2xl inline-flex items-center justify-center group-hover:scale-110 transition-transform">
-                <HiOutlineArchiveBox className="w-9 h-9" />
-              </span>
-              <div>
-                <h3 className="text-xl font-bold text-brand-text mb-1">
-                  Smart Inventory Tracking
-                </h3>
-                <p className="text-sm text-brand-muted">
-                  Automated supply chain management for medical equipment and
-                  consumables.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="#features"
-              className="font-semibold text-sm bg-white text-brand-primary hover:bg-brand-primary/5 px-8 py-3 rounded-xl transition-all border border-brand-primary/20 shadow-sm whitespace-nowrap"
+            <LandingSectionLink
+              sectionId="how-it-works"
+              className="inline-flex shrink-0 items-center justify-center rounded-2xl bg-[#D4145A] px-6 py-3 text-sm font-extrabold text-white shadow-[0_16px_36px_rgba(212,20,90,0.32)] transition-all hover:-translate-y-0.5 hover:bg-[#A9154D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
             >
-              Explore Modules
-            </Link>
+              Explore Workflow
+            </LandingSectionLink>
           </div>
         </div>
       </div>
