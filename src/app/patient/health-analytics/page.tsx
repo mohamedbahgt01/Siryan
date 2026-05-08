@@ -3,6 +3,11 @@
 import React from "react";
 import { PatientLayoutShell } from "@/components/patient";
 
+const heartRateTrendHeights = Array.from(
+  { length: 30 },
+  (_, i) => 30 + Math.sin(i * 0.5) * 20 + ((i * 17) % 15),
+);
+
 export default function HealthAnalyticsPage() {
   const mockData = [
     { label: "Resting Heart Rate", value: "68 bpm", trend: "↓ 2 bpm this week", color: "text-m3-primary" },
@@ -44,16 +49,13 @@ export default function HealthAnalyticsPage() {
             Heart Rate Trend (Last 30 Days)
           </h3>
           <div className="h-64 bg-m3-surface-container-low rounded-lg border border-m3-outline-variant/30 flex items-end p-4 gap-1">
-            {Array.from({ length: 30 }, (_, i) => {
-              const h = 30 + Math.sin(i * 0.5) * 20 + Math.random() * 15;
-              return (
-                <div
-                  key={i}
-                  className="flex-1 bg-m3-primary/30 hover:bg-m3-primary/60 rounded-t transition-colors cursor-crosshair"
-                  style={{ height: `${h}%` }}
-                />
-              );
-            })}
+            {heartRateTrendHeights.map((h, i) => (
+              <div
+                key={i}
+                className="flex-1 bg-m3-primary/30 hover:bg-m3-primary/60 rounded-t transition-colors cursor-crosshair"
+                style={{ height: `${h}%` }}
+              />
+            ))}
           </div>
         </div>
 

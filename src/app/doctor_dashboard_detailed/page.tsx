@@ -118,7 +118,7 @@ export default function DoctorDashboardDetailed() {
                   Good Morning, Dr. Richardson
                 </h2>
                 <p className="text-[#5f6f72]">
-                  Here's your overview for today.
+                  Here&apos;s your overview for today.
                 </p>
               </div>
               <Button>Start Telehealth Session</Button>
@@ -146,7 +146,7 @@ export default function DoctorDashboardDetailed() {
                 <Card className="h-full">
                   <CardHeader className="flex flex-row items-center justify-between pb-2 border-b border-[#bdc9c8]/30">
                     <CardTitle className="text-lg text-[#006565]">
-                      Today's Schedule
+                      Today&apos;s Schedule
                     </CardTitle>
                     <button className="text-sm font-medium text-[#006565] flex items-center hover:underline">
                       View Full Calendar <MdChevronRight size={16} />
