@@ -8,8 +8,11 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Siryan Healthcare | The Future of Hospital Management",
+  title: "Siryan Healthcare",
   description: "Empowering hospitals and patients with a unified platform for bookings, consultations, and complete clinical oversight. Designed for clarity, built for care.",
+  icons:{
+    icon:'/favicon-32x32.png'
+  }
 };
 
 export default function RootLayout({

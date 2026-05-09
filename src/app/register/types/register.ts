@@ -12,20 +12,6 @@ export interface RegisterFormValues {
   email: string;
   phone: string;
   dateOfBirth: string;
-  nationalId: string;
-  addressLine1: string;
-  addressLine2: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
-  emergencyContactName: string;
-  emergencyContactPhone: string;
-  password: string;
-  confirmPassword: string;
-  securityQuestion: SecurityQuestionOption;
-  securityAnswer: string;
-  acceptedTerms: boolean;
 }
 
 export type RegisterFormErrors = Partial<
@@ -38,21 +24,4 @@ export interface RegisterPayload {
   email: string;
   phone: string;
   dateOfBirth: string;
-  nationalId: string;
-  address: {
-    line1: string;
-    line2: string;
-    city: string;
-    state: string;
-    country: string;
-    postalCode: string;
-  };
-  emergencyContact: {
-    name: string;
-    phone: string;
-  };
-  password: string;
-  securityQuestion: SecurityQuestionOption;
-  securityAnswer: string;
-  acceptedTerms: boolean;
-}
+ }
