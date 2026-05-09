@@ -10,11 +10,11 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
   ({ className, variant = "default", padding = "md", children, ...props }, ref) => {
     const variants = {
       default:
-        "border border-[#E8E2D8] bg-white shadow-[0_18px_50px_rgba(23,40,58,0.07)]",
+        "border border-[var(--card-border)] bg-[var(--card-bg)] shadow-[0_18px_50px_var(--card-shadow)]",
       elevated:
-        "border border-[#E8E2D8] bg-white shadow-[0_24px_70px_rgba(23,40,58,0.12)]",
+        "border border-[var(--card-border)] bg-[var(--card-bg)] shadow-[0_24px_70px_var(--card-shadow)]",
       subtle:
-        "border border-[#E8E2D8]/80 bg-[#FFFDF7]/80 shadow-[0_14px_36px_rgba(23,40,58,0.05)]",
+        "border border-[var(--border-subtle)] bg-[var(--surface-overlay)] shadow-[0_14px_36px_var(--card-shadow)]",
     };
     const paddings = { sm: "p-4", md: "p-6", lg: "p-8" };
 
@@ -22,7 +22,7 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-3xl transition-all duration-200 dark:border-white/10 dark:bg-white/[0.04]",
+          "rounded-3xl transition-all duration-200",
           variants[variant],
           paddings[padding],
           className,

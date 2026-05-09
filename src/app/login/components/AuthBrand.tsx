@@ -26,7 +26,7 @@ export function AuthBrand({
       />
       <span
         className={`${textClasses[size]} ${
-          variant === "light" ? "text-white" : "text-[#17283A]"
+          variant === "light" ? "text-white" : "text-[var(--text-primary)]"
         } tracking-[0.02em]`}
       >
         SIRYAN

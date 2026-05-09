@@ -22,7 +22,7 @@ export function SectionHeader({
       {eyebrow ? (
         <p
           className={`mb-3 text-xs font-bold uppercase tracking-[0.22em] ${
-            inverted ? "text-cyan-200" : "text-[#D4145A]"
+            inverted ? "text-[var(--accent)]/80" : "text-[var(--accent)]"
           }`}
         >
           {eyebrow}
@@ -30,7 +30,7 @@ export function SectionHeader({
       ) : null}
       <h2
         className={`text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl ${
-          inverted ? "text-white" : "text-[#17283A] dark:text-white"
+          inverted ? "text-white" : "text-[var(--text-primary)] "
         }`}
       >
         {title}
@@ -38,7 +38,7 @@ export function SectionHeader({
       {subtitle ? (
         <p
           className={`mt-5 text-base leading-relaxed sm:text-lg ${
-            inverted ? "text-slate-300" : "text-[#64748B] dark:text-slate-300"
+            inverted ? "text-slate-300" : "text-[var(--text-secondary)] text-[var(--text-secondary)]"
           }`}
         >
           {subtitle}

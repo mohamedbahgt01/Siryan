@@ -5,9 +5,9 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status }: StatusBadgeProps) {
-  let bgColor = "bg-gray-100";
-  let textColor = "text-gray-600";
-  let dotColor = "bg-gray-400";
+  let bgColor = "bg-[var(--surface-raised)]";
+  let textColor = "text-[var(--text-secondary)]";
+  let dotColor = "bg-[var(--text-muted)]";
 
   switch (status) {
     case "In Transit":
@@ -21,18 +21,18 @@ export function StatusBadge({ status }: StatusBadgeProps) {
       dotColor = "bg-slate-500";
       break;
     case "Ready for Pickup":
-      bgColor = "bg-[#00A6A6]/10";
-      textColor = "text-[#008B8B]";
-      dotColor = "bg-[#00A6A6]";
+      bgColor = "bg-[var(--accent)]/10";
+      textColor = "text-[var(--accent)]";
+      dotColor = "bg-[var(--accent)]";
       break;
     case "Normal":
-      bgColor = "bg-[#00A6A6]/10";
-      textColor = "text-[#008B8B]";
+      bgColor = "bg-[var(--accent)]/10";
+      textColor = "text-[var(--accent)]";
       dotColor = "hidden";
       break;
     case "Action Needed":
-      bgColor = "bg-[#D4145A]/10";
-      textColor = "text-[#D4145A]";
+      bgColor = "bg-[var(--accent)]/10";
+      textColor = "text-[var(--accent)]";
       dotColor = "hidden";
       break;
   }

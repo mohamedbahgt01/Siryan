@@ -7,10 +7,10 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({ className, variant = "default", ...props }: BadgeProps) {
   const variants = {
-    default: "border-[#D4145A]/20 bg-[#D4145A]/10 text-[#D4145A]",
-    secondary: "border-[#00A6A6]/20 bg-[#00A6A6]/10 text-[#008B8B]",
-    outline: "border-[#E8E2D8] bg-white text-[#17283A]",
-    destructive: "bg-red-100 text-red-700 border-red-200",
+    default: "border-[var(--accent)]/20 bg-[var(--accent)]/10 text-[var(--accent)]",
+    secondary: "border-[var(--primary)]/20 bg-[var(--primary-container)] text-[var(--primary)]",
+    outline: "border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]",
+    destructive: "bg-red-100 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800/30",
   };
 
   return (

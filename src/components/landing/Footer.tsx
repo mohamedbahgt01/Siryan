@@ -34,7 +34,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-[#E8E2D8] bg-[#17283A] px-6 py-16 text-white dark:border-white/10">
+    <footer className="border-t border-[var(--border)] bg-[#17283A] px-6 py-16 text-white dark:border-white/10">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 text-sm md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="mb-5 flex items-center gap-2.5 text-2xl font-black">
@@ -82,7 +82,7 @@ function FooterLinkGroup({
             <button
               type="button"
               onClick={(event) => onOpen(item.modal, event.currentTarget)}
-              className="text-left font-semibold text-slate-300 transition-colors hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#17283A]"
+              className="text-left font-semibold text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[#17283A]"
             >
               {item.label}
             </button>

@@ -1,7 +1,12 @@
 "use client";
 
 import React from "react";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
+
+const heartRateTrendHeights = Array.from(
+  { length: 30 },
+  (_, i) => 30 + Math.sin(i * 0.5) * 20 + ((i * 17) % 15),
+);
 
 export default function HealthAnalyticsPage() {
   const mockData = [
@@ -12,7 +17,7 @@ export default function HealthAnalyticsPage() {
   ];
 
   return (
-    <PatientLayoutShell>
+    <DashboardLayout role="patient" title="Health Analytics">
       <div className="max-w-6xl">
         <div className="mb-8">
           <h2 className="text-[2rem] leading-[1.25] font-[600] text-m3-on-surface mb-1">
@@ -44,16 +49,13 @@ export default function HealthAnalyticsPage() {
             Heart Rate Trend (Last 30 Days)
           </h3>
           <div className="h-64 bg-m3-surface-container-low rounded-lg border border-m3-outline-variant/30 flex items-end p-4 gap-1">
-            {Array.from({ length: 30 }, (_, i) => {
-              const h = 30 + Math.sin(i * 0.5) * 20 + Math.random() * 15;
-              return (
-                <div
-                  key={i}
-                  className="flex-1 bg-m3-primary/30 hover:bg-m3-primary/60 rounded-t transition-colors cursor-crosshair"
-                  style={{ height: `${h}%` }}
-                />
-              );
-            })}
+            {heartRateTrendHeights.map((h, i) => (
+              <div
+                key={i}
+                className="flex-1 bg-m3-primary/30 hover:bg-m3-primary/60 rounded-t transition-colors cursor-crosshair"
+                style={{ height: `${h}%` }}
+              />
+            ))}
           </div>
         </div>
 
@@ -76,6 +78,6 @@ export default function HealthAnalyticsPage() {
           </div>
         </div>
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

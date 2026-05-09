@@ -175,13 +175,13 @@ export default function AdminSettingsPage() {
       <div className="mx-auto max-w-[1400px] space-y-6 pb-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--accent)]">
               Admin Preferences
             </p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">
+            <h1 className="mt-2 text-3xl font-black tracking-tight text-[var(--text-primary)] ">
               Settings
             </h1>
-            <p className="mt-1 text-sm font-medium text-[#64748B]">
+            <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
               Manage profile, organization, security, and system preferences.
             </p>
           </div>
@@ -189,7 +189,7 @@ export default function AdminSettingsPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8E2D8] bg-white px-4 py-2 text-sm font-black text-[#17283A] shadow-sm transition-colors hover:bg-[#FAF7EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-black text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <RotateCcw className="h-4 w-4" />
               Reset to Defaults
@@ -198,7 +198,7 @@ export default function AdminSettingsPage() {
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#D4145A] px-4 py-2 text-sm font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[#A9154D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-4 py-2 text-sm font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               {isSaving ? "Saving..." : "Save Settings"}
@@ -209,7 +209,7 @@ export default function AdminSettingsPage() {
         {feedback && (
           <div
             role="status"
-            className="flex items-center gap-2 rounded-2xl border border-[#00A6A6]/25 bg-[#00A6A6]/10 px-4 py-3 text-sm font-bold text-[#008B8B]"
+            className="flex items-center gap-2 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 px-4 py-3 text-sm font-bold text-[var(--accent)]"
           >
             <CheckCircle2 className="h-4 w-4" />
             {feedback}
@@ -217,7 +217,7 @@ export default function AdminSettingsPage() {
         )}
 
         <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-          <aside className="rounded-3xl border border-[#E8E2D8] bg-white p-3 shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
+          <aside className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
             <nav className="space-y-1" aria-label="Settings sections">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
@@ -228,10 +228,10 @@ export default function AdminSettingsPage() {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]",
+                      "flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
                       isActive
-                        ? "bg-[#D4145A] text-white shadow-[0_12px_28px_rgba(212,20,90,0.18)]"
-                        : "text-[#64748B] hover:bg-[#FAF7EF] hover:text-[#17283A]",
+                        ? "bg-[var(--accent)] text-white shadow-[0_12px_28px_rgba(212,20,90,0.18)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]",
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -250,11 +250,11 @@ export default function AdminSettingsPage() {
                 description="Your visible administrator identity."
               >
                 <div className="flex flex-col gap-5 md:flex-row">
-                  <div className="flex w-full flex-col items-center justify-center rounded-3xl border border-dashed border-[#E8E2D8] bg-[#FAF7EF]/65 p-6 md:max-w-[220px]">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-[#D4145A]/10 text-2xl font-black text-[#D4145A]">
+                  <div className="flex w-full flex-col items-center justify-center rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface-raised)] p-6 md:max-w-[220px]">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-[var(--accent)]/10 text-2xl font-black text-[var(--accent)]">
                       PM
                     </div>
-                    <button className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-[#E8E2D8] bg-white px-3 py-2 text-xs font-black text-[#17283A] hover:bg-[#FAF7EF]">
+                    <button className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-black text-[var(--text-primary)] hover:bg-[var(--surface-raised)]">
                       <Upload className="h-4 w-4" />
                       Upload Photo
                     </button>
@@ -313,12 +313,12 @@ export default function AdminSettingsPage() {
                   <Field label="New Password" type="password" value={settings.newPassword} error={errors.newPassword} onChange={(value) => updateSetting("newPassword", value)} />
                   <Field label="Confirm New Password" type="password" value={settings.confirmPassword} error={errors.confirmPassword} onChange={(value) => updateSetting("confirmPassword", value)} />
                   <ToggleField label="Two-factor Authentication" description="Frontend simulated until connected to backend auth." checked={settings.twoFactorEnabled} onChange={(checked) => updateSetting("twoFactorEnabled", checked)} />
-                  <div className="rounded-3xl border border-[#E8E2D8] bg-[#FAF7EF]/65 p-5 md:col-span-2">
+                  <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 md:col-span-2">
                     <div className="flex items-center gap-3">
-                      <ShieldCheck className="h-5 w-5 text-[#00A6A6]" />
+                      <ShieldCheck className="h-5 w-5 text-[var(--accent)]" />
                       <div>
-                        <h3 className="text-sm font-black text-[#17283A]">Session Management</h3>
-                        <p className="mt-1 text-sm text-[#64748B]">Active sessions and device revocation will appear here when backend auth is connected.</p>
+                        <h3 className="text-sm font-black text-[var(--text-primary)]">Session Management</h3>
+                        <p className="mt-1 text-sm text-[var(--text-secondary)]">Active sessions and device revocation will appear here when backend auth is connected.</p>
                       </div>
                     </div>
                   </div>
@@ -356,14 +356,14 @@ function SettingsCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-3xl border border-[#E8E2D8] bg-white p-6 shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
+    <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
       <div className="mb-6 flex items-start gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#D4145A]/10 text-[#D4145A]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)]">
           <Icon className="h-5 w-5" />
         </span>
         <div>
-          <h2 className="text-xl font-black text-[#17283A]">{title}</h2>
-          <p className="mt-1 text-sm font-medium text-[#64748B]">{description}</p>
+          <h2 className="text-xl font-black text-[var(--text-primary)]">{title}</h2>
+          <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">{description}</p>
         </div>
       </div>
       {children}
@@ -390,7 +390,7 @@ function Field({
 
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-sm font-black text-[#17283A]">
+      <label htmlFor={id} className="mb-2 block text-sm font-black text-[var(--text-primary)]">
         {label}
       </label>
       <input
@@ -400,11 +400,11 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
         className={cn(
-          "h-11 w-full rounded-2xl border bg-white px-3 text-sm font-medium text-[#17283A] outline-none transition-all placeholder:text-[#94A3B8] focus:border-[#D4145A] focus:ring-4 focus:ring-[#D4145A]/10",
-          error ? "border-[#D4145A]" : "border-[#E8E2D8]",
+          "h-11 w-full rounded-2xl border bg-[var(--surface)] px-3 text-sm font-medium text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent)]/10",
+          error ? "border-[var(--accent)]" : "border-[var(--border)]",
         )}
       />
-      {error && <p className="mt-1 text-xs font-bold text-[#D4145A]">{error}</p>}
+      {error && <p className="mt-1 text-xs font-bold text-[var(--accent)]">{error}</p>}
     </div>
   );
 }
@@ -424,14 +424,14 @@ function SelectField({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-black text-[#17283A]">
+      <label htmlFor={id} className="mb-2 block text-sm font-black text-[var(--text-primary)]">
         {label}
       </label>
       <select
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-11 w-full rounded-2xl border border-[#E8E2D8] bg-white px-3 text-sm font-medium text-[#17283A] outline-none transition-all focus:border-[#D4145A] focus:ring-4 focus:ring-[#D4145A]/10"
+        className="h-11 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm font-medium text-[var(--text-primary)] outline-none transition-all focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent)]/10"
       >
         {options.map((option) => (
           <option key={option} value={option}>
@@ -456,18 +456,18 @@ function SegmentedField({
 }) {
   return (
     <div>
-      <p className="mb-2 text-sm font-black text-[#17283A]">{label}</p>
-      <div className="grid grid-cols-3 rounded-2xl border border-[#E8E2D8] bg-[#FAF7EF] p-1">
+      <p className="mb-2 text-sm font-black text-[var(--text-primary)]">{label}</p>
+      <div className="grid grid-cols-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-1">
         {options.map((option) => (
           <button
             key={option}
             type="button"
             onClick={() => onChange(option)}
             className={cn(
-              "rounded-xl px-3 py-2 text-sm font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]",
+              "rounded-xl px-3 py-2 text-sm font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
               value === option
-                ? "bg-white text-[#D4145A] shadow-sm"
-                : "text-[#64748B] hover:text-[#17283A]",
+                ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
             )}
           >
             {option}
@@ -490,10 +490,10 @@ function ToggleField({
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-3xl border border-[#E8E2D8] bg-[#FAF7EF]/55 p-4">
+    <div className="flex items-center justify-between gap-4 rounded-3xl border border-[var(--border)] bg-[var(--surface-raised)] p-4">
       <div>
-        <p className="text-sm font-black text-[#17283A]">{label}</p>
-        {description && <p className="mt-1 text-xs font-medium text-[#64748B]">{description}</p>}
+        <p className="text-sm font-black text-[var(--text-primary)]">{label}</p>
+        {description && <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">{description}</p>}
       </div>
       <button
         type="button"
@@ -501,13 +501,13 @@ function ToggleField({
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={cn(
-          "relative h-7 w-12 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]",
-          checked ? "bg-[#D4145A]" : "bg-slate-300",
+          "relative h-7 w-12 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
+          checked ? "bg-[var(--accent)]" : "bg-slate-300",
         )}
       >
         <span
           className={cn(
-            "absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-transform",
+            "absolute top-1 h-5 w-5 rounded-full bg-[var(--surface)] shadow-sm transition-transform",
             checked ? "translate-x-6" : "translate-x-1",
           )}
         />

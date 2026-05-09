@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Siryan Healthcare
 
-## Getting Started
+A unified, modern hospital management platform built to empower hospitals, medical professionals, and patients with seamless bookings, consultations, and complete clinical oversight. Designed for clarity, built for care.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **UI Library**: React 19
+- **Styling**: Tailwind CSS v4 with semantic CSS variables
+- **Components**: Radix UI Primitives
+- **Icons**: Lucide React, React Icons, Material Symbols Outlined
+- **Language**: TypeScript
+
+## ✨ Key Features
+
+- **Role-Based Portals:** Dedicated dashboards for Patients, Doctors, and Administrators.
+- **Premium Glassmorphic Design:** A highly polished "liquid glass" aesthetic that balances clinical serenity with a premium tech feel.
+- **True Dark Mode:** Fully implemented semantic dark mode across all complex modules (like Inventory Management) ensuring visual coherence and accessibility.
+- **Unified Architecture:** Centralized layouts to eliminate redundancy and provide consistent navigation.
+
+## 🎨 Design System
+
+The application utilizes a robust design system with a unique atmosphere:
+- **Light Mode**: Expansive and soft, using subtle gradient backgrounds and white translucent overlays.
+- **Dark Mode**: Deep, high-contrast experience with rich navy/slate backgrounds and vibrant neon pink (`#E8185F`) accents.
+- **Typography**: Clean, highly legible `Manrope` sans-serif font.
+
+For detailed design guidelines, please refer to [`design.md`](./design.md) and [`claude.md`](./claude.md).
+
+## 🛠️ Getting Started
+
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result..
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/`: Next.js App Router containing all pages (Admin, Patient, Doctor, Auth, etc.)
+- `src/components/`: Reusable React components organized by feature domain (e.g., `auth`, `dashboard`, `pharmacy`, `ui`)
+- `src/lib/`: Utility functions and shared logic
+- `src/types/`: Global TypeScript interfaces
+- `src/app/globals.css`: Tailwind v4 theme configuration and semantic CSS variables
 
-## Learn More
+## 📜 Development Guidelines
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Component Design**: Build components using Radix UI for accessibility, styled with Tailwind CSS, and merged using `clsx` and `tailwind-merge` (`cn` utility).
+- **Styling Rules**: Avoid hardcoding hex colors. Always use the semantic CSS variables (e.g., `var(--surface)`, `bg-[var(--accent)]`) to ensure dark mode compatibility.

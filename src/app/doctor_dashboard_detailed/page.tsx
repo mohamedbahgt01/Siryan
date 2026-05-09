@@ -29,12 +29,12 @@ const StatCard = ({
     <CardContent className="p-10 flex items-center justify-between">
       <div>
         <p className="text-sm font-medium text-[#5f6f72]">{title}</p>
-        <h3 className="text-3xl font-bold text-[#006565] mt-2">{value}</h3>
+        <h3 className="text-3xl font-bold text-[var(--accent)] mt-2">{value}</h3>
         {trend && (
-          <p className="text-xs text-[#006565] mt-1 font-medium">{trend}</p>
+          <p className="text-xs text-[var(--accent)] mt-1 font-medium">{trend}</p>
         )}
       </div>
-      <div className="bg-[#d9e6da] p-4 rounded-2xl text-[#006565]">
+      <div className="bg-[var(--accent)]/10 p-4 rounded-2xl text-[var(--accent)]">
         <Icon size={28} />
       </div>
     </CardContent>
@@ -57,7 +57,7 @@ const ScheduleItem = ({
       <p className="font-semibold text-[#181c1c] text-sm">{time}</p>
     </div>
     <div className="flex-1">
-      <h4 className="font-semibold text-[#006565]">{patient}</h4>
+      <h4 className="font-semibold text-[var(--accent)]">{patient}</h4>
       <p className="text-sm text-[#5f6f72]">{reason}</p>
     </div>
     <Badge
@@ -81,7 +81,7 @@ const AlertItem = ({
   <div className="flex items-center justify-between p-4 border border-[#bdc9c8]/30 rounded-xl bg-white/40">
     <div className="flex items-start gap-3">
       <div
-        className={`p-2 rounded-full mt-1 ${urgent ? "bg-[#ffdad6] text-[#ba1a1a]" : "bg-[#d9e6da] text-[#006565]"}`}
+        className={`p-2 rounded-full mt-1 ${urgent ? "bg-[#ffdad6] text-[#ba1a1a]" : "bg-[var(--accent)]/10 text-[var(--accent)]"}`}
       >
         {urgent ? <MdWarning size={16} /> : <MdOutlineScience size={16} />}
       </div>
@@ -114,11 +114,11 @@ export default function DoctorDashboardDetailed() {
           <div className="max-w-6xl mx-auto space-y-8">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-[#006565]">
+                <h2 className="text-2xl font-bold text-[var(--accent)]">
                   Good Morning, Dr. Richardson
                 </h2>
                 <p className="text-[#5f6f72]">
-                  Here's your overview for today.
+                  Here&apos;s your overview for today.
                 </p>
               </div>
               <Button>Start Telehealth Session</Button>
@@ -145,10 +145,10 @@ export default function DoctorDashboardDetailed() {
               <div className="lg:col-span-2 space-y-8">
                 <Card className="h-full">
                   <CardHeader className="flex flex-row items-center justify-between pb-2 border-b border-[#bdc9c8]/30">
-                    <CardTitle className="text-lg text-[#006565]">
-                      Today's Schedule
+                    <CardTitle className="text-lg text-[var(--accent)]">
+                      Today&apos;s Schedule
                     </CardTitle>
-                    <button className="text-sm font-medium text-[#006565] flex items-center hover:underline">
+                    <button className="text-sm font-medium text-[var(--accent)] flex items-center hover:underline">
                       View Full Calendar <MdChevronRight size={16} />
                     </button>
                   </CardHeader>
@@ -196,13 +196,13 @@ export default function DoctorDashboardDetailed() {
 
                 <Card>
                   <CardHeader className="pb-2 border-b border-[#bdc9c8]/30">
-                    <CardTitle className="text-lg text-[#006565]">
+                    <CardTitle className="text-lg text-[var(--accent)]">
                       Quick Notes
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-6">
                     <textarea
-                      className="w-full h-32 p-3 bg-white/50 border border-[#bdc9c8]/50 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-[#006565] text-sm placeholder:text-[#5f6f72]"
+                      className="w-full h-32 p-3 bg-white/50 border border-[#bdc9c8]/50 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-[var(--accent)] text-sm placeholder:text-[#5f6f72]"
                       placeholder="Jot down quick reminders here..."
                     ></textarea>
                     <div className="mt-4 flex justify-end">

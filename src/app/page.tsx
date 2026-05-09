@@ -13,7 +13,7 @@ import {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#FFFDF7] text-[#17283A] selection:bg-[#D4145A] selection:text-white dark:bg-[#0B1220] dark:text-white">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--surface)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-white dark:bg-[var(--background)] ">
       <LandingScrollHandler />
       <Navbar />
       <main className="pt-[88px]">

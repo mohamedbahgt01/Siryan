@@ -13,20 +13,20 @@ export function EquipmentMaintenanceSection({ items, onScheduleService }: Equipm
   const pendingItems = items.filter(i => i.status === "overdue" || i.status === "due-soon");
 
   return (
-    <div className="mt-6 overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
-      <div className="flex items-start gap-4 border-b border-[#E8E2D8] p-8">
-        <div className="shrink-0 rounded-2xl bg-[#00A6A6]/10 p-3 text-[#008B8B]">
+    <div className="mt-6 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
+      <div className="flex items-start gap-4 border-b border-[var(--border)] p-8">
+        <div className="shrink-0 rounded-2xl bg-[#8B5CF6]/10 p-3 text-[#8B5CF6]">
           <Wrench className="h-6 w-6" />
         </div>
         <div>
-          <h3 className="text-2xl font-black tracking-tight text-[#17283A]">Equipment Maintenance</h3>
-          <p className="mt-1 text-sm font-medium text-[#64748B]">Scheduled calibrations and urgent repairs</p>
+          <h3 className="text-2xl font-black tracking-tight text-[var(--text-primary)]">Equipment Maintenance</h3>
+          <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">Scheduled calibrations and urgent repairs</p>
         </div>
       </div>
 
-      <div className="bg-[#FAF7EF]/45 p-8">
+      <div className="bg-[var(--surface-raised)]/45 p-8">
         {pendingItems.length === 0 ? (
-          <div className="rounded-2xl border border-[#E8E2D8] bg-white shadow-sm">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] shadow-sm">
             <EmptyState 
               title="All equipment operational" 
               description="No maintenance required at the moment."

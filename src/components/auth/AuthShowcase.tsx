@@ -7,7 +7,7 @@ import Image from "next/image";
  */
 export function AuthShowcase() {
   return (
-    <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-brand-surface">
+    <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-[var(--surface)]">
       {/* Background Image */}
       <Image
         src="/images/register-bg.png"
@@ -18,7 +18,7 @@ export function AuthShowcase() {
         priority
       />
       {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-[var(--primary)]/30 to-transparent" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col justify-between p-12 w-full h-full">
@@ -30,15 +30,15 @@ export function AuthShowcase() {
             width={36}
             height={36}
           />
-          <span className="text-2xl font-semibold text-brand-text">Siryan</span>
+          <span className="text-2xl font-semibold text-[var(--text-primary)]">Siryan</span>
         </div>
 
         {/* Tagline */}
         <div className="max-w-lg">
-          <h1 className="text-[2.5rem] leading-[1.2] font-bold text-brand-text mb-6">
+          <h1 className="text-[2.5rem] leading-[1.2] font-bold text-[var(--text-primary)] mb-6">
             Clinical Serenity in Data Management.
           </h1>
-          <p className="text-lg leading-relaxed text-brand-muted">
+          <p className="text-lg leading-relaxed text-[var(--text-secondary)]">
             Join Siryan to experience a secure, intuitive platform designed to
             streamline medical workflows and elevate patient care.
           </p>

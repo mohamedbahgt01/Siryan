@@ -17,9 +17,9 @@ export default async function PharmacyProductPage({ params }: Props) {
     return (
       <AppShell title="Product Not Found">
         <GlassCard className="text-center py-16">
-          <Package className="h-16 w-16 text-brand-muted/30 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-brand-text mb-2">Product Not Found</h2>
-          <p className="text-sm text-brand-muted">The medication you&apos;re looking for doesn&apos;t exist or has been removed.</p>
+          <Package className="h-16 w-16 text-[var(--text-secondary)]/30 mx-auto mb-4" />
+          <h2 className="text-xl font-bold text-[var(--text-primary)] mb-2">Product Not Found</h2>
+          <p className="text-sm text-[var(--text-secondary)]">The medication you&apos;re looking for doesn&apos;t exist or has been removed.</p>
         </GlassCard>
       </AppShell>
     );

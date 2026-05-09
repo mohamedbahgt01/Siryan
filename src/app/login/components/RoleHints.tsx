@@ -13,13 +13,13 @@ const ROLES = [
 export function RoleHints() {
   return (
     <div className="mt-8">
-      <p className="mb-3 text-sm font-black text-[#17283A]">Log in as:</p>
+      <p className="mb-3 text-sm font-black text-[var(--text-primary)]">Log in as:</p>
       <div className="grid grid-cols-3 gap-3">
         {ROLES.map((role) => (
           <button
             type="button"
             key={role.label}
-            className="flex min-h-[42px] items-center justify-center gap-2 rounded-2xl border border-[#E8E2D8] bg-white/75 px-3 text-sm font-bold text-[#17283A] shadow-sm transition-colors hover:border-[#00A6A6]/50 hover:text-[#00A6A6] focus:outline-none focus:ring-4 focus:ring-[#00A6A6]/10 sm:text-base"
+            className="flex min-h-[42px] items-center justify-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm font-bold text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)] focus:outline-none focus:ring-4 focus:ring-[var(--accent)]/10 sm:text-base"
           >
             {role.icon}
             <span>{role.label}</span>
