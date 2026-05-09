@@ -21,7 +21,7 @@ export function PasswordInput({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-bold text-[#17283A]">
+      <label htmlFor={id} className="block text-sm font-bold text-[var(--text-primary)]">
         {label}
         {required ? <span className="sr-only"> required</span> : null}
       </label>
@@ -32,8 +32,8 @@ export function PasswordInput({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           required={required}
-          className={`min-h-12 w-full rounded-xl border bg-white px-4 pr-12 text-base font-medium text-[#17283A] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#D4145A] focus:ring-4 focus:ring-[#D4145A]/10 ${
-            error ? "border-[#BA1A1A]" : "border-[#E8E2D8]"
+          className={`min-h-12 w-full rounded-xl border bg-[var(--surface)] px-4 pr-12 text-base font-medium text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent)]/10 ${
+            error ? "border-[#BA1A1A]" : "border-[var(--border)]"
           }`}
           {...props}
         />
@@ -41,7 +41,7 @@ export function PasswordInput({
           type="button"
           aria-label={isVisible ? "Hide password" : "Show password"}
           onClick={() => setIsVisible((current) => !current)}
-          className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A] focus:outline-none focus:ring-2 focus:ring-[#D4145A]/40"
+          className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
         >
           {isVisible ? (
             <EyeOff aria-hidden="true" className="h-5 w-5" />

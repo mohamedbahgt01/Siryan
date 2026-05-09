@@ -8,9 +8,9 @@ interface StatusBadgeProps {
 
 export function StatusBadge({ status, variant = "default" }: StatusBadgeProps) {
   const variants = {
-    success: "bg-[#00A6A6]/10 text-[#008B8B]",
+    success: "bg-[#059669]/10 text-[#059669]",
     warning: "bg-amber-100 text-amber-800",
-    danger: "bg-[#D4145A]/10 text-[#D4145A]",
+    danger: "bg-[var(--accent)]/10 text-[var(--accent)]",
     info: "bg-blue-100 text-blue-800",
     default: "bg-slate-100 text-slate-700",
   };

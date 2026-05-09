@@ -50,11 +50,11 @@ export function SecurityStep({
       <div>
         <h2
           id="security-title"
-          className="text-2xl font-black text-[#17283A] sm:text-3xl"
+          className="text-2xl font-black text-[var(--text-primary)] sm:text-3xl"
         >
           Security
         </h2>
-        <p className="mt-2 max-w-3xl text-base font-medium leading-7 text-[#64748B]">
+        <p className="mt-2 max-w-3xl text-base font-medium leading-7 text-[var(--text-secondary)]">
           Create a secure password and review your account settings.
         </p>
       </div>
@@ -119,7 +119,7 @@ export function SecurityStep({
       </div>
 
       <div>
-        <div className="flex items-start gap-3 rounded-xl border border-[#E8E2D8] bg-white p-4">
+        <div className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-white p-4">
           <input
             id="acceptedTerms"
             name="acceptedTerms"
@@ -132,12 +132,12 @@ export function SecurityStep({
             aria-describedby={
               errors.acceptedTerms ? "acceptedTerms-error" : undefined
             }
-            className="mt-1 h-5 w-5 cursor-pointer rounded border-[#E8E2D8] text-[#D4145A] focus:ring-2 focus:ring-[#D4145A]/30"
+            className="mt-1 h-5 w-5 cursor-pointer rounded border-[var(--border)] text-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/30"
             required
           />
           <label
             htmlFor="acceptedTerms"
-            className="cursor-pointer text-sm font-semibold leading-6 text-[#17283A]"
+            className="cursor-pointer text-sm font-semibold leading-6 text-[var(--text-primary)]"
           >
             I agree to the Terms &amp; Conditions and Privacy Policy.
           </label>

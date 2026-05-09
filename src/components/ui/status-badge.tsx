@@ -15,22 +15,22 @@ interface StatusBadgeProps {
 }
 
 const statusConfig: Record<StatusVariant, { bg: string; text: string; label: string }> = {
-  confirmed: { bg: "bg-[#00A6A6]/10", text: "text-[#008B8B]", label: "Confirmed" },
-  pending: { bg: "bg-amber-100", text: "text-amber-700", label: "Pending" },
-  cancelled: { bg: "bg-red-100", text: "text-red-700", label: "Cancelled" },
-  completed: { bg: "bg-blue-100", text: "text-blue-700", label: "Completed" },
-  "no-show": { bg: "bg-slate-100", text: "text-slate-600", label: "No Show" },
-  available: { bg: "bg-[#00A6A6]/10", text: "text-[#008B8B]", label: "Available" },
-  "in-surgery": { bg: "bg-[#D4145A]/10", text: "text-[#D4145A]", label: "In Surgery" },
-  "on-rounds": { bg: "bg-violet-100", text: "text-violet-700", label: "On Rounds" },
-  "on-leave": { bg: "bg-slate-100", text: "text-slate-600", label: "On Leave" },
-  busy: { bg: "bg-amber-100", text: "text-amber-700", label: "Busy" },
-  active: { bg: "bg-[#00A6A6]/10", text: "text-[#008B8B]", label: "Active" },
-  inactive: { bg: "bg-slate-100", text: "text-slate-600", label: "Inactive" },
-  blocked: { bg: "bg-red-100", text: "text-red-700", label: "Blocked" },
-  critical: { bg: "bg-red-100", text: "text-red-700", label: "Critical" },
-  warning: { bg: "bg-amber-100", text: "text-amber-700", label: "Warning" },
-  info: { bg: "bg-blue-100", text: "text-blue-700", label: "Info" },
+  confirmed: { bg: "bg-[var(--color-status-confirmed-bg)]", text: "text-[var(--color-status-confirmed)]", label: "Confirmed" },
+  pending: { bg: "bg-[var(--color-status-pending-bg)]", text: "text-[var(--color-status-pending)]", label: "Pending" },
+  cancelled: { bg: "bg-[var(--color-status-cancelled-bg)]", text: "text-[var(--color-status-cancelled)]", label: "Cancelled" },
+  completed: { bg: "bg-[var(--color-status-completed-bg)]", text: "text-[var(--color-status-completed)]", label: "Completed" },
+  "no-show": { bg: "bg-[var(--color-status-noshow-bg)]", text: "text-[var(--color-status-noshow)]", label: "No Show" },
+  available: { bg: "bg-[var(--color-status-available-bg)]", text: "text-[var(--color-status-available)]", label: "Available" },
+  "in-surgery": { bg: "bg-[var(--color-status-surgery-bg)]", text: "text-[var(--color-status-surgery)]", label: "In Surgery" },
+  "on-rounds": { bg: "bg-[var(--color-status-rounds-bg)]", text: "text-[var(--color-status-rounds)]", label: "On Rounds" },
+  "on-leave": { bg: "bg-[var(--color-status-leave-bg)]", text: "text-[var(--color-status-leave)]", label: "On Leave" },
+  busy: { bg: "bg-[var(--color-status-busy-bg)]", text: "text-[var(--color-status-busy)]", label: "Busy" },
+  active: { bg: "bg-[var(--color-status-confirmed-bg)]", text: "text-[var(--color-status-confirmed)]", label: "Active" },
+  inactive: { bg: "bg-[var(--color-status-noshow-bg)]", text: "text-[var(--color-status-noshow)]", label: "Inactive" },
+  blocked: { bg: "bg-[var(--color-status-cancelled-bg)]", text: "text-[var(--color-status-cancelled)]", label: "Blocked" },
+  critical: { bg: "bg-[var(--color-status-cancelled-bg)]", text: "text-[var(--color-status-cancelled)]", label: "Critical" },
+  warning: { bg: "bg-[var(--color-status-pending-bg)]", text: "text-[var(--color-status-pending)]", label: "Warning" },
+  info: { bg: "bg-[var(--color-status-completed-bg)]", text: "text-[var(--color-status-completed)]", label: "Info" },
 };
 
 export function StatusBadge({ status, label, className, dot = false }: StatusBadgeProps) {

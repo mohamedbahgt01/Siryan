@@ -1,45 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
 import { ONLINE_SPECIALTIES, ONLINE_DOCTORS } from "@/lib/patient-data";
 
 export default function BookOnlineMeetingPage() {
   const [activeSpecialty, setActiveSpecialty] = useState("All Specialties");
 
   return (
-    <PatientLayoutShell
+    <DashboardLayout
+      role="patient"
+      title="Book Online Visit"
       mainClassName="flex-1 p-6 lg:p-8 overflow-y-auto"
-      topbar={
-        <header className="flex justify-between items-center w-full h-16 px-6 bg-white/70 backdrop-blur-lg border-b border-slate-100 shadow-sm text-sm font-medium sticky top-0 z-40">
-          <div className="hidden md:flex items-center flex-1 max-w-md relative">
-            <span className="material-symbols-outlined absolute left-3 text-m3-outline">search</span>
-            <input
-              className="w-full pl-10 pr-4 py-2 rounded-full bg-m3-surface-container-low border-m3-outline-variant focus:border-m3-primary focus:ring-1 focus:ring-m3-primary transition-colors text-[0.875rem] leading-[1.5] font-[400] text-m3-on-surface placeholder:text-m3-outline"
-              placeholder="Search doctors, specialties, or symptoms..."
-              type="text"
-            />
-          </div>
-          <div className="flex items-center gap-2 sm:gap-4">
-            <div className="hidden sm:flex items-center gap-1">
-              <button className="p-2 rounded-full text-slate-600 hover:text-teal-500 transition-colors">
-                <span className="material-symbols-outlined">notifications</span>
-              </button>
-              <button className="p-2 rounded-full text-slate-600 hover:text-teal-500 transition-colors">
-                <span className="material-symbols-outlined">chat_bubble</span>
-              </button>
-            </div>
-            <button className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-m3-primary text-white text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] hover:bg-m3-primary-container transition-colors shadow-sm">
-              <span className="material-symbols-outlined text-sm">add</span>
-              New Appointment
-            </button>
-            <div className="w-8 h-8 rounded-full bg-m3-surface-container-high overflow-hidden border border-m3-outline-variant cursor-pointer ml-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="User" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHypK_9b9xQ-eavS8cOLYF5jiaB4jy5Z7hUSOJe-52Mu8iPRELiKiC_icpCFAA4oYW9zhv3fkYwtaTFovdqweEe2p97_Ut4EKOJrrKjdKvuEafkVKdtHNHzSZVXWwY5DG3Rvk9-0ov_gXquPBN8xfMBnt_vC68x8DHiwqQlMBo6nu533ykGO_mii6VGVxenHDeMjGQ5tLJ2y5x01dzMDDxw1GqDqSfemoIgdBgEKimkxmt-hZdaMG9ewuOtHXhq3eZuET-IPMppjU0" />
-            </div>
-          </div>
-        </header>
-      }
     >
       {/* Page Header */}
       <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -72,8 +44,8 @@ export default function BookOnlineMeetingPage() {
               onClick={() => setActiveSpecialty(spec)}
               className={`px-5 py-2.5 rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] transition-all ${
                 activeSpecialty === spec
-                  ? "bg-m3-primary text-white shadow-sm"
-                  : "bg-white border border-m3-outline-variant text-m3-on-surface-variant hover:border-m3-primary hover:text-m3-primary"
+                  ? "bg-m3-primary border border-m3-primary text-white shadow-sm"
+                  : "bg-m3-surface border border-m3-outline-variant text-m3-on-surface-variant hover:border-m3-primary hover:text-m3-primary"
               }`}
             >
               {spec}
@@ -143,7 +115,7 @@ export default function BookOnlineMeetingPage() {
             </div>
 
             {/* Availability & Action */}
-            <div className="bg-white/50 rounded-xl p-4 border border-white/40">
+            <div className="bg-m3-surface-container/50 rounded-xl p-4 border border-[var(--glass-border)]">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[0.75rem] leading-[1.4] tracking-[0.05em] font-[700] text-m3-secondary flex items-center gap-1">
                   <span className="material-symbols-outlined text-sm">schedule</span> Next Available
@@ -156,7 +128,7 @@ export default function BookOnlineMeetingPage() {
                     className={`px-4 py-2 rounded-lg border text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] min-w-fit transition-colors ${
                       si === 0 && idx === 0
                         ? "bg-m3-primary-fixed/30 border-m3-primary text-m3-primary-container hover:bg-m3-primary hover:text-white"
-                        : "bg-white border-m3-outline-variant text-m3-on-surface-variant hover:border-m3-primary hover:text-m3-primary"
+                        : "bg-m3-surface border-m3-outline-variant text-m3-on-surface-variant hover:border-m3-primary hover:text-m3-primary"
                     }`}
                   >
                     {slot}
@@ -178,6 +150,6 @@ export default function BookOnlineMeetingPage() {
           </div>
         ))}
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

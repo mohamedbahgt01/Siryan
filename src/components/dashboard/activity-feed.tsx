@@ -23,12 +23,12 @@ const typeIcons: Record<string, React.ElementType> = {
 };
 
 const typeColors: Record<string, string> = {
-  admission: "bg-[#00A6A6]/10 text-[#008B8B]",
-  lab: "bg-blue-100 text-blue-600",
-  surgery: "bg-[#D4145A]/10 text-[#D4145A]",
-  pharmacy: "bg-violet-100 text-violet-600",
-  discharge: "bg-amber-100 text-amber-600",
-  appointment: "bg-[#00A6A6]/10 text-[#008B8B]",
+  admission: "bg-[var(--primary-container)] text-[var(--primary)]",
+  lab: "bg-[var(--color-status-completed-bg)] text-[var(--color-status-completed)]",
+  surgery: "bg-[var(--accent)]/10 text-[var(--accent)]",
+  pharmacy: "bg-[var(--color-status-rounds-bg)] text-[var(--color-status-rounds)]",
+  discharge: "bg-[var(--color-status-pending-bg)] text-[var(--color-status-pending)]",
+  appointment: "bg-[var(--primary-container)] text-[var(--primary)]",
 };
 
 interface ActivityFeedProps {
@@ -40,14 +40,14 @@ export function ActivityFeed({ activities }: ActivityFeedProps) {
     <GlassCard>
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-black text-[#17283A] dark:text-white">
+          <h3 className="text-lg font-black text-[var(--text-primary)]">
             Recent Activity
           </h3>
-          <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-[#64748B]">
+          <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
             Latest hospital events
           </p>
         </div>
-        <button className="text-xs font-black text-[#D4145A] hover:underline">
+        <button className="text-xs font-black text-[var(--accent)] hover:underline">
           View All
         </button>
       </div>
@@ -62,15 +62,15 @@ export function ActivityFeed({ activities }: ActivityFeedProps) {
                 <Icon className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold leading-snug text-[#17283A] dark:text-white">
+                <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">
                   {activity.action}
                 </p>
                 <div className="mt-1 flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#008B8B]">
+                  <span className="text-xs font-bold text-[var(--primary)]">
                     {activity.user}
                   </span>
-                  <span className="text-xs text-[#64748B]">/</span>
-                  <span className="text-xs text-[#64748B]">
+                  <span className="text-xs text-[var(--text-muted)]">/</span>
+                  <span className="text-xs text-[var(--text-secondary)]">
                     {activity.timestamp}
                   </span>
                 </div>

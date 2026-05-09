@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
 
 const heartRateTrendHeights = Array.from(
   { length: 30 },
@@ -17,7 +17,7 @@ export default function HealthAnalyticsPage() {
   ];
 
   return (
-    <PatientLayoutShell>
+    <DashboardLayout role="patient" title="Health Analytics">
       <div className="max-w-6xl">
         <div className="mb-8">
           <h2 className="text-[2rem] leading-[1.25] font-[600] text-m3-on-surface mb-1">
@@ -78,6 +78,6 @@ export default function HealthAnalyticsPage() {
           </div>
         </div>
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

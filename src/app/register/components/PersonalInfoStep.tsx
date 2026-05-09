@@ -34,11 +34,11 @@ export function PersonalInfoStep({
       <div>
         <h2
           id="personal-information-title"
-          className="text-2xl font-black text-[#17283A] sm:text-3xl"
+          className="text-2xl font-black text-[var(--text-primary)] sm:text-3xl"
         >
           Personal Information
         </h2>
-        <p className="mt-2 max-w-3xl text-base font-medium leading-7 text-[#64748B]">
+        <p className="mt-2 max-w-3xl text-base font-medium leading-7 text-[var(--text-secondary)]">
           Please provide your legal name and contact details to begin setting up
           your profile.
         </p>

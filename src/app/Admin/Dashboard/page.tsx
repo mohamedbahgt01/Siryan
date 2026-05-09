@@ -20,17 +20,17 @@ export default function DashboardPage() {
     <AppShell title="Dashboard">
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--accent)]">
             Today&apos;s Overview
           </p>
-          <h2 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-[var(--text-primary)] ">
             Good morning, Patricia
           </h2>
-          <p className="mt-1 text-sm font-medium text-[#64748B]">
+          <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
             Here&apos;s your hospital overview for today.
           </p>
         </div>
-        <div className="rounded-full border border-[#E8E2D8] bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#64748B] shadow-sm">
+        <div className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[var(--text-secondary)] shadow-sm">
           Live Operations
         </div>
       </div>

@@ -72,24 +72,24 @@ export function FooterModal({ activeModal, onClose }: FooterModalProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={subtitleId}
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-[1.75rem] border border-[#E8E2D8] bg-white shadow-[0_30px_100px_rgba(7,17,31,0.35)] dark:border-white/10 dark:bg-[#0F172A]"
+        className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-white shadow-[0_30px_100px_rgba(7,17,31,0.35)] dark:border-white/10 dark:bg-[#0F172A]"
       >
-        <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#D4145A] via-[#00A6A6] to-cyan-300" />
+        <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#D4145A] via-[#A9154D] to-[#8B5CF6]" />
 
-        <div className="flex items-start justify-between gap-4 border-b border-[#E8E2D8] bg-[#FFFDF7] px-6 py-5 dark:border-white/10 dark:bg-[#111C2E] sm:px-8">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--surface)] px-6 py-5 dark:border-white/10 dark:bg-[#111C2E] sm:px-8">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#D4145A]">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-[var(--accent)]">
               Siryan
             </p>
             <h2
               id={titleId}
-              className="mt-2 text-2xl font-black tracking-tight text-[#17283A] dark:text-white"
+              className="mt-2 text-2xl font-black tracking-tight text-[var(--text-primary)] "
             >
               {title}
             </h2>
             <p
               id={subtitleId}
-              className="mt-2 max-w-2xl text-sm leading-6 text-[#64748B] dark:text-slate-300"
+              className="mt-2 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] text-[var(--text-secondary)]"
             >
               {subtitle}
             </p>
@@ -99,7 +99,7 @@ export function FooterModal({ activeModal, onClose }: FooterModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-full p-2 text-[#64748B] transition hover:bg-white hover:text-[#17283A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+            className="rounded-full p-2 text-[var(--text-secondary)] transition hover:bg-white hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
           >
             <HiOutlineXMark className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -113,18 +113,18 @@ export function FooterModal({ activeModal, onClose }: FooterModalProps) {
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-3 border-t border-[#E8E2D8] bg-[#FFFDF7] px-6 py-5 dark:border-white/10 dark:bg-[#111C2E] sm:flex-row sm:justify-end sm:px-8">
+        <div className="flex flex-col-reverse gap-3 border-t border-[var(--border)] bg-[var(--surface)] px-6 py-5 dark:border-white/10 dark:bg-[#111C2E] sm:flex-row sm:justify-end sm:px-8">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center justify-center rounded-2xl border border-[#E8E2D8] bg-white px-5 py-3 text-sm font-black text-[#17283A] transition hover:border-[#00A6A6]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6A6] dark:border-white/10 dark:bg-white/5 dark:text-white"
+            className="inline-flex items-center justify-center rounded-2xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-black text-[var(--text-primary)] transition hover:border-[var(--accent)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/10 dark:bg-white/5 "
           >
             Back to Home
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center justify-center rounded-2xl bg-[#D4145A] px-5 py-3 text-sm font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.24)] transition hover:bg-[#A9154D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
+            className="inline-flex items-center justify-center rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.24)] transition hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             Close
           </button>
@@ -146,12 +146,12 @@ function SupportContent() {
         ].map(([label, value]) => (
           <div
             key={label}
-            className="rounded-2xl border border-[#E8E2D8] bg-white/70 p-5 dark:border-white/10 dark:bg-white/[0.04]"
+            className="rounded-2xl border border-[var(--border)] bg-white/70 p-5 dark:border-white/10 dark:bg-white/[0.04]"
           >
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#D4145A]">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--accent)]">
               {label}
             </p>
-            <p className="mt-2 text-sm font-bold text-[#17283A] dark:text-white">
+            <p className="mt-2 text-sm font-bold text-[var(--text-primary)] ">
               {value}
             </p>
           </div>

@@ -11,11 +11,11 @@ export function PharmacyOperationsContent() {
       {/* Header */}
       <div className="mb-2 mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--accent)]">
             Medication Flow
           </p>
-          <h2 className="mt-2 text-[34px] font-black tracking-tight text-[#17283A] dark:text-white">Pharmacy Operations</h2>
-          <p className="mt-1.5 text-[16px] font-medium text-[#64748B]">Overview of inventory, pending distributions, and alerts.</p>
+          <h2 className="mt-2 text-[34px] font-black tracking-tight text-[var(--text-primary)] ">Pharmacy Operations</h2>
+          <p className="mt-1.5 text-[16px] font-medium text-[var(--text-secondary)]">Overview of inventory, pending distributions, and alerts.</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button variant="outline" className="h-[46px] gap-2 rounded-2xl px-6 text-[15px]">
@@ -35,24 +35,24 @@ export function PharmacyOperationsContent() {
             value={34}
             label="Pending Orders"
             badgeStatus="Normal"
-            iconBgColor="bg-[#00A6A6]/10"
-            iconColor="text-[#008B8B]"
+            iconBgColor="bg-[var(--accent)]/10"
+            iconColor="text-[var(--accent)]"
           />
           <StatCard
             icon={<MdWarning size={28} />}
             value={12}
             label="Low Stock Alerts"
             badgeStatus="Action Needed"
-            iconBgColor="bg-[#D4145A]/10"
-            iconColor="text-[#D4145A]"
+            iconBgColor="bg-[var(--accent)]/10"
+            iconColor="text-[var(--accent)]"
             hasWarningBg={true}
           />
           <StatCard
             icon={<MdLocalShipping size={28} />}
             value={128}
             label="Items Received Today"
-            iconBgColor="bg-[#FAF7EF]"
-            iconColor="text-[#64748B]"
+            iconBgColor="bg-[var(--surface-raised)]"
+            iconColor="text-[var(--text-secondary)]"
           />
         </div>
         <div className="xl:col-span-4">

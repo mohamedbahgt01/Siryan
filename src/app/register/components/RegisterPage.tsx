@@ -147,8 +147,8 @@ export function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#FFFDF7] px-4 py-6 text-[#17283A] selection:bg-[#D4145A] selection:text-white sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl rounded-[1.75rem] border border-[#E8E2D8] bg-white shadow-[0_24px_70px_rgba(23,40,58,0.10)]">
+    <main className="min-h-screen overflow-x-hidden bg-[var(--surface)] px-4 py-6 text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-white sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl rounded-[1.75rem] border border-[var(--border)] bg-white shadow-[0_24px_70px_rgba(23,40,58,0.10)]">
         <RegisterStepper currentStep={currentStep} />
 
         <form
@@ -159,7 +159,7 @@ export function RegisterPage() {
           {feedback ? (
             <div
               role="status"
-              className="mb-6 rounded-xl border border-[#00A6A6]/30 bg-[#00A6A6]/10 px-4 py-3 text-sm font-bold text-[#008B8B]"
+              className="mb-6 rounded-xl border border-[#059669]/30 bg-[#059669]/10 px-4 py-3 text-sm font-bold text-[#059669]"
             >
               {feedback}
             </div>
@@ -195,7 +195,7 @@ export function RegisterPage() {
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="h-12 cursor-pointer rounded-xl px-6 text-base font-black text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A] focus:outline-none focus:ring-2 focus:ring-[#D4145A]/30"
+                  className="h-12 cursor-pointer rounded-xl px-6 text-base font-black text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
                 >
                   Cancel
                 </button>
@@ -219,7 +219,7 @@ export function RegisterPage() {
                 <button
                   type="button"
                   onClick={handleBackStep}
-                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-base font-black text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A] focus:outline-none focus:ring-2 focus:ring-[#D4145A]/30"
+                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-base font-black text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
                 >
                   <ArrowLeft aria-hidden="true" className="h-5 w-5" />
                   Back
@@ -245,7 +245,7 @@ export function RegisterPage() {
                   type="button"
                   onClick={handleBackStep}
                   disabled={isSubmitting}
-                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-base font-black text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A] focus:outline-none focus:ring-2 focus:ring-[#D4145A]/30 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-base font-black text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <ArrowLeft aria-hidden="true" className="h-5 w-5" />
                   Back

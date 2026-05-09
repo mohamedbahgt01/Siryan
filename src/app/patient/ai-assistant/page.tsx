@@ -1,37 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
 import { AI_SUGGESTIONS, AI_MESSAGES } from "@/lib/patient-data";
 
 export default function AIAssistantPage() {
   const [inputValue, setInputValue] = useState("");
 
   return (
-    <PatientLayoutShell
+    <DashboardLayout
+      role="patient"
+      title="AI Assistant"
       mainClassName="flex flex-col h-[calc(100vh-4rem)] relative overflow-hidden"
-      topbar={
-        <header className="flex justify-between items-center w-full h-16 px-6 bg-white/70 backdrop-blur-lg border-b border-slate-100 shadow-sm text-sm font-medium z-40 shrink-0">
-          <div className="flex items-center gap-4">
-            <span className="material-symbols-outlined text-m3-primary text-2xl bg-m3-primary/10 p-2 rounded-full">smart_toy</span>
-            <div>
-              <h2 className="text-[1.5rem] leading-[1.3] font-[600] text-m3-on-surface text-lg">Siryan AI Assistant</h2>
-              <p className="text-[0.875rem] leading-[1.5] font-[400] text-m3-on-surface-variant text-xs flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-m3-secondary-container inline-block" />
-                Online &amp; Ready
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <button className="p-2 text-slate-600 hover:text-teal-500 transition-colors rounded-full hover:bg-m3-surface-variant/50">
-              <span className="material-symbols-outlined">history</span>
-            </button>
-            <button className="p-2 text-slate-600 hover:text-teal-500 transition-colors rounded-full hover:bg-m3-surface-variant/50">
-              <span className="material-symbols-outlined">more_vert</span>
-            </button>
-          </div>
-        </header>
-      }
     >
       {/* Chat Canvas */}
       <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6 w-full max-w-4xl mx-auto pb-32">
@@ -51,7 +31,7 @@ export default function AIAssistantPage() {
           {AI_SUGGESTIONS.map((s) => (
             <button
               key={s.title}
-              className={`glass-panel p-4 rounded-xl flex items-start gap-3 hover:bg-white/80 transition-all text-left border-l-4 ${s.borderColor} group`}
+              className={`glass-panel p-4 rounded-xl flex items-start gap-3 hover:bg-[var(--surface-overlay)] transition-all text-left border-l-4 ${s.borderColor} group`}
             >
               <span className={`material-symbols-outlined ${s.iconColor} mt-0.5 group-hover:scale-110 transition-transform`}>{s.icon}</span>
               <div>
@@ -125,7 +105,7 @@ export default function AIAssistantPage() {
       {/* Input Area */}
       <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-m3-background via-m3-background to-transparent z-20">
         <div className="max-w-4xl mx-auto relative">
-          <div className="glass-panel rounded-full p-2 pr-4 flex items-center gap-2 shadow-lg bg-white/80">
+          <div className="glass-panel rounded-full p-2 pr-4 flex items-center gap-2 shadow-lg">
             <button className="p-3 text-m3-outline hover:text-m3-primary hover:bg-m3-primary-container/10 rounded-full transition-colors shrink-0">
               <span className="material-symbols-outlined">attach_file</span>
             </button>
@@ -148,6 +128,6 @@ export default function AIAssistantPage() {
           </p>
         </div>
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

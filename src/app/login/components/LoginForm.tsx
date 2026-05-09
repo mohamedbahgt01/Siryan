@@ -78,10 +78,10 @@ export function LoginForm() {
     <div className="w-full">
       <div>
         <div className="mb-10 text-center">
-          <h1 className="mb-2 text-4xl font-black leading-tight text-[#17283A] sm:text-[2.65rem]">
+          <h1 className="mb-2 text-4xl font-black leading-tight text-[var(--text-primary)] sm:text-[2.65rem]">
             Welcome Back
           </h1>
-          <p className="text-lg font-medium text-[#64748B]">
+          <p className="text-lg font-medium text-[var(--text-secondary)]">
             Please log in to your account.
           </p>
         </div>
@@ -90,7 +90,7 @@ export function LoginForm() {
           <div
             className={`mb-6 rounded-lg px-4 py-3 text-sm font-medium ${
               feedback.type === "success"
-                ? "bg-brand-soft-green text-brand-primary"
+                ? "bg-[var(--primary-container)] text-[var(--primary)]"
                 : "bg-brand-error-container text-brand-error"
             }`}
             role="alert"
@@ -134,18 +134,18 @@ export function LoginForm() {
                 type="checkbox"
                 checked={formData.rememberMe}
                 onChange={handleChange}
-                className="h-4 w-4 cursor-pointer rounded border-brand-outline bg-brand-surface text-brand-primary focus:ring-brand-primary"
+                className="h-4 w-4 cursor-pointer rounded border-[var(--border)] bg-[var(--surface)] text-[var(--primary)] focus:ring-[var(--primary)]"
               />
               <label
                 htmlFor="rememberMe"
-                className="ml-2 block cursor-pointer text-sm text-brand-muted"
+                className="ml-2 block cursor-pointer text-sm text-[var(--text-secondary)]"
               >
                 Remember me
               </label>
             </div>
             <Link
               href="/forgot-password"
-              className="text-sm font-bold text-[#D4145A] transition-colors hover:text-[#A9154D]"
+              className="text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
             >
               Forgot Password?
             </Link>
@@ -154,7 +154,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex h-[56px] w-full cursor-pointer items-center justify-center rounded-2xl bg-[#D4145A] px-4 text-base font-extrabold text-white shadow-[0_20px_45px_rgba(212,20,90,0.24)] transition-colors hover:bg-[#A9154D] focus:outline-none focus:ring-2 focus:ring-[#D4145A] focus:ring-offset-2 focus:ring-offset-[#FFFDF7] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-[56px] w-full cursor-pointer items-center justify-center rounded-2xl bg-[var(--accent)] px-4 text-base font-extrabold text-white shadow-[0_20px_45px_rgba(212,20,90,0.24)] transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 focus:ring-offset-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? (
               <span className="flex items-center gap-2">
@@ -190,11 +190,11 @@ export function LoginForm() {
       </div>
 
       <div className="mt-7 text-center">
-        <p className="text-base font-medium text-[#64748B]">
+        <p className="text-base font-medium text-[var(--text-secondary)]">
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
-            className="font-black text-[#17283A] transition-colors hover:text-[#D4145A]"
+            className="font-black text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
           >
             Register.
           </Link>

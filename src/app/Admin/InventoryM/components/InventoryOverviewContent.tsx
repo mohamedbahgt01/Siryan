@@ -142,7 +142,7 @@ export function InventoryOverviewContent() {
     <div className="mx-auto max-w-[1600px] space-y-6 pb-10">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed right-4 top-4 z-50 rounded-2xl bg-[#00A6A6] px-4 py-3 text-sm font-bold text-white shadow-[0_18px_50px_rgba(23,40,58,0.18)] animate-in fade-in slide-in-from-top-4">
+        <div className="fixed right-4 top-4 z-50 rounded-2xl bg-[#059669] px-4 py-3 text-sm font-bold text-white shadow-[0_18px_50px_rgba(23,40,58,0.18)] animate-in fade-in slide-in-from-top-4">
           {toastMessage}
         </div>
       )}
@@ -150,23 +150,23 @@ export function InventoryOverviewContent() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D4145A]">
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--accent)]">
             Supply Chain
           </p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17283A] dark:text-white">Inventory Overview</h1>
-          <p className="mt-1 text-sm font-medium text-[#64748B]">Real-time tracking of medical supplies and equipment availability.</p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-[var(--text-primary)] ">Inventory Overview</h1>
+          <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">Real-time tracking of medical supplies and equipment availability.</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link 
             href="/Admin/InventoryM/Inventory_Alerts_Maintenance"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-[#E8E2D8] bg-white px-4 py-2 text-sm font-black text-[#17283A] shadow-sm transition-colors hover:border-[#00A6A6]/50 hover:bg-[#FAF7EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-black text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent)]/30 hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <AlertTriangle className="h-4 w-4 text-amber-500" />
             View Alerts & Maintenance
           </Link>
           <button 
             onClick={() => setIsNewRequisitionOpen(true)}
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#D4145A] px-4 py-2 text-sm font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[#A9154D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A]"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[var(--accent)] px-4 py-2 text-sm font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <Plus className="h-4 w-4" />
             New Requisition
@@ -176,13 +176,13 @@ export function InventoryOverviewContent() {
 
       {/* Search Bar - Optional local search if topbar search isn't connected */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
         <input 
           type="text"
           placeholder="Search supplies, equipment..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full rounded-2xl border border-[#E8E2D8] bg-white py-2.5 pl-10 pr-4 text-sm font-medium text-[#17283A] shadow-sm outline-none transition-all placeholder:text-[#94A3B8] focus:border-[#D4145A] focus:ring-4 focus:ring-[#D4145A]/10"
+          className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-10 pr-4 text-sm font-medium text-[var(--text-primary)] shadow-sm outline-none transition-all placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent)]/10"
         />
       </div>
 

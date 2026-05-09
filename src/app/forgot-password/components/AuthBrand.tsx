@@ -16,11 +16,11 @@ export function AuthBrand() {
           height={44}
           priority
         />
-        <h1 className="text-[2.5rem] leading-[1.2] font-bold text-brand-primary tracking-tight">
+        <h1 className="text-[2.5rem] leading-[1.2] font-bold text-[var(--primary)] tracking-tight">
           Siryan
         </h1>
       </Link>
-      <p className="text-sm text-brand-muted mt-2">
+      <p className="text-sm text-[var(--text-secondary)] mt-2">
         Clinical Serenity in Data Management
       </p>
     </div>

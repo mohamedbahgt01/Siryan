@@ -29,13 +29,13 @@ export function DepartmentAllocationTable({ data, onViewDetails, onEditAllocatio
   };
 
   return (
-    <div className="w-full overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
-      <div className="border-b border-[#E8E2D8] p-6">
-        <h3 className="text-xl font-black text-[#17283A]">Department Allocation</h3>
+    <div className="w-full overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
+      <div className="border-b border-[var(--border)] p-6">
+        <h3 className="text-xl font-black text-[var(--text-primary)]">Department Allocation</h3>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm whitespace-nowrap">
-          <thead className="bg-[#FAF7EF]/60 text-xs font-black uppercase tracking-[0.16em] text-[#64748B]">
+          <thead className="bg-[var(--surface-raised)] text-xs font-black uppercase tracking-[0.16em] text-[var(--text-secondary)]">
             <tr>
               <th className="px-6 py-4">Department</th>
               <th className="px-6 py-4">Consumables Budget</th>
@@ -44,21 +44,21 @@ export function DepartmentAllocationTable({ data, onViewDetails, onEditAllocatio
               <th className="px-6 py-4 w-10 text-center"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E8E2D8] font-medium text-[#17283A]">
+          <tbody className="divide-y divide-[var(--border)] font-medium text-[var(--text-primary)]">
             {data.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-6 py-10 text-center font-normal text-[#64748B]">
+                <td colSpan={5} className="px-6 py-10 text-center font-normal text-[var(--text-secondary)]">
                   No department allocations found.
                 </td>
               </tr>
             ) : (
               data.map((row) => (
-                <tr key={row.id} className="transition-colors hover:bg-[#FAF7EF]/55">
+                <tr key={row.id} className="transition-colors hover:bg-[var(--surface-raised)]/55">
                   <td className="px-6 py-4">{row.department}</td>
-                  <td className="px-6 py-4 font-normal text-[#64748B]">{formatCurrency(row.consumablesBudget)}</td>
+                  <td className="px-6 py-4 font-normal text-[var(--text-secondary)]">{formatCurrency(row.consumablesBudget)}</td>
                   <td className={cn("px-6 py-4 font-normal", 
                     row.status === "Near Limit" ? "text-amber-600" : 
-                    row.status === "Over Budget" ? "text-[#D4145A]" : "text-[#008B8B]"
+                    row.status === "Over Budget" ? "text-[var(--accent)]" : "text-[#059669]"
                   )}>
                     {formatCurrency(row.currentValue)}
                   </td>
@@ -68,7 +68,7 @@ export function DepartmentAllocationTable({ data, onViewDetails, onEditAllocatio
                   <td className="px-6 py-4 relative text-center">
                     <button 
                       onClick={() => toggleMenu(row.id)}
-                      className="rounded-xl p-1.5 text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A]"
+                      className="rounded-xl p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
                     >
                       <MoreVertical className="h-4 w-4" />
                     </button>
@@ -79,18 +79,18 @@ export function DepartmentAllocationTable({ data, onViewDetails, onEditAllocatio
                           className="fixed inset-0 z-10" 
                           onClick={() => setOpenMenuId(null)}
                         />
-                        <div className="absolute right-8 top-10 z-20 flex w-48 flex-col rounded-2xl border border-[#E8E2D8] bg-white py-1 text-left text-sm font-normal shadow-[0_18px_50px_rgba(23,40,58,0.16)]">
+                        <div className="absolute right-8 top-10 z-20 flex w-48 flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] py-1 text-left text-sm font-normal shadow-[0_18px_50px_rgba(23,40,58,0.16)]">
                           <button 
-                            className="flex w-full items-center gap-2 px-4 py-2 text-left text-[#17283A] hover:bg-[#FAF7EF]"
+                            className="flex w-full items-center gap-2 px-4 py-2 text-left text-[var(--text-primary)] hover:bg-[var(--surface-raised)]"
                             onClick={() => { setOpenMenuId(null); onViewDetails(row); }}
                           >
-                            <Eye className="h-4 w-4 text-[#64748B]" /> View details
+                            <Eye className="h-4 w-4 text-[var(--text-secondary)]" /> View details
                           </button>
                           <button 
-                            className="flex w-full items-center gap-2 px-4 py-2 text-left text-[#17283A] hover:bg-[#FAF7EF]"
+                            className="flex w-full items-center gap-2 px-4 py-2 text-left text-[var(--text-primary)] hover:bg-[var(--surface-raised)]"
                             onClick={() => { setOpenMenuId(null); onEditAllocation(row); }}
                           >
-                            <Edit className="h-4 w-4 text-[#64748B]" /> Edit allocation
+                            <Edit className="h-4 w-4 text-[var(--text-secondary)]" /> Edit allocation
                           </button>
                         </div>
                       </>

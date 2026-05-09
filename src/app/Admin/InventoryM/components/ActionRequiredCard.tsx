@@ -20,11 +20,11 @@ export function ActionRequiredCard({ items, onActionClick }: ActionRequiredCardP
   return (
     <Card className="flex h-full flex-col p-6">
       <div className="flex justify-between items-center mb-6">
-        <h3 className="text-xl font-black text-[#17283A]">Action Required</h3>
+        <h3 className="text-xl font-black text-[var(--text-primary)]">Action Required</h3>
         {pendingItems.length > 4 && (
           <button 
             onClick={() => setShowAll(!showAll)}
-            className="text-sm font-black text-[#D4145A] transition-colors hover:underline"
+            className="text-sm font-black text-[var(--accent)] transition-colors hover:underline"
           >
             {showAll ? "View Less" : "View All"}
           </button>

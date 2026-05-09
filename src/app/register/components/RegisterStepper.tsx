@@ -17,9 +17,9 @@ export function RegisterStepper({ currentStep }: RegisterStepperProps) {
   const progress = ((currentStep - 1) / (steps.length - 1)) * 100;
 
   return (
-    <div className="relative overflow-hidden rounded-t-[1.75rem] bg-[#FAF7EF] px-5 py-7 sm:px-8 sm:py-8">
+    <div className="relative overflow-hidden rounded-t-[1.75rem] bg-[var(--surface-raised)] px-5 py-7 sm:px-8 sm:py-8">
       <div className="absolute left-1/2 top-0 h-48 w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,20,90,0.12),rgba(0,166,166,0.10)_42%,transparent_70%)] blur-3xl" />
-      <h1 className="relative text-3xl font-black leading-tight text-[#17283A] sm:text-4xl">
+      <h1 className="relative text-3xl font-black leading-tight text-[var(--text-primary)] sm:text-4xl">
         Create your Account
       </h1>
 
@@ -29,10 +29,10 @@ export function RegisterStepper({ currentStep }: RegisterStepperProps) {
       >
         <div
           aria-hidden="true"
-          className="absolute left-[16.666%] right-[16.666%] top-6 h-1 rounded-full bg-[#E8E2D8]"
+          className="absolute left-[16.666%] right-[16.666%] top-6 h-1 rounded-full bg-[var(--border)]"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#D4145A] to-[#00A6A6] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#D4145A] to-[#8B5CF6] transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -47,8 +47,8 @@ export function RegisterStepper({ currentStep }: RegisterStepperProps) {
                 <div
                   className={`z-10 flex h-12 w-12 items-center justify-center rounded-full border text-lg font-black transition-colors ${
                     isActive || isCompleted
-                      ? "border-[#D4145A] bg-[#D4145A] text-white"
-                      : "border-[#E8E2D8] bg-white text-[#64748B]"
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                      : "border-[var(--border)] bg-white text-[var(--text-secondary)]"
                   }`}
                   aria-current={isActive ? "step" : undefined}
                   title={step.title}
@@ -61,7 +61,7 @@ export function RegisterStepper({ currentStep }: RegisterStepperProps) {
                 </div>
                 <span
                   className={`text-center text-sm font-black sm:text-base ${
-                    isActive ? "text-[#D4145A]" : "text-[#64748B]"
+                    isActive ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"
                   }`}
                 >
                   {step.label}

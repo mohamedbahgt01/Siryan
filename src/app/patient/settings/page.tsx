@@ -1,11 +1,11 @@
 "use client";
 
 import React from "react";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
 
 export default function PatientSettingsPage() {
   return (
-    <PatientLayoutShell>
+    <DashboardLayout role="patient" title="Settings">
       <div className="max-w-4xl">
         <h2 className="text-[2rem] leading-[1.25] font-[600] text-m3-on-surface mb-1">
           Settings
@@ -102,6 +102,6 @@ export default function PatientSettingsPage() {
           </div>
         </div>
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

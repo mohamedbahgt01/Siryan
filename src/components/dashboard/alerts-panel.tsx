@@ -9,21 +9,21 @@ import type { CriticalAlert } from "@/lib/types";
 const severityConfig = {
   critical: {
     icon: AlertTriangle,
-    bg: "bg-[#D4145A]/10 border-[#D4145A]/20",
-    text: "text-[#D4145A]",
-    dot: "bg-[#D4145A]",
+    bg: "bg-[var(--color-status-cancelled-bg)] border-[var(--color-status-cancelled)]/20",
+    text: "text-[var(--color-status-cancelled)]",
+    dot: "bg-[var(--color-status-cancelled)]",
   },
   warning: {
     icon: AlertCircle,
-    bg: "bg-amber-50 border-amber-200",
-    text: "text-amber-700",
-    dot: "bg-amber-500",
+    bg: "bg-[var(--color-status-pending-bg)] border-[var(--color-status-pending)]/20",
+    text: "text-[var(--color-status-pending)]",
+    dot: "bg-[var(--color-status-pending)]",
   },
   info: {
     icon: Info,
-    bg: "bg-blue-50 border-blue-200",
-    text: "text-blue-700",
-    dot: "bg-blue-500",
+    bg: "bg-[var(--color-status-completed-bg)] border-[var(--color-status-completed)]/20",
+    text: "text-[var(--color-status-completed)]",
+    dot: "bg-[var(--color-status-completed)]",
   },
 };
 
@@ -36,14 +36,14 @@ export function AlertsPanel({ alerts }: AlertsPanelProps) {
     <GlassCard>
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-2xl bg-[#D4145A]/10 p-2">
-            <AlertTriangle className="h-4 w-4 text-[#D4145A]" />
+          <div className="rounded-2xl bg-[var(--accent)]/10 p-2">
+            <AlertTriangle className="h-4 w-4 text-[var(--accent)]" />
           </div>
           <div>
-            <h3 className="text-lg font-black text-[#17283A] dark:text-white">
+            <h3 className="text-lg font-black text-[var(--text-primary)]">
               Critical Alerts
             </h3>
-            <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-[#64748B]">
+            <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
               {alerts.length} active alerts
             </p>
           </div>
@@ -64,15 +64,15 @@ export function AlertsPanel({ alerts }: AlertsPanelProps) {
                     </h4>
                     <span className={cn("h-1.5 w-1.5 rounded-full animate-pulse", config.dot)} />
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {alert.description}
                   </p>
                   <div className="mt-2 flex items-center gap-2">
-                    <span className="text-[10px] text-[#64748B]">
+                    <span className="text-[10px] text-[var(--text-muted)]">
                       {alert.department}
                     </span>
-                    <span className="text-[10px] text-[#64748B]">/</span>
-                    <span className="text-[10px] text-[#64748B]">
+                    <span className="text-[10px] text-[var(--text-muted)]">/</span>
+                    <span className="text-[10px] text-[var(--text-muted)]">
                       {alert.timestamp}
                     </span>
                   </div>

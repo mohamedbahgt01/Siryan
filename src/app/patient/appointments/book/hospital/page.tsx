@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
 import {
   BOOKING_STEPS,
   SELECTED_DOCTOR,
@@ -19,52 +18,10 @@ export default function BookHospitalVisitPage() {
   const [selectedTime, setSelectedTime] = useState("10:00 AM");
 
   return (
-    <PatientLayoutShell
+    <DashboardLayout
+      role="patient"
+      title="Book Hospital Visit"
       mainClassName="px-8 pb-12 pt-8"
-      topbar={
-        <header className="flex justify-between items-center w-full h-16 px-6 bg-white/70 backdrop-blur-lg border-b border-white/20 shadow-sm text-sm font-medium sticky top-0 z-40">
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-2">
-              <Image src="/images/siryan-icon.svg" alt="Siryan" width={28} height={28} />
-              <span className="text-lg font-bold text-teal-600">Siryan</span>
-            </div>
-            <div className="relative hidden sm:block">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-m3-outline text-[20px]">
-                search
-              </span>
-              <input
-                className="pl-10 pr-4 py-1.5 bg-white border border-m3-outline-variant rounded-full text-[0.875rem] leading-[1.5] font-[400] focus:border-m3-primary focus:ring-1 focus:ring-m3-primary w-64 outline-none transition-all placeholder:text-m3-outline/70"
-                placeholder="Search records, staff..."
-                type="text"
-              />
-            </div>
-          </div>
-          <nav className="hidden lg:flex items-center gap-6 absolute left-1/2 -translate-x-1/2 h-full">
-            <a className="text-teal-600 border-b-2 border-teal-600 pb-1 h-full flex items-center hover:text-teal-500 transition-colors" href="#">Patients</a>
-            <a className="text-slate-600 h-full flex items-center hover:text-teal-500 transition-colors" href="#">Staff</a>
-            <a className="text-slate-600 h-full flex items-center hover:text-teal-500 transition-colors" href="#">Inventory</a>
-            <a className="text-slate-600 h-full flex items-center hover:text-teal-500 transition-colors" href="#">Reports</a>
-          </nav>
-          <div className="flex items-center gap-4">
-            <Link href="/patient/appointments/book/hospital" className="hidden sm:flex items-center gap-2 bg-m3-primary text-white px-4 py-1.5 rounded-lg text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] hover:bg-m3-primary-container transition-colors shadow-sm">
-              <span className="material-symbols-outlined text-[18px]">add</span>
-              New Appointment
-            </Link>
-            <div className="flex items-center gap-2">
-              <button className="w-8 h-8 flex items-center justify-center rounded-full text-m3-outline hover:bg-m3-surface-variant transition-colors">
-                <span className="material-symbols-outlined text-[20px]">notifications</span>
-              </button>
-              <button className="w-8 h-8 flex items-center justify-center rounded-full text-m3-outline hover:bg-m3-surface-variant transition-colors">
-                <span className="material-symbols-outlined text-[20px]">chat_bubble</span>
-              </button>
-              <div className="w-8 h-8 rounded-full bg-m3-surface-variant overflow-hidden border border-m3-outline-variant cursor-pointer ml-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img alt="User" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6YeN_J719ViFdBcRD5CvSY3PTTdO-cf_qJ_YIsNtF8GbL4abSmcHdlAMYlf3VhOJi4AI7WwIlNVtFsiqnp2FsXlvW5IPjvbLL-75lywoXQ01Y21EITkyDI-tY49key99Q_tss6tW4bDTbr1YBMAm31hd5gnRBtam5JqXaEZ94St2tL9jDZeaDmOtWHm_KJlTjsDQOR6Ad3aInu_VuYmPMaHCZZrGik4xpxusGMXQl_08bg8fXZXPyaYeq7JCv3cSNeHAP-ZQI_7V8" />
-              </div>
-            </div>
-          </div>
-        </header>
-      }
     >
       <div className="max-w-6xl mx-auto">
         {/* Page Header */}
@@ -94,7 +51,7 @@ export default function BookHospitalVisitPage() {
                     <span className="material-symbols-outlined text-[16px]">check</span>
                   </div>
                 ) : step.status === "current" ? (
-                  <div className="w-8 h-8 rounded-full bg-white border-2 border-m3-primary text-m3-primary flex items-center justify-center shadow-sm relative">
+                  <div className="w-8 h-8 rounded-full bg-m3-surface border-2 border-m3-primary text-m3-primary flex items-center justify-center shadow-sm relative">
                     <div className="w-2.5 h-2.5 rounded-full bg-m3-primary" />
                   </div>
                 ) : (
@@ -199,7 +156,7 @@ export default function BookHospitalVisitPage() {
                             ? "border-m3-primary bg-m3-primary-container/10 text-m3-primary shadow-sm relative overflow-hidden"
                             : !slot.available
                             ? "border-m3-outline-variant text-m3-outline bg-m3-surface-container-highest cursor-not-allowed opacity-60 line-through"
-                            : "border-m3-outline-variant text-m3-on-surface bg-white hover:border-m3-primary hover:text-m3-primary"
+                            : "border-m3-outline-variant text-m3-on-surface bg-m3-surface hover:border-m3-primary hover:text-m3-primary"
                         }`}
                       >
                         {slot.time}
@@ -228,7 +185,7 @@ export default function BookHospitalVisitPage() {
                             ? "border-m3-primary bg-m3-primary-container/10 text-m3-primary shadow-sm relative overflow-hidden"
                             : !slot.available
                             ? "border-m3-outline-variant text-m3-outline bg-m3-surface-container-highest cursor-not-allowed opacity-60 line-through"
-                            : "border-m3-outline-variant text-m3-on-surface bg-white hover:border-m3-primary hover:text-m3-primary"
+                            : "border-m3-outline-variant text-m3-on-surface bg-m3-surface hover:border-m3-primary hover:text-m3-primary"
                         }`}
                       >
                         {slot.time}
@@ -263,7 +220,7 @@ export default function BookHospitalVisitPage() {
                 Selected Specialist
               </h3>
               <div className="flex gap-4 items-start mb-6">
-                <div className="w-20 h-20 rounded-xl overflow-hidden shadow-sm border border-white/40 flex-shrink-0">
+                <div className="w-20 h-20 rounded-xl overflow-hidden shadow-sm border border-[var(--glass-border)] flex-shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img alt={SELECTED_DOCTOR.name} className="w-full h-full object-cover" src={SELECTED_DOCTOR.avatar} />
                 </div>
@@ -316,6 +273,6 @@ export default function BookHospitalVisitPage() {
           </div>
         </div>
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

@@ -8,7 +8,7 @@ interface StatusBadgeProps {
 
 export function StatusBadge({ statusLabel, variant = "default" }: StatusBadgeProps) {
   const variants = {
-    "overdue": "bg-[#D4145A]/10 text-[#D4145A]",
+    "overdue": "bg-[var(--accent)]/10 text-[var(--accent)]",
     "due-soon": "bg-amber-100 text-amber-800",
     "default": "bg-slate-100 text-slate-700",
   };

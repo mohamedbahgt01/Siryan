@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
 import {
   PATIENT_GREETING,
   HEALTH_METRICS,
@@ -14,7 +14,7 @@ import {
 
 export default function PatientDashboardPage() {
   return (
-    <PatientLayoutShell>
+    <DashboardLayout role="patient" title="Dashboard">
       {/* Greeting & Quick Actions */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
@@ -31,20 +31,20 @@ export default function PatientDashboardPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/patient/appointments/book/hospital"
-            className="glass-panel flex items-center gap-2 px-5 py-2.5 rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] text-m3-primary hover:bg-white/80 transition-all"
+            className="glass-panel flex items-center gap-2 px-5 py-2.5 rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] text-m3-primary hover:bg-[var(--surface-overlay)] transition-all"
           >
             <span className="material-symbols-outlined text-[20px]">
               calendar_add_on
             </span>
             Book Visit
           </Link>
-          <button className="glass-panel flex items-center gap-2 px-5 py-2.5 rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] text-m3-primary hover:bg-white/80 transition-all">
+          <button className="glass-panel flex items-center gap-2 px-5 py-2.5 rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] text-m3-primary hover:bg-[var(--surface-overlay)] transition-all">
             <span className="material-symbols-outlined text-[20px]">
               medication
             </span>
             Request Refill
           </button>
-          <button className="glass-panel flex items-center gap-2 px-5 py-2.5 rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] text-m3-primary hover:bg-white/80 transition-all">
+          <button className="glass-panel flex items-center gap-2 px-5 py-2.5 rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] text-m3-primary hover:bg-[var(--surface-overlay)] transition-all">
             <span className="material-symbols-outlined text-[20px]">mail</span>
             Message Doctor
           </button>
@@ -68,7 +68,7 @@ export default function PatientDashboardPage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1">
             {/* Heart Rate Widget */}
-            <div className="bg-m3-surface/50 rounded-lg p-5 border border-white/40 flex flex-col justify-between">
+            <div className="bg-m3-surface/50 rounded-lg p-5 border border-[var(--glass-border)] flex flex-col justify-between">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <p className="text-[0.75rem] leading-[1.4] tracking-[0.05em] font-[700] text-m3-on-surface-variant uppercase">
@@ -106,7 +106,7 @@ export default function PatientDashboardPage() {
             </div>
 
             {/* Steps Widget */}
-            <div className="bg-m3-surface/50 rounded-lg p-5 border border-white/40 flex flex-col justify-between relative">
+            <div className="bg-m3-surface/50 rounded-lg p-5 border border-[var(--glass-border)] flex flex-col justify-between relative">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <p className="text-[0.75rem] leading-[1.4] tracking-[0.05em] font-[700] text-m3-on-surface-variant uppercase">
@@ -275,6 +275,6 @@ export default function PatientDashboardPage() {
           </div>
         </div>
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

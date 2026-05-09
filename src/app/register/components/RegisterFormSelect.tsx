@@ -29,7 +29,7 @@ export function RegisterFormSelect({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-bold text-[#17283A]">
+      <label htmlFor={id} className="block text-sm font-bold text-[var(--text-primary)]">
         {label}
         {required ? <span className="sr-only"> required</span> : null}
       </label>
@@ -39,8 +39,8 @@ export function RegisterFormSelect({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           required={required}
-          className={`min-h-12 w-full cursor-pointer appearance-none rounded-xl border bg-white px-4 pr-11 text-base font-medium text-[#17283A] outline-none transition-colors focus:border-[#D4145A] focus:ring-4 focus:ring-[#D4145A]/10 ${
-            error ? "border-[#BA1A1A]" : "border-[#E8E2D8]"
+          className={`min-h-12 w-full cursor-pointer appearance-none rounded-xl border bg-[var(--surface)] px-4 pr-11 text-base font-medium text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent)]/10 ${
+            error ? "border-[#BA1A1A]" : "border-[var(--border)]"
           }`}
           {...props}
         >
@@ -53,7 +53,7 @@ export function RegisterFormSelect({
         </select>
         <ChevronDown
           aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#64748B]"
+          className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-secondary)]"
         />
       </div>
       {error ? (

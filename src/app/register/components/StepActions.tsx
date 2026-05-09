@@ -9,7 +9,7 @@ type StepActionsProps = {
 
 export function StepActions({ left, right }: StepActionsProps) {
   return (
-    <div className="mt-8 flex flex-col-reverse gap-4 border-t border-[#E8E2D8] pt-8 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mt-8 flex flex-col-reverse gap-4 border-t border-[var(--border)] pt-8 sm:flex-row sm:items-center sm:justify-between">
       {left}
       {right}
     </div>

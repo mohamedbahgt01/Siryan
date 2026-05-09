@@ -6,12 +6,12 @@ import { criticalInventory } from "../data/pharmacy-data";
 
 export function CriticalInventoryCard() {
   return (
-    <div className="flex h-full flex-col rounded-3xl border border-[#E8E2D8] bg-white p-7 shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
+    <div className="flex h-full flex-col rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] p-7 shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
       <div className="flex justify-between items-center mb-8">
-        <h3 className="text-[24px] font-black tracking-tight text-[#17283A]">
+        <h3 className="text-[24px] font-black tracking-tight text-[var(--text-primary)]">
           Critical Inventory
         </h3>
-        <button className="cursor-pointer text-sm font-black text-[#D4145A] hover:underline">
+        <button className="cursor-pointer text-sm font-black text-[var(--accent)] hover:underline">
           View All
         </button>
       </div>

@@ -64,12 +64,12 @@ export function ForgotPasswordForm() {
       {/* Header */}
       <div className="text-center">
         <div className="flex justify-center mb-4">
-          <HiOutlineLockOpen className="w-10 h-10 text-brand-primary" />
+          <HiOutlineLockOpen className="w-10 h-10 text-[var(--primary)]" />
         </div>
-        <h2 className="text-2xl font-semibold text-brand-text mb-2">
+        <h2 className="text-2xl font-semibold text-[var(--text-primary)] mb-2">
           Reset Your Password
         </h2>
-        <p className="text-base text-brand-muted">
+        <p className="text-base text-[var(--text-secondary)]">
           Enter your email or phone number to receive a secure reset code.
         </p>
       </div>
@@ -77,18 +77,18 @@ export function ForgotPasswordForm() {
       {/* Success State */}
       {isSuccess ? (
         <div className="flex flex-col items-center gap-4 py-4">
-          <div className="w-14 h-14 rounded-full bg-brand-soft-green flex items-center justify-center">
-            <HiOutlineCheckCircle className="w-8 h-8 text-brand-primary" />
+          <div className="w-14 h-14 rounded-full bg-[var(--primary-container)] flex items-center justify-center">
+            <HiOutlineCheckCircle className="w-8 h-8 text-[var(--primary)]" />
           </div>
-          <p className="text-base font-semibold text-brand-text text-center">
+          <p className="text-base font-semibold text-[var(--text-primary)] text-center">
             Reset code sent successfully.
           </p>
-          <p className="text-sm text-brand-muted text-center">
+          <p className="text-sm text-[var(--text-secondary)] text-center">
             Please check your email or phone for the secure reset code.
           </p>
           <Link
             href="/login"
-            className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-primary-light transition-colors"
+            className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] transition-colors"
           >
             <HiOutlineArrowLeft className="w-4 h-4" />
             Return to Login
@@ -116,12 +116,12 @@ export function ForgotPasswordForm() {
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="recovery-contact"
-                className="text-sm font-semibold tracking-[0.02em] text-brand-text"
+                className="text-sm font-semibold tracking-[0.02em] text-[var(--text-primary)]"
               >
                 Email or Phone Number
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-brand-muted">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--text-secondary)]">
                   <HiOutlineEnvelope className="w-5 h-5" />
                 </div>
                 <input
@@ -133,10 +133,10 @@ export function ForgotPasswordForm() {
                   onChange={handleChange}
                   required
                   autoComplete="email tel"
-                  className={`w-full pl-10 pr-4 py-3 bg-white border rounded-lg text-base text-brand-text placeholder-brand-outline focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors shadow-sm ${
+                  className={`w-full pl-10 pr-4 py-3 bg-[var(--surface)] border rounded-lg text-base text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] transition-colors shadow-sm ${
                     errors.contact
                       ? "border-brand-error"
-                      : "border-brand-outline"
+                      : "border-[var(--border)]"
                   }`}
                   aria-invalid={!!errors.contact}
                   aria-describedby={
@@ -159,7 +159,7 @@ export function ForgotPasswordForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 px-6 bg-brand-primary hover:bg-brand-primary-light text-white font-semibold text-sm rounded-lg transition-colors shadow-sm mt-2 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full py-3 px-6 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-semibold text-sm rounded-lg transition-colors shadow-sm mt-2 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">
@@ -195,10 +195,10 @@ export function ForgotPasswordForm() {
           </form>
 
           {/* Return to Login */}
-          <div className="text-center border-t border-brand-outline/30 pt-6">
+          <div className="text-center border-t border-[var(--border)] pt-6">
             <Link
               href="/login"
-              className="text-sm font-semibold tracking-[0.02em] text-brand-primary hover:text-brand-primary-light flex items-center justify-center gap-1.5 transition-colors"
+              className="text-sm font-semibold tracking-[0.02em] text-[var(--primary)] hover:text-[var(--primary-hover)] flex items-center justify-center gap-1.5 transition-colors"
             >
               <HiOutlineArrowLeft className="w-4 h-4" />
               Return to Login

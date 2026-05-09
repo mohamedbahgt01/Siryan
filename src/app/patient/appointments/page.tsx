@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { PatientLayoutShell } from "@/components/patient";
+import { DashboardLayout } from "@/components/layouts/dashboard-layout";
 import { PATIENT_APPOINTMENTS } from "@/lib/patient-data";
 
 const TABS = ["Upcoming", "Completed", "Cancelled"] as const;
@@ -11,7 +11,9 @@ export default function AppointmentsPage() {
   const [activeTab, setActiveTab] = useState<string>("Upcoming");
 
   return (
-    <PatientLayoutShell
+    <DashboardLayout
+      role="patient"
+      title="Appointments"
       mainClassName="flex-1 p-6 lg:p-8 lg:px-10 max-w-7xl mx-auto w-full"
     >
       {/* Page Header */}
@@ -36,7 +38,7 @@ export default function AppointmentsPage() {
               onClick={() => setActiveTab(tab)}
               className={`px-6 py-2 rounded-md text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] transition-colors ${
                 activeTab === tab
-                  ? "bg-white text-m3-primary shadow-sm"
+                  ? "bg-m3-surface text-m3-primary shadow-sm border border-m3-outline-variant/30"
                   : "text-m3-on-surface-variant hover:text-m3-on-surface"
               }`}
             >
@@ -51,7 +53,7 @@ export default function AppointmentsPage() {
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-m3-outline text-[20px]">
               calendar_month
             </span>
-            <select className="pl-10 pr-8 py-2 bg-white border border-m3-outline-variant rounded-lg text-[0.875rem] leading-[1.5] font-[400] text-m3-on-surface focus:border-m3-primary focus:ring-1 focus:ring-m3-primary appearance-none cursor-pointer">
+            <select className="pl-10 pr-8 py-2 bg-m3-surface border border-m3-outline-variant rounded-lg text-[0.875rem] leading-[1.5] font-[400] text-m3-on-surface focus:border-m3-primary focus:ring-1 focus:ring-m3-primary appearance-none cursor-pointer">
               <option>Next 7 Days</option>
               <option>This Month</option>
               <option>Next Month</option>
@@ -62,7 +64,7 @@ export default function AppointmentsPage() {
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-m3-outline text-[20px]">
               domain
             </span>
-            <select className="pl-10 pr-8 py-2 bg-white border border-m3-outline-variant rounded-lg text-[0.875rem] leading-[1.5] font-[400] text-m3-on-surface focus:border-m3-primary focus:ring-1 focus:ring-m3-primary appearance-none cursor-pointer">
+            <select className="pl-10 pr-8 py-2 bg-m3-surface border border-m3-outline-variant rounded-lg text-[0.875rem] leading-[1.5] font-[400] text-m3-on-surface focus:border-m3-primary focus:ring-1 focus:ring-m3-primary appearance-none cursor-pointer">
               <option>All Departments</option>
               <option>Cardiology</option>
               <option>Neurology</option>
@@ -154,7 +156,7 @@ export default function AppointmentsPage() {
               <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-center gap-3 border-t lg:border-t-0 lg:border-l border-m3-outline-variant/30 pt-4 lg:pt-0 lg:pl-6">
                 {appt.type === "in-person" ? (
                   <>
-                    <button className="w-full lg:w-auto px-5 py-2 bg-white border border-m3-outline text-m3-on-surface rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] hover:bg-m3-surface-container transition-colors flex items-center justify-center gap-2">
+                    <button className="w-full lg:w-auto px-5 py-2 bg-m3-surface border border-m3-outline text-m3-on-surface rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] hover:bg-m3-surface-container transition-colors flex items-center justify-center gap-2">
                       <span className="material-symbols-outlined text-[18px]">
                         edit_calendar
                       </span>
@@ -166,7 +168,7 @@ export default function AppointmentsPage() {
                   </>
                 ) : (
                   <>
-                    <button className="w-full lg:w-auto px-5 py-2 bg-white border border-m3-outline text-m3-on-surface rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] hover:bg-m3-surface-container transition-colors flex items-center justify-center gap-2">
+                    <button className="w-full lg:w-auto px-5 py-2 bg-m3-surface border border-m3-outline text-m3-on-surface rounded-full text-[0.875rem] leading-[1.4] tracking-[0.02em] font-[600] hover:bg-m3-surface-container transition-colors flex items-center justify-center gap-2">
                       <span className="material-symbols-outlined text-[18px]">
                         videocam
                       </span>
@@ -210,6 +212,6 @@ export default function AppointmentsPage() {
           </button>
         </div>
       </div>
-    </PatientLayoutShell>
+    </DashboardLayout>
   );
 }

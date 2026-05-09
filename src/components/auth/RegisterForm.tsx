@@ -25,10 +25,10 @@ export function RegisterForm() {
     <div className="w-full max-w-2xl bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_30px_rgba(0,64,64,0.05)] rounded-xl p-8 relative z-10 mt-12 lg:mt-0">
       {/* Header */}
       <div className="mb-8 text-center">
-        <h2 className="text-2xl font-semibold text-brand-text mb-2">
+        <h2 className="text-2xl font-semibold text-[var(--text-primary)] mb-2">
           Create Account
         </h2>
-        <p className="text-base text-brand-muted">
+        <p className="text-base text-[var(--text-secondary)]">
           Please fill in your details to register.
         </p>
       </div>
@@ -84,7 +84,7 @@ export function RegisterForm() {
               name="gender"
               required
               defaultValue=""
-              className="w-full pl-10 pr-10 py-3 bg-white border border-brand-outline rounded-lg text-brand-text focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors text-sm shadow-sm appearance-none"
+              className="w-full pl-10 pr-10 py-3 bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] transition-colors text-sm shadow-sm appearance-none"
             >
               <option disabled value="">
                 Select Gender
@@ -95,7 +95,7 @@ export function RegisterForm() {
               <option value="prefer-not-to-say">Prefer not to say</option>
             </select>
             {/* Chevron */}
-            <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-brand-muted">
+            <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[var(--text-secondary)]">
               <HiOutlineChevronDown className="w-4 h-4" />
             </div>
           </AuthFormField>
@@ -127,24 +127,24 @@ export function RegisterForm() {
               id="terms"
               type="checkbox"
               required
-              className="w-4 h-4 text-brand-primary bg-white border-brand-outline rounded focus:ring-brand-primary focus:ring-2 cursor-pointer"
+              className="w-4 h-4 text-[var(--primary)] bg-white border-[var(--border)] rounded focus:ring-[var(--primary)] focus:ring-2 cursor-pointer"
             />
           </div>
           <label
             htmlFor="terms"
-            className="text-sm text-brand-muted leading-snug"
+            className="text-sm text-[var(--text-secondary)] leading-snug"
           >
             I agree to the{" "}
             <Link
               href="#"
-              className="text-brand-primary hover:underline font-semibold"
+              className="text-[var(--primary)] hover:underline font-semibold"
             >
               Terms &amp; Conditions
             </Link>{" "}
             and{" "}
             <Link
               href="#"
-              className="text-brand-primary hover:underline font-semibold"
+              className="text-[var(--primary)] hover:underline font-semibold"
             >
               Privacy Policy
             </Link>
@@ -155,7 +155,7 @@ export function RegisterForm() {
         {/* Submit */}
         <button
           type="submit"
-          className="w-full flex justify-center items-center gap-2 py-3 px-6 rounded-lg shadow-sm font-semibold text-sm text-white bg-brand-primary hover:bg-brand-primary-light focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary transition-colors mt-8 cursor-pointer"
+          className="w-full flex justify-center items-center gap-2 py-3 px-6 rounded-lg shadow-sm font-semibold text-sm text-white bg-[var(--primary)] hover:bg-[var(--primary)]-light focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary)] transition-colors mt-8 cursor-pointer"
         >
           Create Account
           <HiOutlineArrowRight className="w-4 h-4" />
@@ -164,11 +164,11 @@ export function RegisterForm() {
 
       {/* Footer Link */}
       <div className="mt-8 text-center">
-        <p className="text-sm text-brand-muted">
+        <p className="text-sm text-[var(--text-secondary)]">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-brand-primary hover:underline"
+            className="font-semibold text-[var(--primary)] hover:underline"
           >
             Log In
           </Link>

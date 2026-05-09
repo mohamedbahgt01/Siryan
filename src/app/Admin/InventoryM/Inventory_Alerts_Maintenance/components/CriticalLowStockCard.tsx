@@ -14,19 +14,19 @@ export function CriticalLowStockCard({ items, onOrderRestock }: CriticalLowStock
   const count = pendingItems.length;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
-      <div className="flex items-start justify-between border-b border-[#E8E2D8] p-6">
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] shadow-[0_18px_50px_rgba(23,40,58,0.07)]">
+      <div className="flex items-start justify-between border-b border-[var(--border)] p-6">
         <div className="flex items-center gap-4">
-          <div className="shrink-0 rounded-2xl bg-[#D4145A]/10 p-3 text-[#D4145A]">
+          <div className="shrink-0 rounded-2xl bg-[var(--accent)]/10 p-3 text-[var(--accent)]">
             <AlertTriangle className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-xl font-black text-[#17283A]">Critical Low Stock</h3>
-            <p className="text-sm font-medium text-[#64748B]">Pharmacy & Ward Dispensaries</p>
+            <h3 className="text-xl font-black text-[var(--text-primary)]">Critical Low Stock</h3>
+            <p className="text-sm font-medium text-[var(--text-secondary)]">Pharmacy & Ward Dispensaries</p>
           </div>
         </div>
         {count > 0 && (
-          <div className="shrink-0 rounded-full bg-[#D4145A]/10 px-3 py-1 text-xs font-black text-[#D4145A]">
+          <div className="shrink-0 rounded-full bg-[var(--accent)]/10 px-3 py-1 text-xs font-black text-[var(--accent)]">
             {count} {count === 1 ? 'Item' : 'Items'}
           </div>
         )}
