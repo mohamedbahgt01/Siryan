@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { RegisterPage } from "./components/RegisterPage";
+import Register from "./components/RegisterPage";
+
+
+
 
 export const metadata: Metadata = {
   title: "Create your Account - Siryan Healthcare",
@@ -8,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <RegisterPage />;
+  return <Register />;
 }

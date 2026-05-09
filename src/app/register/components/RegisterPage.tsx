@@ -1,279 +1,163 @@
-"use client";
+"use client"
+import { supabase } from "@/supabase";
+import { useState } from "react";
 
-import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
-import type {
-  RegisterFormErrors,
-  RegisterFormValues,
-  RegisterPayload,
-  RegisterStep,
-} from "../types/register";
-import {
-  buildRegisterPayload,
-  validateAllRegisterSteps,
-  validateDetailedInfoStep,
-  validatePersonalStep,
-  validateSecurityStep,
-} from "../utils/register-validation";
-import { DetailedInfoStep } from "./DetailedInfoStep";
-import { PersonalInfoStep } from "./PersonalInfoStep";
-import { RegisterStepper } from "./RegisterStepper";
-import { SecurityStep } from "./SecurityStep";
-import { StepActions } from "./StepActions";
+export default function Register() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-const initialValues: RegisterFormValues = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
-  dateOfBirth: "",
-  pronouns: "",
-  nationalId: "",
-  addressLine1: "",
-  addressLine2: "",
-  city: "",
-  state: "",
-  country: "",
-  postalCode: "",
-  bloodType: "",
-  emergencyContactName: "",
-  emergencyContactPhone: "",
-  password: "",
-  confirmPassword: "",
-  securityQuestion: "",
-  securityAnswer: "",
-  acceptedTerms: false,
-};
-
-function validateCurrentStep(step: RegisterStep, values: RegisterFormValues) {
-  if (step === 1) return validatePersonalStep(values);
-  if (step === 2) return validateDetailedInfoStep(values);
-  return validateSecurityStep(values);
-}
-
-function getFirstInvalidStep(errors: RegisterFormErrors): RegisterStep {
-  const personalFields: Array<keyof RegisterFormValues> = [
-    "firstName",
-    "lastName",
-    "email",
-    "phone",
-    "dateOfBirth",
-  ];
-  const detailedFields: Array<keyof RegisterFormValues> = [
-    "nationalId",
-    "addressLine1",
-    "city",
-    "state",
-    "country",
-    "postalCode",
-    "bloodType",
-    "emergencyContactName",
-    "emergencyContactPhone",
-  ];
-
-  if (personalFields.some((field) => errors[field])) return 1;
-  if (detailedFields.some((field) => errors[field])) return 2;
-  return 3;
-}
-
-function simulateAccountCreation(payload: RegisterPayload) {
-  void payload;
-
-  return new Promise<void>((resolve) => {
-    window.setTimeout(resolve, 900);
-  });
-}
-
-export function RegisterPage() {
-  const router = useRouter();
-  const [currentStep, setCurrentStep] = useState<RegisterStep>(1);
-  const [values, setValues] = useState<RegisterFormValues>(initialValues);
-  const [errors, setErrors] = useState<RegisterFormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
-
-  function handleFieldChange<K extends keyof RegisterFormValues>(
-    field: K,
-    value: RegisterFormValues[K],
-  ) {
-    setValues((previous) => ({ ...previous, [field]: value }));
-    setErrors((previous) => ({ ...previous, [field]: undefined }));
-    if (feedback) setFeedback(null);
-  }
-
-  function handleNextStep() {
-    const validationErrors = validateCurrentStep(currentStep, values);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-
-    setErrors({});
-    setCurrentStep((step) => (step === 1 ? 2 : 3));
-  }
-
-  function handleBackStep() {
-    setErrors({});
-    setCurrentStep((step) => (step === 3 ? 2 : 1));
-  }
-
-  function handleCancel() {
-    router.push("/login");
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const validationErrors = validateAllRegisterSteps(values);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setCurrentStep(getFirstInvalidStep(validationErrors));
-      return;
-    }
-
-    setErrors({});
-    setFeedback(null);
-    setIsSubmitting(true);
+  async function handleRegister(e: React.FormEvent) {
+    e.preventDefault();
 
     try {
-      const payload = buildRegisterPayload(values);
-      await simulateAccountCreation(payload);
-      setFeedback("Account created successfully. Redirecting to login...");
-      window.setTimeout(() => router.push("/login"), 900);
-    } finally {
-      setIsSubmitting(false);
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Account Created Check your email to verify!");
+        console.log(data);
+      }
+    } catch (err) {
+      console.error("Fetch error:", err);
+      alert("Something went wrong with the network.");
     }
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#FFFDF7] px-4 py-6 text-[#17283A] selection:bg-[#D4145A] selection:text-white sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl rounded-[1.75rem] border border-[#E8E2D8] bg-white shadow-[0_24px_70px_rgba(23,40,58,0.10)]">
-        <RegisterStepper currentStep={currentStep} />
+   <div className="min-h-screen bg-[#f9f8f6] flex items-center justify-center p-4 font-sans">
+      <div className="w-full max-w-3xl bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        
+        <div className="p-8 md:p-10">
+          {/* Header */}
+          <h1 className="text-3xl font-bold text-[#1a2b49] mb-8">Create your Account</h1>
 
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12"
-        >
-          {feedback ? (
-            <div
-              role="status"
-              className="mb-6 rounded-xl border border-[#00A6A6]/30 bg-[#00A6A6]/10 px-4 py-3 text-sm font-bold text-[#008B8B]"
-            >
-              {feedback}
+          {/* Sub-header */}
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-[#1a2b49] mb-2">Personal Information</h2>
+            <p className="text-gray-500 text-sm md:text-base">
+              Please provide your legal name, contact details, and create a password to set up your profile.
+            </p>
+          </div>
+
+          {/* Form */}
+          {/* نقلنا الـ onSubmit للـ form نفسه */}
+          <form className="space-y-6" onSubmit={handleRegister}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              {/* First Name */}
+              <div className="space-y-2">
+                <label htmlFor="firstName" className="block text-sm font-semibold text-[#1a2b49]">
+                  First Name
+                </label>
+                <input
+                  type="text"
+                  id="firstName"
+                  placeholder="Dr. Jane"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#ce125d] focus:border-transparent transition-colors text-gray-700 placeholder-gray-400"
+                />
+              </div>
+
+              {/* Last Name */}
+              <div className="space-y-2">
+                <label htmlFor="lastName" className="block text-sm font-semibold text-[#1a2b49]">
+                  Last Name
+                </label>
+                <input
+                  type="text"
+                  id="lastName"
+                  placeholder="Doe"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#ce125d] focus:border-transparent transition-colors text-gray-700 placeholder-gray-400"
+                />
+              </div>
+
+              {/* Professional Email */}
+              <div className="space-y-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-[#1a2b49]">
+                  Professional Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="jane.doe@hospital.org"
+                  required
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#ce125d] focus:border-transparent transition-colors text-gray-700 placeholder-gray-400"
+                />
+              </div>
+
+              {/* Password */}
+              <div className="space-y-2">
+                <label htmlFor="password" className="block text-sm font-semibold text-[#1a2b49]">
+                  Password
+                </label>
+                <input
+                 value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                  type="password"
+                  id="password"
+                  placeholder="••••••••"
+                  required
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#ce125d] focus:border-transparent transition-colors text-gray-700 placeholder-gray-400"
+                />
+              </div>
+
+              {/* Phone Number */}
+              <div className="space-y-2">
+                <label htmlFor="phone" className="block text-sm font-semibold text-[#1a2b49]">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  placeholder="+1 (555) 000-0000"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#ce125d] focus:border-transparent transition-colors text-gray-700 placeholder-gray-400"
+                />
+              </div>
+
+              {/* Date of Birth */}
+              <div className="space-y-2">
+                <label htmlFor="dob" className="block text-sm font-semibold text-[#1a2b49]">
+                  Date of Birth
+                </label>
+                <input
+                  type="date"
+                  id="dob"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#ce125d] focus:border-transparent transition-colors text-gray-700 bg-white"
+                />
+              </div>
+
+
             </div>
-          ) : null}
 
-          {currentStep === 1 ? (
-            <PersonalInfoStep
-              values={values}
-              errors={errors}
-              onFieldChange={handleFieldChange}
-            />
-          ) : null}
+            {/* Footer Buttons */}
+            <div className="pt-8 mt-4 border-t border-gray-100 flex items-center justify-between">
+              <button
+                type="button"
+                className="px-4 py-2 text-sm font-bold text-[#1a2b49] hover:text-gray-500 transition-colors"
+                
+              >
+                Cancel
+              </button>
+              <button
+                
+                type="submit"
+                className="px-8 py-3 bg-[#ce125d] hover:bg-[#a80f4c] text-white text-sm font-bold rounded-lg shadow-sm transition-colors flex items-center gap-2"
+              >
+                Create Account
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </form>
 
-          {currentStep === 2 ? (
-            <DetailedInfoStep
-              values={values}
-              errors={errors}
-              onFieldChange={handleFieldChange}
-            />
-          ) : null}
-
-          {currentStep === 3 ? (
-            <SecurityStep
-              values={values}
-              errors={errors}
-              onFieldChange={handleFieldChange}
-            />
-          ) : null}
-
-          {currentStep === 1 ? (
-            <StepActions
-              left={
-                <button
-                  type="button"
-                  onClick={handleCancel}
-                  className="h-12 cursor-pointer rounded-xl px-6 text-base font-black text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A] focus:outline-none focus:ring-2 focus:ring-[#D4145A]/30"
-                >
-                  Cancel
-                </button>
-              }
-              right={
-                <button
-                  type="button"
-                  onClick={handleNextStep}
-                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D4145A] px-7 text-base font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[#A9154D] focus:outline-none focus:ring-2 focus:ring-[#D4145A] focus:ring-offset-2 focus:ring-offset-[#FFFDF7]"
-                >
-                  Next Step
-                  <ArrowRight aria-hidden="true" className="h-5 w-5" />
-                </button>
-              }
-            />
-          ) : null}
-
-          {currentStep === 2 ? (
-            <StepActions
-              left={
-                <button
-                  type="button"
-                  onClick={handleBackStep}
-                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-base font-black text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A] focus:outline-none focus:ring-2 focus:ring-[#D4145A]/30"
-                >
-                  <ArrowLeft aria-hidden="true" className="h-5 w-5" />
-                  Back
-                </button>
-              }
-              right={
-                <button
-                  type="button"
-                  onClick={handleNextStep}
-                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D4145A] px-7 text-base font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[#A9154D] focus:outline-none focus:ring-2 focus:ring-[#D4145A] focus:ring-offset-2 focus:ring-offset-[#FFFDF7]"
-                >
-                  Next Step
-                  <ArrowRight aria-hidden="true" className="h-5 w-5" />
-                </button>
-              }
-            />
-          ) : null}
-
-          {currentStep === 3 ? (
-            <StepActions
-              left={
-                <button
-                  type="button"
-                  onClick={handleBackStep}
-                  disabled={isSubmitting}
-                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-base font-black text-[#64748B] transition-colors hover:bg-[#FAF7EF] hover:text-[#17283A] focus:outline-none focus:ring-2 focus:ring-[#D4145A]/30 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <ArrowLeft aria-hidden="true" className="h-5 w-5" />
-                  Back
-                </button>
-              }
-              right={
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D4145A] px-7 text-base font-black text-white shadow-[0_16px_36px_rgba(212,20,90,0.25)] transition-colors hover:bg-[#A9154D] focus:outline-none focus:ring-2 focus:ring-[#D4145A] focus:ring-offset-2 focus:ring-offset-[#FFFDF7] disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2
-                        aria-hidden="true"
-                        className="h-5 w-5 animate-spin"
-                      />
-                      Creating...
-                    </>
-                  ) : (
-                    "Create Account"
-                  )}
-                </button>
-              }
-            />
-          ) : null}
-        </form>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

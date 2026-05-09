@@ -1,23 +1,3 @@
-export type RegisterStep = 1 | 2 | 3;
-
-export type PronounsOption =
-  | ""
-  | "He/Him"
-  | "She/Her"
-  | "They/Them"
-  | "Prefer not to say";
-
-export type BloodType =
-  | ""
-  | "A+"
-  | "A-"
-  | "B+"
-  | "B-"
-  | "AB+"
-  | "AB-"
-  | "O+"
-  | "O-"
-  | "Unknown";
 
 export type SecurityQuestionOption =
   | ""
@@ -32,7 +12,6 @@ export interface RegisterFormValues {
   email: string;
   phone: string;
   dateOfBirth: string;
-  pronouns: PronounsOption;
   nationalId: string;
   addressLine1: string;
   addressLine2: string;
@@ -40,7 +19,6 @@ export interface RegisterFormValues {
   state: string;
   country: string;
   postalCode: string;
-  bloodType: BloodType;
   emergencyContactName: string;
   emergencyContactPhone: string;
   password: string;
@@ -60,7 +38,6 @@ export interface RegisterPayload {
   email: string;
   phone: string;
   dateOfBirth: string;
-  pronouns: PronounsOption;
   nationalId: string;
   address: {
     line1: string;
@@ -70,7 +47,6 @@ export interface RegisterPayload {
     country: string;
     postalCode: string;
   };
-  bloodType: BloodType;
   emergencyContact: {
     name: string;
     phone: string;
