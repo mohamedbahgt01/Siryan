@@ -30,7 +30,7 @@ export function FormInput({
           id={id}
           name={id}
           className={cn(
-            "block h-[54px] w-full rounded-2xl border bg-white/80 pl-14 pr-4 text-base text-[#17283A] shadow-sm placeholder:text-[#64748B] transition-colors focus:border-[#D4145A] focus:outline-none focus:ring-4 focus:ring-[#D4145A]/10",
+            "block h-13.5 w-full rounded-2xl border bg-white/80 pl-14 pr-4 text-base text-[#17283A] shadow-sm placeholder:text-[#64748B] transition-colors focus:border-[#D4145A] focus:outline-none focus:ring-4 focus:ring-[#D4145A]/10",
             error ? "border-brand-error" : "border-[#E8E2D8]",
             className
           )}
