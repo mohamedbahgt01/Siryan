@@ -6,14 +6,12 @@ export type SecurityQuestionOption =
   | "What was your first pet's name?"
   | "What is your mother's maiden name?";
 
-export interface RegisterFormValues {
+interface RegisterFormValues {
   firstName: string;
   lastName: string;
   email: string;
-  phone: string;
-  dateOfBirth: string;
+  password: string;
 }
-
 export type RegisterFormErrors = Partial<
   Record<keyof RegisterFormValues, string>
 >;
