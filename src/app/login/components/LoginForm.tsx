@@ -104,7 +104,10 @@ export function LoginForm() {
           router.push("/Doctor/Dashboard"); // غير اللينك ده للينك صفحة الدكتور
         } else if (userRole === "admin") {
           router.push("/Admin/Dashboard"); // لينك الأدمن
-        } else {
+        } else if (userRole === "receptionist") {
+          router.push("/receptionist/Dashboard"); // لينك الأدمن
+        }
+         else {
           router.push("/"); // لو ملوش رول أو حصلت مشكلة، وديه للصفحة الرئيسية
         }
       }, 800);

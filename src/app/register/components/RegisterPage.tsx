@@ -1,5 +1,6 @@
 "use client"
 import { supabase } from "@/supabase";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function Register() {
@@ -136,13 +137,14 @@ export default function Register() {
 
             {/* Footer Buttons */}
             <div className="pt-8 mt-4 border-t border-gray-100 flex items-center justify-between">
-              <button
+              <Link 
+              href={'/'}
                 type="button"
                 className="px-4 py-2 text-sm font-bold text-[#1a2b49] hover:text-gray-500 transition-colors"
                 
               >
                 Cancel
-              </button>
+              </Link>
               <button
                 
                 type="submit"
