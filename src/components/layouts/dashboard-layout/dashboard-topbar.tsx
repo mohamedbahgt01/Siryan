@@ -49,7 +49,7 @@ export function DashboardTopbar({
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
           <Input
-            placeholder="Search patients, records, departments..."
+            placeholder={role === "pharmacist" ? "Search medications, orders..." : "Search patients, records, departments..."}
             className="h-11 rounded-2xl bg-white/85 pl-10 shadow-sm"
           />
         </div>
@@ -92,7 +92,7 @@ export function DashboardTopbar({
               </Avatar>
               <div className="hidden md:block">
                 <p className="text-sm font-black leading-tight text-[var(--text-primary)]">
-                  {role === "patient" ? "Sarah Johnson" : role === "doctor" ? "Dr. Smith" : "Patricia Moore"}
+                  {role === "patient" ? "Sarah Johnson" : role === "doctor" ? "Dr. Smith" : role === "pharmacist" ? "Dr. Hassan" : "Patricia Moore"}
                 </p>
                 <p className="text-[11px] font-semibold text-[var(--text-secondary)]">
                   {meta.roleTag}

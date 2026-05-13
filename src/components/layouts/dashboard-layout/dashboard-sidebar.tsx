@@ -137,6 +137,8 @@ function SidebarContent({
                     ? "Admin"
                     : role === "patient"
                     ? "Patient"
+                    : role === "pharmacist"
+                    ? "Pharmacist"
                     : "Doctor"}
                 </span>
               </span>

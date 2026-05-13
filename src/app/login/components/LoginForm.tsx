@@ -67,8 +67,19 @@ export function LoginForm() {
     setIsLoading(true);
     setFeedback(null);
 
+    // Role → route map (add new roles here only)
+    const ROLE_ROUTES: Record<string, string> = {
+      patient:      "/patient/dashboard",
+      doctor:       "/Doctor/Dashboard",
+      admin:        "/Admin/Dashboard",
+      receptionist: "/receptionist/Dashboard",
+      pharmacist:   "/pharmacist/dashboard",
+      nurse:        "/nurse/dashboard",
+      "lab-tech":   "/lab/dashboard",
+    };
+
     try {
-      // 1. تسجيل الدخول
+      // 1. Authenticate via Supabase
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
         email: formData.email,
         password: formData.password,
@@ -78,7 +89,7 @@ export function LoginForm() {
         throw authError;
       }
 
-      // 2. نجيب الرول بتاع اليوزر من جدول profiles
+      // 2. Fetch role from the profiles table
       const { data: profileData, error: profileError } = await supabase
         .from("profiles")
         .select("role")
@@ -89,27 +100,16 @@ export function LoginForm() {
         throw new Error("Could not fetch user profile details.");
       }
 
-      const userRole = profileData.role;
+      const userRole: string = profileData.role;
 
       setFeedback({
         type: "success",
         message: "Login successful! Redirecting...",
       });
 
-      // 3. التوجيه بناءً على الرول
+      // 3. Redirect based on role from database
       setTimeout(() => {
-        if (userRole === "patient") {
-          router.push("/patient/dashboard"); // غير اللينك ده للينك صفحة المريض عندك
-        } else if (userRole === "doctor") {
-          router.push("/Doctor/Dashboard"); // غير اللينك ده للينك صفحة الدكتور
-        } else if (userRole === "admin") {
-          router.push("/Admin/Dashboard"); // لينك الأدمن
-        } else if (userRole === "receptionist") {
-          router.push("/receptionist/Dashboard"); // لينك الأدمن
-        }
-         else {
-          router.push("/"); // لو ملوش رول أو حصلت مشكلة، وديه للصفحة الرئيسية
-        }
+        router.push(ROLE_ROUTES[userRole] ?? "/");
       }, 800);
 
     } catch (err) {
@@ -140,11 +140,10 @@ export function LoginForm() {
 
         {feedback && (
           <div
-            className={`mb-6 rounded-lg px-4 py-3 text-sm font-medium ${
-              feedback.type === "success"
-                ? "bg-[var(--primary-container)] text-[var(--primary)]"
-                : "bg-brand-error-container text-brand-error"
-            }`}
+            className={`mb-6 rounded-lg px-4 py-3 text-sm font-medium ${feedback.type === "success"
+              ? "bg-[var(--primary-container)] text-[var(--primary)]"
+              : "bg-brand-error-container text-brand-error"
+              }`}
             role="alert"
           >
             {feedback.message}

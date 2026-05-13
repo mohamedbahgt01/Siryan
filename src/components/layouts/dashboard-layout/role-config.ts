@@ -4,11 +4,15 @@ import {
   Stethoscope,
   Users,
   Pill,
+  Package,
+  ClipboardList,
+  RefreshCw,
+  BarChart3,
 } from "lucide-react";
 import { MdInventory } from "react-icons/md";
 import type { ComponentType } from "react";
 
-export type Role = "admin" | "patient" | "doctor";
+export type Role = "admin" | "patient" | "doctor" | "pharmacist";
 
 export interface NavItem {
   label: string;
@@ -46,6 +50,11 @@ export const roleMeta: Record<Role, RoleMeta> = {
     roleTag: "Doctor",
     labelColor: "text-[var(--accent)]/80",
   },
+  pharmacist: {
+    portalLabel: "PHARMACY PORTAL",
+    roleTag: "Pharmacist",
+    labelColor: "text-[var(--accent)]/80",
+  },
 };
 
 export const roleNavigation: Record<Role, NavItem[]> = {
@@ -68,5 +77,14 @@ export const roleNavigation: Record<Role, NavItem[]> = {
   ],
   doctor: [
     { label: "Dashboard", href: "/doctor_dashboard_detailed", iconName: "dashboard" },
+  ],
+  pharmacist: [
+    { label: "Dashboard", href: "/pharmacist/dashboard", iconComponent: LayoutDashboard },
+    { label: "Manage Products", href: "/pharmacist/products", iconComponent: Pill },
+    { label: "Update Stock", href: "/pharmacist/stock", iconComponent: Package },
+    { label: "Process Orders", href: "/pharmacist/orders", iconComponent: ClipboardList },
+    { label: "Order Status", href: "/pharmacist/order-status", iconComponent: RefreshCw },
+    { label: "Reports", href: "/pharmacist/reports", iconComponent: BarChart3 },
+    { label: "Settings", href: "/pharmacist/settings", isFooter: true },
   ],
 };
